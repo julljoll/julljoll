@@ -3,7 +3,7 @@ import Highlight from '@/components/Highlight.astro';
 import PageHero from '@/components/PageHero.astro';
 import { localizedPath, type Locale } from '@/lib/i18n';
 import { withBase } from '@/lib/paths';
-import { AUTHOR_NAME, WEBSITE_URL } from '@/lib/site';
+import { AUTHOR_NAME } from '@/lib/site';
 
 interface Props {
   locale: Locale;
@@ -12,56 +12,81 @@ interface Props {
 const { locale } = Astro.props;
 const copy = {
   es: {
-    title: `Perfil de ${AUTHOR_NAME}`,
-    eyebrow: 'Informática forense · Evidencia digital',
-    headlineStart: 'Análisis digital y documentación técnica para',
-    headlineHighlight: 'procesos judiciales.',
-    intro: `Soy ${AUTHOR_NAME}. Combino formación en Derecho con proyectos de informática forense y el trabajo de SHA256.US en reparación, extracción y análisis de información de dispositivos móviles.`,
+    title: `Perfil profesional de ${AUTHOR_NAME}`,
+    eyebrow: 'Derecho · Diseño digital · Informática forense',
+    headlineStart: 'Conecto contexto jurídico, evidencia digital y',
+    headlineHighlight: 'documentación técnica.',
+    intro: `Soy ${AUTHOR_NAME}. Presento formación y proyectos vinculados a la informática forense, el análisis de información digital y la comunicación técnica.`,
+    identityLabel: 'Perfil',
+    educationLabel: 'Formación',
+    education: 'Derecho',
+    projectLabel: 'Proyecto',
     projects: 'Explora mis proyectos',
     about: 'Sobre mí',
-    website: 'SHA256.US',
-    blog: 'Blog forense',
+    contact: 'Contacto',
+    email: 'julljoll@gmail.com',
+    whatsapp: 'WhatsApp',
+    x: 'X / @julljoll',
   },
   en: {
-    title: `${AUTHOR_NAME}'s profile`,
-    eyebrow: 'Digital forensics · Digital evidence',
-    headlineStart: 'Digital analysis and technical documentation for',
-    headlineHighlight: 'judicial proceedings.',
-    intro: `I'm ${AUTHOR_NAME}. I combine a background in law with digital forensics projects and SHA256.US work on mobile-device repair, data extraction, and analysis.`,
+    title: `${AUTHOR_NAME}'s professional profile`,
+    eyebrow: 'Law · Digital design · Digital forensics',
+    headlineStart: 'Connecting legal context, digital evidence, and',
+    headlineHighlight: 'technical documentation.',
+    intro: `I'm ${AUTHOR_NAME}. I present my education and projects related to digital forensics, digital information analysis, and technical communication.`,
+    identityLabel: 'Profile',
+    educationLabel: 'Education',
+    education: 'Law',
+    projectLabel: 'Project',
     projects: 'Explore my projects',
     about: 'About me',
-    website: 'SHA256.US',
-    blog: 'Forensics blog',
+    contact: 'Contact',
+    email: 'julljoll@gmail.com',
+    whatsapp: 'WhatsApp',
+    x: 'X / @julljoll',
   },
 }[locale];
 ---
 
 <PageHero title={copy.title} hideTitle eyebrow={copy.eyebrow}>
   <div class="hero-layout">
-    <div>
+    <div class="hero-copy">
       <h1 class="hero-title">
         {copy.headlineStart} <Highlight>{copy.headlineHighlight}</Highlight>
       </h1>
       <p class="hero-intro">{copy.intro}</p>
     </div>
-    <nav class="hero-menu" aria-label={locale === 'es' ? 'Accesos del perfil' : 'Profile shortcuts'}>
-      <a class="hero-link hero-link-primary" href={withBase(localizedPath('/projects/', locale))}>
-        {copy.projects}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={withBase(localizedPath('/experience/', locale))}>
-        {copy.about}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={WEBSITE_URL} target="_blank" rel="noopener noreferrer">
-        {copy.website}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={withBase(localizedPath('/blog/', locale))}>
-        {copy.blog}
-        <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
+    <aside class="hero-profile" aria-label={copy.identityLabel}>
+      <dl class="profile-data">
+        <div>
+          <dt>{copy.educationLabel}</dt>
+          <dd>{copy.education}</dd>
+        </div>
+        <div>
+          <dt>{copy.projectLabel}</dt>
+          <dd>SHA256.US</dd>
+        </div>
+      </dl>
+      <nav class="hero-menu" aria-label={locale === 'es' ? 'Accesos del perfil' : 'Profile shortcuts'}>
+        <a class="hero-link hero-link-primary" href={withBase(localizedPath('/projects/', locale))}>
+          {copy.projects}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="hero-link" href={withBase(localizedPath('/experience/', locale))}>
+          {copy.about}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <div class="hero-contact" aria-label={copy.contact}>
+        <a href="mailto:julljoll@gmail.com">{copy.email}</a>
+        <a href="https://wa.me/584245585474" target="_blank" rel="noopener noreferrer">
+          {copy.whatsapp}
+        </a>
+        <a href="https://x.com/julljoll" target="_blank" rel="noopener noreferrer">
+          {copy.x}
+        </a>
+      </div>
+    </aside>
   </div>
 </PageHero>
 
@@ -69,19 +94,43 @@ const copy = {
   @reference "@/styles/global.css";
 
   .hero-layout {
-    @apply grid grid-cols-[minmax(0,1.3fr)_minmax(15rem,0.7fr)] items-end gap-8 max-[760px]:grid-cols-1;
+    @apply grid grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)] items-start gap-10 max-[760px]:grid-cols-1;
+  }
+
+  .hero-copy {
+    @apply border-l-4 border-accent pl-5 max-sm:border-l-2 max-sm:pl-4;
   }
 
   .hero-title {
-    @apply mt-4 max-w-[19ch] text-[clamp(2.5rem,5.8vw,4.7rem)] leading-[1.03] tracking-[-0.045em];
+    @apply mt-4 max-w-[16ch] text-[clamp(2.5rem,5.8vw,4.7rem)] leading-[1.03] tracking-[-0.045em];
   }
 
   .hero-intro {
     @apply mt-5 mb-0 max-w-[42rem] text-[clamp(1.05rem,2vw,1.25rem)] leading-[1.6] text-ink-soft;
   }
 
+  .hero-profile {
+    @apply border-2 border-ink bg-bg-elevated p-5 shadow-[8px_8px_0_0_var(--ink)];
+  }
+
+  .profile-data {
+    @apply grid grid-cols-2 gap-3 m-0;
+  }
+
+  .profile-data div {
+    @apply border-b-2 border-ink pb-3;
+  }
+
+  .profile-data dt {
+    @apply font-mono text-xs font-bold tracking-[0.12em] text-accent uppercase;
+  }
+
+  .profile-data dd {
+    @apply mt-1 font-heading text-[1.15rem] font-bold text-ink;
+  }
+
   .hero-menu {
-    @apply grid gap-2;
+    @apply grid gap-2 mt-5;
   }
 
   .hero-link {
@@ -94,5 +143,13 @@ const copy = {
 
   .hero-link-primary {
     @apply bg-accent text-bg;
+  }
+
+  .hero-contact {
+    @apply mt-4 grid gap-1 border-t-2 border-ink pt-3 text-sm;
+  }
+
+  .hero-contact a {
+    @apply font-mono font-bold text-ink underline decoration-accent decoration-2 underline-offset-4;
   }
 </style>

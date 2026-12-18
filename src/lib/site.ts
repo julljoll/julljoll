@@ -8,7 +8,6 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/julljoll/';
 export const GITHUB_URL = 'https://github.com/julljoll';
 export const SOURCE_URL = 'https://github.com/julljoll/julljoll';
 export const WHATSAPP_URL = 'https://wa.me/584245585474';
-export const INSTAGRAM_URL = 'https://www.instagram.com/julljoll/';
 export const X_URL = 'https://x.com/julljoll';
 export const EMAIL_URL = 'mailto:julljoll@gmail.com';
 export const WEBSITE_URL = 'https://sha256.us/es/';

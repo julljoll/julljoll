@@ -4,10 +4,10 @@ import { SITE_NAME } from '@/lib/site';
 test('home page shows the renamed profile hero and focuses the page on project areas', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(`${SITE_NAME} — Informática forense`);
-  await expect(page.getByRole('heading', { name: /procesos judiciales/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /documentación técnica/i })).toBeVisible();
   await expect(page.getByText(/Soy Jull Ortiz/)).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Accesos del perfil' }).getByRole('link').last()).toContainText(
-    'Blog forense',
+    'Sobre mí',
   );
   await expect(page.getByRole('heading', { name: 'Áreas del proyecto' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dispositivos móviles' })).toBeVisible();
@@ -20,16 +20,12 @@ test('home page shows the renamed profile hero and focuses the page on project a
   await expect(page.getByRole('link', { name: 'Jull Ortiz', exact: true })).toBeVisible();
 });
 
-test('header exposes WhatsApp, Instagram, X, email, and website links', async ({ page }) => {
+test('header exposes WhatsApp, X, email, and website links', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('link', { name: 'WhatsApp' }).first()).toHaveAttribute(
     'href',
     'https://wa.me/584245585474',
-  );
-  await expect(page.getByRole('link', { name: 'Instagram' }).first()).toHaveAttribute(
-    'href',
-    'https://www.instagram.com/julljoll/',
   );
   await expect(page.getByRole('link', { name: 'X' }).first()).toHaveAttribute('href', 'https://x.com/julljoll');
   await expect(page.getByRole('link', { name: 'Correo electrónico' }).first()).toHaveAttribute(
@@ -44,11 +40,11 @@ test('header exposes WhatsApp, Instagram, X, email, and website links', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await page.locator('.nav-menu-button').click();
-  await expect(page.getByRole('link', { name: 'WhatsApp' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Instagram' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'X', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Correo electrónico' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sitio web: SHA256.US' })).toBeVisible();
+  const mobileMenu = page.locator('.nav-menu-panel');
+  await expect(mobileMenu.getByRole('link', { name: 'WhatsApp' })).toBeVisible();
+  await expect(mobileMenu.getByRole('link', { name: 'X', exact: true })).toBeVisible();
+  await expect(mobileMenu.getByRole('link', { name: 'Correo electrónico' })).toBeVisible();
+  await expect(mobileMenu.getByRole('link', { name: 'Sitio web: SHA256.US' })).toBeVisible();
 });
 
 test('About Me contains education, career, and forensic scope', async ({ page }) => {

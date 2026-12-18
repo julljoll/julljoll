@@ -1,9 +1,9 @@
 ---
-import { faInstagram, faWhatsapp, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { faWhatsapp, faXTwitter } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faGlobe } from '@fortawesome/free-solid-svg-icons';
 import Icon from '@/components/Icon.astro';
 import type { Locale } from '@/lib/i18n';
-import { EMAIL_URL, INSTAGRAM_URL, WEBSITE_LABEL, WEBSITE_URL, WHATSAPP_URL, X_URL } from '@/lib/site';
+import { EMAIL_URL, WEBSITE_LABEL, WEBSITE_URL, WHATSAPP_URL, X_URL } from '@/lib/site';
 
 interface Props {
   locale: Locale;
@@ -12,8 +12,8 @@ interface Props {
 const { locale } = Astro.props;
 const labels =
   locale === 'es'
-    ? { whatsapp: 'WhatsApp', instagram: 'Instagram', x: 'X', email: 'Correo electrónico', website: 'Sitio web' }
-    : { whatsapp: 'WhatsApp', instagram: 'Instagram', x: 'X', email: 'Email', website: 'Website' };
+    ? { whatsapp: 'WhatsApp', x: 'X', email: 'Correo electrónico', website: 'Sitio web' }
+    : { whatsapp: 'WhatsApp', x: 'X', email: 'Email', website: 'Website' };
 ---
 
 <div class="contact-links">
@@ -26,16 +26,6 @@ const labels =
     rel="noopener noreferrer"
   >
     <Icon icon={faWhatsapp} />
-  </a>
-  <a
-    class="contact-icon-link"
-    href={INSTAGRAM_URL}
-    aria-label={labels.instagram}
-    title={labels.instagram}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <Icon icon={faInstagram} />
   </a>
   <a
     class="contact-icon-link"
