@@ -19,44 +19,80 @@ const { title, description, date, tags, locale, image, imageAlt } = Astro.props;
 const headerImageUrl = image ? withBase(image) : undefined;
 ---
 
-<header class="mb-[2.35rem] border-b-4 border-ink pb-8">
-  <p class="post-meta">
+<header class="article-header">
+  <p class="article-meta">
     <time datetime={date.toISOString()}>{formatPostDate(date, locale)}</time>
   </p>
-  <h1 class="m-0 max-w-[22ch] text-[clamp(2rem,4vw,3.4rem)] leading-none font-semibold tracking-[0.005em] text-ink">
-    {title}
-  </h1>
-  <p class="mt-[1.2rem] max-w-[680px] text-[1.18rem] leading-[1.7] text-[color-mix(in_srgb,var(--ink)_68%,var(--muted))]">
-    {description}
-  </p>
+  <h1 class="article-title">{title}</h1>
+  <p class="article-description">{description}</p>
   {tags.length > 0 && (
-    <p class="mt-4 flex max-w-[680px] flex-wrap gap-2">
+    <div class="article-tags">
       {tags.map((tag) => (
         <Tag href={withBase(localizedPath(`/tags/${slugifyTag(tag)}/`, locale))}>#{tag}</Tag>
       ))}
-    </p>
+    </div>
   )}
   {headerImageUrl && (
-    <figure class="mt-7 mb-0 overflow-hidden border-2 border-ink bg-bg-elevated shadow-[6px_6px_0_0_var(--ink)]">
-      <img
-        src={headerImageUrl}
-        alt={imageAlt ?? title}
-        width="1200"
-        height="630"
-        loading="eager"
-        decoding="async"
-        class="aspect-[1200/630] h-auto w-full object-cover"
-      />
+    <figure class="article-figure">
+      <img src={headerImageUrl} alt={imageAlt ?? title} width="1200" height="630" loading="eager" decoding="async" />
     </figure>
   )}
 </header>
 
 <style>
-  @reference "@/styles/global.css";
+  .article-header {
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--cds-border-subtle);
+    padding-bottom: 2rem;
+  }
 
-  .post-meta {
-    @apply mb-[0.85rem] flex flex-wrap items-center gap-[0.55rem];
-    @apply text-[0.78rem] font-bold tracking-[-0.03em] uppercase;
-    color: color-mix(in srgb, var(--ink) 58%, var(--muted));
+  .article-meta {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cds-link-primary);
+  }
+
+  .article-title {
+    margin: 0;
+    max-width: 26ch;
+    font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--cds-text-primary);
+  }
+
+  .article-description {
+    margin: 1rem 0 0;
+    max-width: 44rem;
+    font-size: 1.125rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cds-text-secondary);
+  }
+
+  .article-tags {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .article-figure {
+    margin: 1.75rem 0 0;
+    border: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-01);
+  }
+
+  .article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
   }
 </style>

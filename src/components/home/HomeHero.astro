@@ -1,98 +1,169 @@
 ---
 import Highlight from '@/components/Highlight.astro';
-import PageHero from '@/components/PageHero.astro';
-import { localizedPath, type Locale } from '@/lib/i18n';
-import { withBase } from '@/lib/paths';
-import { AUTHOR_NAME, WEBSITE_URL } from '@/lib/site';
+import AnchorLinks from '@/components/carbon/AnchorLinks.astro';
+import CarbonInfoCard from '@/components/carbon/CarbonInfoCard.astro';
+import PageHeader from '@/components/carbon/PageHeader.astro';
+import { getMessages, type Locale } from '@/lib/i18n';
+import { getMainTabs } from '@/lib/navigation';
+import { AUTHOR_NAME } from '@/lib/site';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const message = getMessages(locale);
+const tabs = getMainTabs(locale, 'overview');
+
 const copy = {
   es: {
-    title: `Perfil de ${AUTHOR_NAME}`,
     eyebrow: 'Data & AI Analyst · Governed, On-Premise AI · Informática forense y Compliance',
     headlineStart: 'Sistemas de IA auditables, análisis digital y documentación para',
     headlineHighlight: 'procesos judiciales.',
     intro: `Soy ${AUTHOR_NAME}. Transformo datos no estructurados y de alto riesgo en sistemas de IA que puedes auditar. Preparo la ingesta y estructuración documental, diseño arquitecturas de recuperación y generación aumentada (RAG) en ejecución local con ecosistemas de IBM y Oracle bajo estrictos controles de seguridad y cadena de custodia, integrando mi formación en Derecho con el trabajo forense de SHA256.US.`,
-    projects: 'Explora mis proyectos',
-    about: 'Sobre mí',
-    website: 'SHA256.US',
-    blog: 'Blog',
+    anchors: [
+      { label: 'Qué construyo', href: '#value-pillars' },
+      { label: 'Áreas del proyecto', href: '#project-areas-title' },
+      { label: 'Arquitectura en 4 pasos', href: '#architecture' },
+      { label: 'Repositorios destacados', href: '#repositories' },
+      { label: 'Accesos del portfolio', href: '#explore' },
+    ],
+    pillarsTitle: 'Propuesta de valor',
+    pillars: [
+      {
+        index: '01',
+        eyebrow: 'Governed & On-Premise AI',
+        title: 'IA local sin fuga de datos',
+        description:
+          'Arquitecturas RAG en ejecución local sobre ecosistemas IBM y Oracle con controles estrictos de seguridad y validación contra alucinaciones.',
+        tags: ['IBM', 'Oracle', 'RAG', 'On-Premise'],
+      },
+      {
+        index: '02',
+        eyebrow: 'Informática Forense',
+        title: 'Evidencia verificable en SHA256.US',
+        description:
+          'Preservación, indexación y cadena de custodia documentada con huellas criptográficas SHA-256 y registro de auditoría inmutable.',
+        tags: ['SHA-256', 'Cadena de custodia', 'IPED'],
+      },
+      {
+        index: '03',
+        eyebrow: 'Compliance & XAI',
+        title: 'Trazabilidad fuente a afirmación',
+        description:
+          'Cada salida explica de dónde proviene, citando el fragmento exacto bajo marcos como NIST AI RMF e ISO/IEC 27001 · 42001 · 27037.',
+        tags: ['XAI', 'NIST AI RMF', 'ISO/IEC 27037'],
+      },
+    ],
   },
   en: {
-    title: `${AUTHOR_NAME}'s profile`,
     eyebrow: 'Data & AI Analyst · Governed, On-Premise AI · Legal, Compliance & Digital Forensics',
     headlineStart: 'Auditable AI systems, digital analysis, and technical documentation for',
     headlineHighlight: 'judicial proceedings.',
     intro: `I'm ${AUTHOR_NAME}. I turn messy, high-stakes data into AI systems you can audit—combining structured document ingestion, local retrieval-augmented generation (RAG) architectures built on IBM and Oracle ecosystems, and strict chain-of-custody controls with a background in law and SHA256.US digital forensics work.`,
-    projects: 'Explore my projects',
-    about: 'About me',
-    website: 'SHA256.US',
-    blog: 'Blog',
+    anchors: [
+      { label: 'What I build', href: '#value-pillars' },
+      { label: 'Project focus areas', href: '#project-areas-title' },
+      { label: '4-step architecture', href: '#architecture' },
+      { label: 'Featured repositories', href: '#repositories' },
+      { label: 'Explore the portfolio', href: '#explore' },
+    ],
+    pillarsTitle: 'Value proposition',
+    pillars: [
+      {
+        index: '01',
+        eyebrow: 'Governed & On-Premise AI',
+        title: 'Local AI with zero data leakage',
+        description:
+          'On-premise RAG architectures built on IBM and Oracle ecosystems with strict security controls and anti-hallucination guardrails.',
+        tags: ['IBM', 'Oracle', 'RAG', 'On-Premise'],
+      },
+      {
+        index: '02',
+        eyebrow: 'Digital Forensics',
+        title: 'Verifiable evidence at SHA256.US',
+        description:
+          'Preservation, indexing, and documented chain of custody backed by SHA-256 cryptographic hashes and immutable audit logs.',
+        tags: ['SHA-256', 'Chain of custody', 'IPED'],
+      },
+      {
+        index: '03',
+        eyebrow: 'Compliance & XAI',
+        title: 'Claim-to-source traceability',
+        description:
+          'Every output explains its origin by citing the exact source passage under NIST AI RMF and ISO/IEC 27001 · 42001 · 27037.',
+        tags: ['XAI', 'NIST AI RMF', 'ISO/IEC 27037'],
+      },
+    ],
   },
 }[locale];
 ---
 
-<PageHero title={copy.title} hideTitle eyebrow={copy.eyebrow}>
-  <div class="hero-layout">
-    <div>
-      <h1 class="hero-title">
-        {copy.headlineStart} <Highlight>{copy.headlineHighlight}</Highlight>
-      </h1>
-      <p class="hero-intro">{copy.intro}</p>
-    </div>
-    <nav class="hero-menu" aria-label={locale === 'es' ? 'Accesos del perfil' : 'Profile shortcuts'}>
-      <a class="hero-link hero-link-primary" href={withBase(localizedPath('/projects/', locale))}>
-        {copy.projects}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={withBase(localizedPath('/experience/', locale))}>
-        {copy.about}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={WEBSITE_URL} target="_blank" rel="noopener noreferrer">
-        {copy.website}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <a class="hero-link" href={withBase(localizedPath('/blog/', locale))}>
-        {copy.blog}
-        <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
+<PageHeader title={`${copy.headlineStart} ${copy.headlineHighlight}`} eyebrow={copy.eyebrow} tabs={tabs} hideTitle>
+  <p class="hero-banner-title" aria-hidden="true">
+    {copy.headlineStart} <Highlight>{copy.headlineHighlight}</Highlight>
+  </p>
+</PageHeader>
+
+<section class="carbon-section overview-intro">
+  <div class="overview-intro-grid">
+    <p class="overview-intro-text">{copy.intro}</p>
+    <AnchorLinks title={message.onThisPage} items={copy.anchors} />
   </div>
-</PageHero>
+</section>
+
+<section class="carbon-section pt-0" id="value-pillars" aria-labelledby="value-pillars-title">
+  <h2 id="value-pillars-title" class="sr-only">{copy.pillarsTitle}</h2>
+  <div class="carbon-card-grid md:grid-cols-3">
+    {copy.pillars.map((pillar) => (
+      <CarbonInfoCard
+        index={pillar.index}
+        eyebrow={pillar.eyebrow}
+        title={pillar.title}
+        description={pillar.description}
+        tags={pillar.tags}
+        headingLevel="h3"
+      />
+    ))}
+  </div>
+</section>
 
 <style>
-  @reference "@/styles/global.css";
-
-  .hero-layout {
-    @apply grid grid-cols-[minmax(0,1.3fr)_minmax(15rem,0.7fr)] items-end gap-8 max-[760px]:grid-cols-1;
+  .hero-banner-title {
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(2rem, 4.4vw, 3.375rem);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #f4f4f4;
   }
 
-  .hero-title {
-    @apply mt-4 max-w-[19ch] text-[clamp(2.5rem,5.8vw,4.7rem)] leading-[1.03] tracking-[-0.045em];
+  .overview-intro {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
   }
 
-  .hero-intro {
-    @apply mt-5 mb-0 max-w-[42rem] text-[clamp(1.05rem,2vw,1.25rem)] leading-[1.6] text-ink-soft;
+  .overview-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 0.7fr);
+    gap: 2.5rem;
+    align-items: start;
   }
 
-  .hero-menu {
-    @apply grid gap-2;
+  .overview-intro-text {
+    margin: 0;
+    max-width: 44rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cds-text-primary);
   }
 
-  .hero-link {
-    @apply flex min-h-12 items-center justify-between gap-5 border-2 border-ink bg-bg-elevated px-4 py-3 font-heading font-bold text-ink shadow-[4px_4px_0_0_var(--ink)] transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
-  }
-
-  .hero-link:hover {
-    @apply translate-x-[2px] translate-y-[2px] bg-accent text-bg shadow-[2px_2px_0_0_var(--ink)];
-  }
-
-  .hero-link-primary {
-    @apply bg-accent text-bg;
+  @media (max-width: 860px) {
+    .overview-intro-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
   }
 </style>

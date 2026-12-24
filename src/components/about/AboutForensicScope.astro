@@ -1,4 +1,5 @@
 ---
+import CarbonCallout from '@/components/carbon/CarbonCallout.astro';
 import type { Locale } from '@/lib/i18n';
 
 interface Props {
@@ -18,11 +19,8 @@ const text = {
 }[locale];
 ---
 
-<section class="section" aria-labelledby="forensic-scope-title">
-  <aside class="border-2 border-dashed border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)]">
-    <h2 id="forensic-scope-title" class="mb-2 text-xl font-bold">
-      {text.title}
-    </h2>
-    <p class="mb-0 max-w-[58rem] leading-[1.6] text-ink-soft">{text.body}</p>
-  </aside>
+<section class="carbon-section" aria-labelledby="forensic-scope-title">
+  <CarbonCallout title={text.title} variant="warning" headingLevel="h2" id="forensic-scope-title">
+    <p>{text.body}</p>
+  </CarbonCallout>
 </section>

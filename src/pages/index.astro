@@ -1,12 +1,7 @@
 ---
-import FallingLeaves from '@/components/effects/FallingLeaves.astro';
-import FallingPetals from '@/components/effects/FallingPetals.astro';
-import FallingSnow from '@/components/effects/FallingSnow.astro';
-import HeatShimmer from '@/components/effects/HeatShimmer.astro';
 import Layout from '@/components/Layout.astro';
 import HomeHero from '@/components/home/HomeHero.astro';
 import ProjectAreas from '@/components/home/ProjectAreas.astro';
-import Sunlight from '@/components/effects/Sunlight.astro';
 import { withBase } from '@/lib/paths';
 import {
   AUTHOR_NAME,
@@ -88,14 +83,8 @@ const graphSchema = JSON.stringify({
 
 <Layout title={`${SITE_NAME} — Informática forense`} description={description} canonicalPath="/">
   <script type="application/ld+json" is:inline set:html={graphSchema}></script>
-  <FallingLeaves />
-  <FallingSnow />
-  <FallingPetals />
-  <Sunlight />
-  <HeatShimmer>
-    <main class="content-shell">
-      <HomeHero locale="es" />
-      <ProjectAreas locale="es" />
-    </main>
-  </HeatShimmer>
+  <main class="content-shell">
+    <HomeHero locale="es" />
+    <ProjectAreas locale="es" />
+  </main>
 </Layout>

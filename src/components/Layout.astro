@@ -1,9 +1,16 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import '@fontsource/ibm-plex-sans/300.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import SearchOverlay from '@/components/search/SearchOverlay.astro';
-import SmartCursor from '@/components/SmartCursor.astro';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/header/index.astro';
+import SideNav from '@/components/carbon/SideNav.astro';
 import CookieBanner from '@/components/CookieBanner.astro';
 import { withBase } from '@/lib/paths';
 import { AUTHOR_NAME, GOOGLE_SITE_VERIFICATION, SITE_NAME } from '@/lib/site';
@@ -58,10 +65,7 @@ const imageMimeType = ogImageUrl.endsWith('.png')
     <meta name="author" content={AUTHOR_NAME} />
     {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#f0eee9" />
-    <link rel="preload" href={withBase('/assets/inter.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={withBase('/assets/space-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={withBase('/assets/jetbrains-mono.woff2')} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#161616" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="es" href={esUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
@@ -116,14 +120,15 @@ const imageMimeType = ogImageUrl.endsWith('.png')
   <body>
     <Header locale={locale} />
 
-    <slot />
-
-    <Footer locale={locale} />
+    <div class="carbon-shell">
+      <SideNav locale={locale} />
+      <div class="carbon-main">
+        <slot />
+        <Footer locale={locale} />
+      </div>
+    </div>
 
     <SearchOverlay locale={locale} />
-
     <CookieBanner locale={locale} />
-
-    <SmartCursor />
   </body>
 </html>

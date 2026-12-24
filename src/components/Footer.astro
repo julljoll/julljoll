@@ -1,5 +1,5 @@
 ---
-import { GOOGLE_MAPS_URL, SITE_NAME, SOURCE_URL } from '@/lib/site';
+import { GOOGLE_MAPS_URL, SITE_NAME, SOURCE_URL, WEBSITE_LABEL, WEBSITE_URL } from '@/lib/site';
 import { getMessages, localizedPath, type Locale } from '@/lib/i18n';
 import { withBase } from '@/lib/paths';
 
@@ -13,42 +13,134 @@ const fullYear = new Date().getFullYear();
 const cookiesPath = withBase(localizedPath('/cookies/', locale));
 ---
 
-<footer class="border-t-4 border-ink px-5 py-7 font-heading text-[0.95rem] font-semibold text-ink">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-    <div class="flex flex-wrap items-center gap-4">
-      <span>
-        &copy; {fullYear} {SITE_NAME}
-      </span>
-      <span class="text-ink-soft" aria-hidden="true">
-        ·
-      </span>
-      <a
-        href={GOOGLE_MAPS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4 hover:text-accent"
-      >
-        <span aria-hidden="true">📍</span>
-        <span>{message.mapsLink}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
+<footer class="carbon-footer">
+  <div class="carbon-footer-inner">
+    <div class="carbon-footer-grid">
+      <div class="carbon-footer-col">
+        <p class="carbon-footer-label">{SITE_NAME}</p>
+        <p class="carbon-footer-meta">
+          &copy; {fullYear} {SITE_NAME} · Governed AI &amp; Digital Forensics
+        </p>
+        <p class="carbon-footer-meta">Carbon Design System (g10 / g100)</p>
+      </div>
 
-    <div class="flex flex-wrap items-center gap-4 text-sm">
-      <a href={cookiesPath} class="underline decoration-2 underline-offset-4 hover:text-accent">
-        {message.cookies}
-      </a>
-      <span class="text-ink-soft" aria-hidden="true">
-        ·
-      </span>
-      <a
-        href={SOURCE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline decoration-2 underline-offset-4 hover:text-accent"
-      >
-        {message.footerSource}
-      </a>
+      <div class="carbon-footer-col">
+        <p class="carbon-footer-label">{message.navPortfolio}</p>
+        <ul class="carbon-footer-list">
+          <li>
+            <a href={withBase(localizedPath('/', locale))}>{message.navOverview}</a>
+          </li>
+          <li>
+            <a href={withBase(localizedPath('/projects/', locale))}>{message.projects}</a>
+          </li>
+          <li>
+            <a href={withBase(localizedPath('/experience/', locale))}>{message.about}</a>
+          </li>
+          <li>
+            <a href={withBase(localizedPath('/blog/', locale))}>{message.blog}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="carbon-footer-col">
+        <p class="carbon-footer-label">{WEBSITE_LABEL}</p>
+        <ul class="carbon-footer-list">
+          <li>
+            <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer">
+              {WEBSITE_LABEL} ↗
+            </a>
+          </li>
+          <li>
+            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer">
+              {message.mapsLink} ↗
+            </a>
+          </li>
+          <li>
+            <a href={cookiesPath}>{message.cookies}</a>
+          </li>
+          <li>
+            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+              {message.footerSource} ↗
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </footer>
+
+<style>
+  .carbon-footer {
+    background: var(--cds-shell-bg);
+    color: var(--cds-shell-text-secondary);
+    border-top: 1px solid var(--cds-shell-border);
+    font-size: 0.875rem;
+  }
+
+  .carbon-footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+  }
+
+  .carbon-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .carbon-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .carbon-footer-label {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f4f4f4;
+  }
+
+  .carbon-footer-meta {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #c6c6c6;
+  }
+
+  .carbon-footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .carbon-footer-list a {
+    color: #c6c6c6;
+    font-size: 0.8125rem;
+    transition: color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .carbon-footer-list a:hover {
+    color: #78a9ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .carbon-footer-inner {
+      padding: 2rem 1rem;
+    }
+
+    .carbon-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

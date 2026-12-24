@@ -12,62 +12,65 @@ const { locale } = Astro.props;
 const message = getMessages(locale);
 ---
 
-<button class="theme-toggle" type="button" id="theme-toggle" aria-label={message.colorTheme}>
-  <Icon icon={faSun} class="theme-toggle-sun" />
+<button class="theme-toggle" type="button" id="theme-toggle" aria-label={message.colorTheme} title={message.colorTheme}>
   <Icon icon={faMoon} class="theme-toggle-moon" />
+  <Icon icon={faSun} class="theme-toggle-sun" />
 </button>
 
 <script>
-  import { PALETTE_CONFIG } from '@/lib/palette';
+  import { toggleMode } from '@/lib/palette';
 
-  function getCurrentPalette(): string {
-    return document.documentElement.getAttribute('data-palette') ?? '';
-  }
-
-  function getNextMode(): 'light' | 'dark' {
-    return getCurrentPalette().endsWith('-dark') ? 'light' : 'dark';
-  }
-
-  function getNextPalette(nextMode: string): string {
-    const paletteFamily: string = getCurrentPalette().replace(/-(light|dark)$/, '');
-    return `${paletteFamily}-${nextMode}`;
-  }
-
-  function togglePalette(): void {
-    const nextMode: 'light' | 'dark' = getNextMode();
-    document.documentElement.setAttribute('data-palette', getNextPalette(nextMode));
-    localStorage.setItem(PALETTE_CONFIG.modeStorageKey, nextMode);
+  function handleThemeToggle(): void {
+    toggleMode();
   }
 
   function initThemeToggle(): void {
     const toggleButton = document.getElementById('theme-toggle');
-    toggleButton?.addEventListener('click', togglePalette);
+    if (!toggleButton) return;
+    toggleButton.removeEventListener('click', handleThemeToggle);
+    toggleButton.addEventListener('click', handleThemeToggle);
   }
 
+  initThemeToggle();
   document.addEventListener('astro:page-load', initThemeToggle);
 </script>
 
 <style>
-  @reference "@/styles/global.css";
-
   .theme-toggle {
-    @apply inline-flex size-[2.1rem] items-center justify-center rounded-none border-2 border-ink bg-bg-elevated text-ink;
-    @apply shadow-[3px_3px_0_0_var(--ink)] transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #262626;
+    color: #f4f4f4;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .theme-toggle:hover {
-    @apply translate-x-[1px] translate-y-[1px] shadow-[2px_2px_0_0_var(--ink)];
+    background: var(--cds-shell-hover);
+    color: #ffffff;
+  }
+
+  /* In g10 (light), show moon icon to switch to dark g100 */
+  .theme-toggle-sun {
+    display: none;
   }
 
   .theme-toggle-moon {
+    display: block;
+  }
+
+  /* In g100 (dark), show sun icon to switch to light g10 */
+  :global([data-theme='g100']) .theme-toggle-moon {
     display: none;
   }
 
-  :global([data-palette$='-dark']) .theme-toggle-sun {
-    display: none;
-  }
-
-  :global([data-palette$='-dark']) .theme-toggle-moon {
+  :global([data-theme='g100']) .theme-toggle-sun {
     display: block;
   }
 </style>

@@ -11,13 +11,13 @@ interface Props {
 const { locale, posts } = Astro.props;
 ---
 
-<section class="section" aria-label={locale === 'es' ? 'Publicaciones del blog' : 'Blog posts'}>
+<section class="carbon-section" aria-label={locale === 'es' ? 'Publicaciones del blog' : 'Blog posts'}>
   {posts.length === 0 ? (
-    <p class="text-muted">
+    <p class="text-[var(--cds-text-secondary)]">
       {locale === 'es' ? 'Aún no hay publicaciones. Vuelve pronto.' : 'No posts yet, check back soon.'}
     </p>
   ) : (
-    <div class="grid gap-8">
+    <div class="carbon-card-grid md:grid-cols-2">
       {posts.map((post, index) => (
         <PostCard post={post} latest={index === 0} />
       ))}

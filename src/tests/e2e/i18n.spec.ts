@@ -42,10 +42,18 @@ test('language switcher keeps the visitor on the corresponding section', async (
 
 test('blog listings only show posts written in the current language', async ({ page }) => {
   await page.goto('/blog/');
-  await expect(page.getByRole('heading', { name: 'Bienvenida al sitio' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Make it yours' })).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: /Razonamiento nativo y gobernanza de IA empresarial/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Native Reasoning and Enterprise AI Governance/ }),
+  ).toHaveCount(0);
 
   await page.goto('/en/blog/');
-  await expect(page.getByRole('heading', { name: 'Make it yours' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Bienvenida al sitio' })).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: /Native Reasoning and Enterprise AI Governance/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Razonamiento nativo y gobernanza de IA empresarial/ }),
+  ).toHaveCount(0);
 });

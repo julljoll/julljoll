@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '@/lib/i18n';
-import PageHero from '@/components/PageHero.astro';
-import Lede from '@/components/Lede.astro';
+import PageHeader from '@/components/carbon/PageHeader.astro';
+import { getMainTabs } from '@/lib/navigation';
 
 interface Props {
   locale: Locale;
@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { locale, description } = Astro.props;
+const title = locale === 'es' ? 'Proyectos' : 'Projects';
 const eyebrow =
   locale === 'es'
     ? 'SHA256.US · Informática Forense y Repositorios Oficiales'
     : 'SHA256.US · Digital Forensics & Official Repositories';
+const tabs = getMainTabs(locale, 'projects');
 ---
 
-<PageHero title={locale === 'es' ? 'Proyectos' : 'Projects'} eyebrow={eyebrow} hideTitle>
-  <Lede>{description}</Lede>
-</PageHero>
+<PageHeader title={title} eyebrow={eyebrow} subtitle={description} tabs={tabs} />

@@ -1,0 +1,186 @@
+---
+interface Props {
+  subTitle?: string;
+  title: string;
+  description?: string;
+  meta?: string;
+  href: string;
+  external?: boolean;
+  actionLabel?: string;
+  tags?: string[];
+  dark?: boolean;
+  cardClass?: string;
+  headingLevel?: 'h2' | 'h3';
+  ariaLabel?: string;
+}
+
+const {
+  subTitle,
+  title,
+  description,
+  meta,
+  href,
+  external = false,
+  actionLabel,
+  tags = [],
+  dark = false,
+  cardClass,
+  headingLevel = 'h3',
+  ariaLabel,
+} = Astro.props;
+
+const Heading = headingLevel;
+const actionIcon = external ? '↗' : '→';
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  aria-label={ariaLabel}
+  class:list={['carbon-resource-card', dark && 'carbon-resource-card--dark', cardClass]}
+>
+  <div class="carbon-resource-body">
+    {subTitle && <p class="carbon-resource-subtitle">{subTitle}</p>}
+    <Heading class="carbon-resource-title">{title}</Heading>
+    {meta && <p class="carbon-resource-meta">{meta}</p>}
+    {description && <p class="carbon-resource-desc">{description}</p>}
+    {tags.length > 0 && (
+      <ul class="carbon-resource-tags">
+        {tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="carbon-resource-footer">
+    <span class="carbon-resource-action">{actionLabel ?? ''}</span>
+    <span aria-hidden="true" class="carbon-resource-arrow">
+      {actionIcon}
+    </span>
+  </div>
+</a>
+
+<style>
+  .carbon-resource-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 12rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    text-decoration: none;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .carbon-resource-card:hover {
+    background: var(--cds-layer-hover-01);
+    color: var(--cds-text-primary);
+  }
+
+  .carbon-resource-card--dark {
+    background: #262626;
+    color: #f4f4f4;
+  }
+
+  .carbon-resource-card--dark:hover {
+    background: #353535;
+    color: #ffffff;
+  }
+
+  .carbon-resource-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .carbon-resource-subtitle {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cds-link-primary);
+  }
+
+  .carbon-resource-card--dark .carbon-resource-subtitle {
+    color: #78a9ff;
+  }
+
+  .carbon-resource-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  .carbon-resource-meta {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--cds-text-helper);
+  }
+
+  .carbon-resource-desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--cds-text-secondary);
+  }
+
+  .carbon-resource-card--dark .carbon-resource-desc {
+    color: #c6c6c6;
+  }
+
+  .carbon-resource-tags {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .carbon-resource-tags li {
+    padding: 0.1rem 0.5rem;
+    background: var(--cds-tag-bg);
+    color: var(--cds-tag-text);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+  }
+
+  .carbon-resource-footer {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .carbon-resource-action {
+    font-size: 0.8125rem;
+    color: var(--cds-link-primary);
+  }
+
+  .carbon-resource-card--dark .carbon-resource-action {
+    color: #78a9ff;
+  }
+
+  .carbon-resource-arrow {
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--cds-text-primary);
+    transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .carbon-resource-card--dark .carbon-resource-arrow {
+    color: #f4f4f4;
+  }
+
+  .carbon-resource-card:hover .carbon-resource-arrow {
+    transform: translate(2px, -1px);
+  }
+</style>

@@ -4,17 +4,19 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
-
-const baseClasses: string[] = [
-  'my-[0.67em]',
-  'text-[clamp(1.6rem,3.2vw,2.1rem)]',
-  'leading-[1.25]',
-  'font-bold',
-  'tracking-[0.005em]',
-  'text-ink',
-];
 ---
 
-<h2 class:list={[baseClasses, className]}>
+<p class:list={['carbon-lede', className]}>
   <slot />
-</h2>
+</p>
+
+<style>
+  .carbon-lede {
+    margin: 0;
+    max-width: 46rem;
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--cds-text-primary);
+  }
+</style>

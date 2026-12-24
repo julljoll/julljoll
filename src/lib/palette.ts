@@ -1,79 +1,52 @@
 export const PALETTE_CONFIG = {
   modeStorageKey: 'site-mode',
   legacyPaletteStorageKey: 'site-palette',
-  themeStorageKey: 'site-theme',
-  seasons: {
-    autumn: { start: 922, end: 1221 },
-    winter: { start: 1222, end: 319 },
-    spring: { start: 320, end: 620 },
-    summer: { start: 621, end: 921 },
-  },
+  legacyThemeStorageKey: 'site-theme',
 } as const;
 
-type PaletteMode = 'light' | 'dark';
-export type PaletteFamily = 'neon' | 'autumn' | 'winter' | 'spring' | 'summer';
-export type ThemeChoice = 'auto' | PaletteFamily;
-export const THEME_CHOICES: ThemeChoice[] = ['auto', 'neon', 'autumn', 'winter', 'spring', 'summer'];
+export type PaletteMode = 'light' | 'dark';
+export type CarbonTheme = 'g10' | 'g100';
 
-type SeasonRange = { start: number; end: number };
-
-function migrateLegacyPalette(): void {
-  const legacyPalette: string | null = localStorage.getItem(PALETTE_CONFIG.legacyPaletteStorageKey);
-  if (legacyPalette === null) return;
-  localStorage.removeItem(PALETTE_CONFIG.legacyPaletteStorageKey);
-  const legacyMode: string = legacyPalette.split('-').pop() ?? '';
-  const hasStoredMode: boolean = localStorage.getItem(PALETTE_CONFIG.modeStorageKey) !== null;
-  if ((legacyMode === 'light' || legacyMode === 'dark') && !hasStoredMode) {
-    localStorage.setItem(PALETTE_CONFIG.modeStorageKey, legacyMode);
+function migrateLegacyKeys(): void {
+  const legacyPalette = localStorage.getItem(PALETTE_CONFIG.legacyPaletteStorageKey);
+  if (legacyPalette !== null) {
+    localStorage.removeItem(PALETTE_CONFIG.legacyPaletteStorageKey);
+    const legacyMode = legacyPalette.split('-').pop() ?? '';
+    if ((legacyMode === 'light' || legacyMode === 'dark') && localStorage.getItem(PALETTE_CONFIG.modeStorageKey) === null) {
+      localStorage.setItem(PALETTE_CONFIG.modeStorageKey, legacyMode);
+    }
+  }
+  if (localStorage.getItem(PALETTE_CONFIG.legacyThemeStorageKey) !== null) {
+    localStorage.removeItem(PALETTE_CONFIG.legacyThemeStorageKey);
   }
 }
 
-function getMode(): PaletteMode {
-  const storedMode: string | null = localStorage.getItem(PALETTE_CONFIG.modeStorageKey);
+export function getMode(): PaletteMode {
+  const storedMode = localStorage.getItem(PALETTE_CONFIG.modeStorageKey);
   if (storedMode === 'light' || storedMode === 'dark') return storedMode;
   if (storedMode !== null) localStorage.removeItem(PALETTE_CONFIG.modeStorageKey);
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function isInSeason(monthDay: number, season: SeasonRange): boolean {
-  const wrapsYear: boolean = season.start > season.end;
-  return wrapsYear
-    ? monthDay >= season.start || monthDay <= season.end
-    : monthDay >= season.start && monthDay <= season.end;
+export function modeToCarbonTheme(mode: PaletteMode): CarbonTheme {
+  return mode === 'dark' ? 'g100' : 'g10';
 }
 
-export function getStoredTheme(): ThemeChoice {
-  const storedTheme: string | null = localStorage.getItem(PALETTE_CONFIG.themeStorageKey);
-  const matchingChoice: ThemeChoice | undefined = THEME_CHOICES.find((choice: ThemeChoice) => choice === storedTheme);
-  if (matchingChoice) return matchingChoice;
-  if (storedTheme !== null) localStorage.removeItem(PALETTE_CONFIG.themeStorageKey);
-  return 'auto';
+export function setMode(mode: PaletteMode): void {
+  localStorage.setItem(PALETTE_CONFIG.modeStorageKey, mode);
+  document.documentElement.setAttribute('data-theme', modeToCarbonTheme(mode));
 }
 
-export function setStoredTheme(theme: ThemeChoice): void {
-  if (theme === 'auto') {
-    localStorage.removeItem(PALETTE_CONFIG.themeStorageKey);
-    return;
-  }
-  localStorage.setItem(PALETTE_CONFIG.themeStorageKey, theme);
-}
-
-function getDatePaletteFamily(): PaletteFamily {
-  const today: Date = new Date();
-  const monthDay: number = (today.getMonth() + 1) * 100 + today.getDate();
-  const seasonNames = Object.keys(PALETTE_CONFIG.seasons) as (keyof typeof PALETTE_CONFIG.seasons)[];
-  const activeSeason = seasonNames.find((seasonName) => isInSeason(monthDay, PALETTE_CONFIG.seasons[seasonName]));
-  return activeSeason ?? 'neon';
-}
-
-function getPaletteFamily(): PaletteFamily {
-  const storedTheme: ThemeChoice = getStoredTheme();
-  return storedTheme === 'auto' ? getDatePaletteFamily() : storedTheme;
+export function toggleMode(): PaletteMode {
+  const current = document.documentElement.getAttribute('data-theme');
+  const nextMode: PaletteMode = current === 'g100' ? 'light' : 'dark';
+  setMode(nextMode);
+  return nextMode;
 }
 
 export function applyPalette(): void {
-  migrateLegacyPalette();
-  document.documentElement.setAttribute('data-palette', `${getPaletteFamily()}-${getMode()}`);
+  migrateLegacyKeys();
+  document.documentElement.setAttribute('data-theme', modeToCarbonTheme(getMode()));
 }
 
 export function initializePalette(): void {

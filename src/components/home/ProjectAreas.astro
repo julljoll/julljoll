@@ -1,78 +1,310 @@
 ---
-import type { Locale } from '@/lib/i18n';
+import CarbonFeatureCard from '@/components/carbon/CarbonFeatureCard.astro';
+import CarbonInfoCard from '@/components/carbon/CarbonInfoCard.astro';
+import CarbonResourceCard from '@/components/carbon/CarbonResourceCard.astro';
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { withBase } from '@/lib/paths';
+import { FEATURED_PROJECTS } from '@/lib/projects';
+import { WEBSITE_URL } from '@/lib/site';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const [primaryProject, ...secondaryProjects] = FEATURED_PROJECTS;
+
 const content = {
   es: {
-    label:
-      'IBM · ORACLE · EXPLAINABLE AI (XAI) · DATA GOVERNANCE · DIGITAL FORENSICS · CHAIN OF CUSTODY · SHA256.US · PROYECTO PRINCIPAL EN INFORMÁTICA FORENSE',
+    label: 'SHA256.US · ÁREAS DE ESPECIALIZACIÓN',
     title: 'Áreas del proyecto',
     intro:
       'SHA256.US es el proyecto principal enfocado en informática forense, preservación de evidencia digital, cadena de custodia y procesos de análisis técnico-jurídico auditable.',
     areas: [
       {
+        index: '01',
+        eyebrow: 'Adquisición',
         title: 'Dispositivos móviles',
         description:
           'Reparación, extracción de información y revisión de audios, imágenes, mensajes y contenido de aplicaciones de mensajería bajo trazabilidad forense.',
+        tags: ['Extracción', 'Mensajería', 'Trazabilidad'],
       },
       {
+        index: '02',
+        eyebrow: 'Preservación',
         title: 'Evidencia y documentos digitales',
         description:
           'Informática forense, preservación e indexación de evidencia, ingesta y estructuración de expedientes con verificación criptográfica SHA-256, contratos electrónicos y análisis de posibles alteraciones.',
+        tags: ['Evidencia digital', 'SHA-256', 'Expedientes'],
       },
       {
+        index: '03',
+        eyebrow: 'Cumplimiento',
         title: 'Análisis técnico-jurídico',
         description:
           'Procesos de cadena de custodia, cumplimiento forense, consulta jurídica asistida en entorno local (On-Premise) con trazabilidad exacta a la fuente sobre arquitecturas de IBM y Oracle, y dictámenes exportables.',
+        tags: ['Cadena de custodia', 'Legal-RAG', 'Dictámenes'],
+      },
+    ],
+    pipelineLabel: 'FLUJO AUDITABLE',
+    pipelineTitle: 'Cómo funciona la arquitectura',
+    pipelineIntro:
+      'Cada expediente recorre un ciclo determinista y local diseñado para sostenerse ante revisiones técnicas o judiciales.',
+    pipeline: [
+      {
+        index: '01',
+        eyebrow: 'Ingesta',
+        title: 'Captura y huella SHA-256',
+        description: 'Estructuración de documentos y artefactos preservando metadatos de página e integridad criptográfica desde el origen.',
+      },
+      {
+        index: '02',
+        eyebrow: 'Indexación',
+        title: 'Estructuración y Legal-RAG',
+        description: 'Fragmentación trazable e indexación local de expedientes, normativas y evidencia para consultas auditables.',
+      },
+      {
+        index: '03',
+        eyebrow: 'Validación',
+        title: 'Trust & Safety local',
+        description: 'Controles anti-alucinación, verificación de fiabilidad y mitigación de sesgos ejecutados sobre ecosistemas IBM y Oracle.',
+      },
+      {
+        index: '04',
+        eyebrow: 'Salida',
+        title: 'Dictamen y trazabilidad XAI',
+        description: 'Informe exportable con marcas de tiempo y enlaces directos de cada afirmación hacia su fragmento exacto en la fuente.',
+      },
+    ],
+    reposLabel: 'ECOSISTEMA DE REPOSITORIOS',
+    reposTitle: 'Repositorios destacados',
+    reposIntro: 'Arquitecturas de referencia y herramientas de soporte encabezadas por SHA256.US en GitHub.',
+    primaryBadge: 'PROYECTO PRINCIPAL · SHA256.US',
+    viewRepo: 'Ver repositorio en GitHub',
+    exploreLabel: 'SIGUIENTES PASOS',
+    exploreTitle: 'Explora el portfolio',
+    shortcutsAria: 'Accesos del perfil',
+    shortcuts: [
+      {
+        subTitle: 'Repositorios y herramientas',
+        title: 'Explora mis proyectos',
+        description: 'Arquitecturas open-source de informática forense, Legal-RAG y cumplimiento.',
+        href: withBase(localizedPath('/projects/', locale)),
+        external: false,
+      },
+      {
+        subTitle: 'Trayectoria y credenciales',
+        title: 'Sobre mí',
+        description: 'Formación, 9 certificaciones verificables, experiencia y enfoque metodológico.',
+        href: withBase(localizedPath('/experience/', locale)),
+        external: false,
+      },
+      {
+        subTitle: 'Firma y portal oficial',
+        title: 'SHA256.US',
+        description: 'Servicios de informática forense, preservación de evidencia digital y cadena de custodia.',
+        href: WEBSITE_URL,
+        external: true,
+      },
+      {
+        subTitle: 'Artículos y notas técnicas',
+        title: 'Blog',
+        description: 'Guías sobre preservación digital, hashes criptográficos e IA gobernada.',
+        href: withBase(localizedPath('/blog/', locale)),
+        external: false,
       },
     ],
   },
   en: {
-    label:
-      'IBM · ORACLE · EXPLAINABLE AI (XAI) · DATA GOVERNANCE · DIGITAL FORENSICS · CHAIN OF CUSTODY · SHA256.US · FLAGSHIP PROJECT IN DIGITAL FORENSICS',
+    label: 'SHA256.US · SPECIALIZATION AREAS',
     title: 'Project focus areas',
     intro:
       'SHA256.US is the flagship project focused on digital forensics, digital evidence preservation, chain of custody, and auditable technical-legal analysis workflows.',
     areas: [
       {
+        index: '01',
+        eyebrow: 'Acquisition',
         title: 'Mobile devices',
         description:
           'Repair, data extraction, and review of audio, images, messages, and messaging app content with forensic traceability.',
+        tags: ['Extraction', 'Messaging', 'Traceability'],
       },
       {
+        index: '02',
+        eyebrow: 'Preservation',
         title: 'Digital evidence and documents',
         description:
           'Digital forensics, evidence preservation and indexing, structured case file ingestion with SHA-256 cryptographic verification, electronic contracts, and analysis of potential alterations.',
+        tags: ['Digital evidence', 'SHA-256', 'Case files'],
       },
       {
+        index: '03',
+        eyebrow: 'Compliance',
         title: 'Technical and legal analysis',
         description:
           'Chain-of-custody workflows, forensic compliance, on-premise legal retrieval tracing every claim to its exact source across IBM and Oracle environments, and exportable forensic reports.',
+        tags: ['Chain of custody', 'Legal-RAG', 'Reports'],
+      },
+    ],
+    pipelineLabel: 'AUDITABLE WORKFLOW',
+    pipelineTitle: 'How the architecture works',
+    pipelineIntro:
+      'Every case file moves through a deterministic, local workflow designed to stand up to technical and judicial review.',
+    pipeline: [
+      {
+        index: '01',
+        eyebrow: 'Ingestion',
+        title: 'Capture & SHA-256 hashing',
+        description: 'Structured parsing of documents and artifacts while preserving page metadata and cryptographic integrity from origin.',
+      },
+      {
+        index: '02',
+        eyebrow: 'Indexing',
+        title: 'Structuring & Legal-RAG',
+        description: 'Traceable chunking and local indexing of case files, statutes, and evidence for auditable retrieval.',
+      },
+      {
+        index: '03',
+        eyebrow: 'Validation',
+        title: 'On-premise Trust & Safety',
+        description: 'Anti-hallucination checks, reliability verification, and bias mitigation running on IBM and Oracle ecosystems.',
+      },
+      {
+        index: '04',
+        eyebrow: 'Output',
+        title: 'Exportable report & XAI',
+        description: 'Timestamped deliverable mapping every claim directly to its exact passage in the underlying source.',
+      },
+    ],
+    reposLabel: 'REPOSITORY ECOSYSTEM',
+    reposTitle: 'Featured repositories',
+    reposIntro: 'Reference architectures and forensic support tools led by SHA256.US on GitHub.',
+    primaryBadge: 'FLAGSHIP PROJECT · SHA256.US',
+    viewRepo: 'View repository on GitHub',
+    exploreLabel: 'NEXT STEPS',
+    exploreTitle: 'Explore the portfolio',
+    shortcutsAria: 'Profile shortcuts',
+    shortcuts: [
+      {
+        subTitle: 'Repositories and tools',
+        title: 'Explore my projects',
+        description: 'Open-source digital forensics, Legal-RAG, and compliance architectures.',
+        href: withBase(localizedPath('/projects/', locale)),
+        external: false,
+      },
+      {
+        subTitle: 'Background and credentials',
+        title: 'About me',
+        description: 'Education, 9 verifiable certifications, experience, and methodology.',
+        href: withBase(localizedPath('/experience/', locale)),
+        external: false,
+      },
+      {
+        subTitle: 'Firm and official portal',
+        title: 'SHA256.US',
+        description: 'Digital forensics, evidence preservation, and chain-of-custody services.',
+        href: WEBSITE_URL,
+        external: true,
+      },
+      {
+        subTitle: 'Articles and technical notes',
+        title: 'Blog',
+        description: 'Guides on digital preservation, cryptographic hashes, and governed AI.',
+        href: withBase(localizedPath('/blog/', locale)),
+        external: false,
       },
     ],
   },
 }[locale];
 ---
 
-<section class="section" aria-labelledby="project-areas-title">
-  <div class="mb-6 max-w-[46rem]">
-    <p class="font-mono text-sm font-bold tracking-[0.12em] text-accent uppercase">{content.label}</p>
-    <h1 id="project-areas-title" class="mt-2 text-[clamp(1.8rem,4vw,2.7rem)] leading-tight tracking-[-0.03em]">
-      {content.title}
-    </h1>
-    <p class="mt-3 max-w-[42rem] leading-[1.6] text-ink-soft">{content.intro}</p>
-  </div>
+<section class="carbon-section" aria-labelledby="project-areas-title">
+  <p class="carbon-section-eyebrow">{content.label}</p>
+  <h2 id="project-areas-title" class="carbon-section-heading">{content.title}</h2>
+  <p class="carbon-section-intro">{content.intro}</p>
 
-  <div class="grid gap-5 md:grid-cols-3">
+  <div class="carbon-card-grid md:grid-cols-3">
     {content.areas.map((area) => (
-      <article class="border-2 border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)]">
-        <h2 class="m-0 text-[1.4rem] leading-[1.2] font-bold tracking-[-0.02em] text-ink">{area.title}</h2>
-        <p class="mt-3 mb-0 leading-[1.6] text-ink-soft">{area.description}</p>
-      </article>
+      <CarbonInfoCard
+        index={area.index}
+        eyebrow={area.eyebrow}
+        title={area.title}
+        description={area.description}
+        tags={area.tags}
+        headingLevel="h3"
+      />
     ))}
   </div>
+</section>
+
+<section class="carbon-section" id="architecture" aria-labelledby="architecture-title">
+  <p class="carbon-section-eyebrow">{content.pipelineLabel}</p>
+  <h2 id="architecture-title" class="carbon-section-heading">{content.pipelineTitle}</h2>
+  <p class="carbon-section-intro">{content.pipelineIntro}</p>
+
+  <div class="carbon-card-grid sm:grid-cols-2 lg:grid-cols-4">
+    {content.pipeline.map((step) => (
+      <CarbonInfoCard
+        index={step.index}
+        eyebrow={step.eyebrow}
+        title={step.title}
+        description={step.description}
+        headingLevel="h3"
+      />
+    ))}
+  </div>
+</section>
+
+<section class="carbon-section" id="repositories" aria-labelledby="repositories-title">
+  <p class="carbon-section-eyebrow">{content.reposLabel}</p>
+  <h2 id="repositories-title" class="carbon-section-heading">{content.reposTitle}</h2>
+  <p class="carbon-section-intro">{content.reposIntro}</p>
+
+  <div class="carbon-card-grid md:grid-cols-2">
+    <div class="md:col-span-2">
+      <CarbonFeatureCard
+        eyebrow={primaryProject.role[locale]}
+        badge={content.primaryBadge}
+        title={primaryProject.name}
+        subtitle={primaryProject.repoSlug}
+        description={primaryProject.description[locale]}
+        tags={primaryProject.focus[locale]}
+        href={primaryProject.url}
+        external
+        ctaLabel={content.viewRepo}
+        variant="dark"
+      />
+    </div>
+    {secondaryProjects.map((project) => (
+      <CarbonResourceCard
+        subTitle={project.role[locale]}
+        title={project.name}
+        meta={project.repoSlug}
+        description={project.description[locale]}
+        tags={project.focus[locale]}
+        href={project.url}
+        external
+        actionLabel={content.viewRepo}
+      />
+    ))}
+  </div>
+</section>
+
+<section class="carbon-section" id="explore" aria-labelledby="explore-title">
+  <p class="carbon-section-eyebrow">{content.exploreLabel}</p>
+  <h2 id="explore-title" class="carbon-section-heading">{content.exploreTitle}</h2>
+
+  <nav aria-label={content.shortcutsAria}>
+    <div class="carbon-card-grid sm:grid-cols-2">
+      {content.shortcuts.map((item) => (
+        <CarbonResourceCard
+          subTitle={item.subTitle}
+          title={item.title}
+          description={item.description}
+          href={item.href}
+          external={item.external}
+        />
+      ))}
+    </div>
+  </nav>
 </section>

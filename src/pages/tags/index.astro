@@ -1,24 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/components/Layout.astro';
-import Lede from '@/components/Lede.astro';
-import PageHero from '@/components/PageHero.astro';
+import PageHeader from '@/components/carbon/PageHeader.astro';
 import TagCloudSection from '@/components/tags/TagCloudSection.astro';
 import { getAllTags } from '@/lib/tags';
 import { SITE_NAME } from '@/lib/site';
 import { getLocale, getMessages } from '@/lib/i18n';
+import { getMainTabs } from '@/lib/navigation';
 
 const locale = getLocale(Astro.url.pathname);
 const message = getMessages(locale);
 const title = locale === 'es' ? 'Etiquetas' : 'Tags';
 const tags = getAllTags((await getCollection('blog')).filter((post) => post.data.locale === locale));
+const tabs = getMainTabs(locale, 'blog');
 ---
 
 <Layout title={`${title} — ${SITE_NAME}`} description={message.tagsDescription} canonicalPath="/tags/">
   <main class="content-shell">
-    <PageHero title={title} hideTitle>
-      <Lede>{message.tagsDescription}</Lede>
-    </PageHero>
+    <PageHeader title={title} eyebrow={locale === 'es' ? 'ÍNDICE TEMÁTICO' : 'TOPIC INDEX'} subtitle={message.tagsDescription} tabs={tabs} />
     <TagCloudSection locale={locale} tags={tags} />
   </main>
 </Layout>

@@ -17,14 +17,12 @@ const locale = getLocale(Astro.url.pathname);
 const message = getMessages(locale);
 const thumbnailUrl = withBase(postImage(post));
 const thumbnailAlt = postImageAlt(post);
+const postUrl = withBase(localizedPath(`/blog/${postSlug(post)}/`, locale));
 ---
 
-<article class="group border-2 border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)] transition-[translate,box-shadow] duration-120 ease-[ease] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[3px_3px_0_0_var(--ink)]">
-  <a
-    class="grid items-start gap-6 md:grid-cols-[15rem_minmax(0,1fr)]"
-    href={withBase(localizedPath(`/blog/${postSlug(post)}/`, locale))}
-  >
-    <div class="overflow-hidden border-2 border-ink bg-bg shadow-[4px_4px_0_0_var(--ink)]">
+<article class="carbon-article-card">
+  <a class="carbon-article-main" href={postUrl}>
+    <div class="carbon-article-media">
       <img
         src={thumbnailUrl}
         alt={thumbnailAlt}
@@ -32,29 +30,133 @@ const thumbnailAlt = postImageAlt(post);
         height="252"
         loading="lazy"
         decoding="async"
-        class="aspect-[1200/630] h-auto w-full object-cover transition-transform duration-200 ease-[ease] group-hover:scale-[1.03]"
       />
     </div>
-    <div>
-      <h2 class="m-0 text-[clamp(1.45rem,3vw,2.05rem)] leading-none font-bold tracking-[0.005em] text-ink transition-colors duration-160 ease-[ease] group-hover:text-accent">
-        {post.data.title}
-      </h2>
-      <div class="mt-3">
-        <span class="inline-flex border-2 border-ink font-heading text-[0.95rem] leading-none font-bold tracking-[0.04em] shadow-[3px_3px_0_0_var(--ink)]">
-          <span class="bg-bg px-3 py-1 text-ink">{formatPostDate(post.data.date, locale)}</span>
-          {latest && <span class="border-l-2 border-ink bg-accent px-3 py-1 text-bg">{message.latest}</span>}
-        </span>
+    <div class="carbon-article-content">
+      <div class="carbon-article-meta">
+        <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, locale)}</time>
+        {latest && <span class="carbon-article-badge">{message.latest}</span>}
       </div>
-      <p class="mt-4 mb-0 leading-[1.55] text-[color-mix(in_srgb,var(--ink)_62%,var(--muted))]">
-        {post.data.description}
-      </p>
+      <h2 class="carbon-article-title">{post.data.title}</h2>
+      <p class="carbon-article-desc">{post.data.description}</p>
     </div>
   </a>
-  {tags.length > 0 && (
-    <p class="mt-4 mb-0 flex max-w-[680px] flex-wrap gap-2">
-      {tags.map((tag) => (
-        <Tag href={withBase(localizedPath(`/tags/${slugifyTag(tag)}/`, locale))}>#{tag}</Tag>
-      ))}
-    </p>
-  )}
+
+  <div class="carbon-article-footer">
+    {tags.length > 0 ? (
+      <div class="carbon-article-tags">
+        {tags.map((tag) => (
+          <Tag href={withBase(localizedPath(`/tags/${slugifyTag(tag)}/`, locale))}>#{tag}</Tag>
+        ))}
+      </div>
+    ) : (
+      <span></span>
+    )}
+    <a class="carbon-article-arrow" href={postUrl} aria-label={post.data.title} tabindex="-1">
+      →
+    </a>
+  </div>
 </article>
+
+<style>
+  .carbon-article-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .carbon-article-card:hover {
+    background: var(--cds-layer-hover-01);
+  }
+
+  .carbon-article-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .carbon-article-media {
+    border-bottom: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-02);
+    overflow: hidden;
+  }
+
+  .carbon-article-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .carbon-article-content {
+    padding: 1.25rem 1.5rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .carbon-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--cds-text-helper);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .carbon-article-badge {
+    padding: 0.1rem 0.45rem;
+    background: var(--cds-interactive);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .carbon-article-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--cds-text-primary);
+  }
+
+  .carbon-article-card:hover .carbon-article-title {
+    color: var(--cds-link-primary);
+  }
+
+  .carbon-article-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--cds-text-secondary);
+  }
+
+  .carbon-article-footer {
+    padding: 1rem 1.5rem 1.25rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .carbon-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .carbon-article-arrow {
+    flex: none;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--cds-text-primary);
+  }
+</style>

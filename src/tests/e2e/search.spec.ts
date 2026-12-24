@@ -56,9 +56,9 @@ test('search overlay explains when nothing matches', async ({ page }) => {
 test('English search returns English localized results', async ({ page }) => {
   await page.goto('/en/');
   await page.locator('#search-open').click();
-  await page.locator('#search-input').fill('markdown');
+  await page.locator('#search-input').fill('IBM');
 
   const firstResult = page.locator('.search-result').first();
   await expect(firstResult).toBeVisible();
-  await expect(firstResult).toHaveAttribute('href', '/en/blog/markdown-features/');
+  await expect(firstResult).toHaveAttribute('href', '/en/blog/ibm-governed-reasoning-ai/');
 });

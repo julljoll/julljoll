@@ -1,4 +1,5 @@
 ---
+import CarbonInfoCard from '@/components/carbon/CarbonInfoCard.astro';
 import type { Locale } from '@/lib/i18n';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const text = {
   es: {
+    eyebrow: 'FORMACIÓN ACADÉMICA',
     title: 'Educación',
     law: 'Licenciatura en Derecho',
     lawDetail: 'Universidad Nacional Experimental de los Llanos Occidentales “Ezequiel Zamora” · Barinas, Venezuela',
@@ -19,6 +21,7 @@ const text = {
     note: 'La carrera de Derecho aporta contexto para el análisis de marcos normativos y la comunicación de información jurídica y técnica.',
   },
   en: {
+    eyebrow: 'ACADEMIC BACKGROUND',
     title: 'Education',
     law: 'Law degree',
     lawDetail: 'Universidad Nacional Experimental de los Llanos Occidentales “Ezequiel Zamora” · Barinas, Venezuela',
@@ -32,21 +35,13 @@ const text = {
 }[locale];
 ---
 
-<section class="section" aria-labelledby="about-education-title">
-  <h2 id="about-education-title" class="mb-6 text-[clamp(1.8rem,4vw,2.5rem)] leading-tight tracking-[-0.03em]">
-    {text.title}
-  </h2>
-  <div class="grid gap-5 md:grid-cols-2">
-    <article class="border-2 border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)]">
-      <p class="m-0 font-mono text-sm font-bold tracking-[0.12em] text-accent uppercase">{text.lawDate}</p>
-      <h3 class="mt-2 mb-1 text-xl font-bold">{text.law}</h3>
-      <p class="m-0 leading-[1.6] text-ink-soft">{text.lawDetail}</p>
-    </article>
-    <article class="border-2 border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)]">
-      <p class="m-0 font-mono text-sm font-bold tracking-[0.12em] text-accent uppercase">{text.designDate}</p>
-      <h3 class="mt-2 mb-1 text-xl font-bold">{text.design}</h3>
-      <p class="m-0 leading-[1.6] text-ink-soft">{text.designDetail}</p>
-    </article>
+<section class="carbon-section" aria-labelledby="about-education-title">
+  <p class="carbon-section-eyebrow">{text.eyebrow}</p>
+  <h2 id="about-education-title" class="carbon-section-heading">{text.title}</h2>
+  <p class="carbon-section-intro">{text.note}</p>
+
+  <div class="carbon-card-grid md:grid-cols-2">
+    <CarbonInfoCard eyebrow={text.lawDate} title={text.law} description={text.lawDetail} headingLevel="h3" />
+    <CarbonInfoCard eyebrow={text.designDate} title={text.design} description={text.designDetail} headingLevel="h3" />
   </div>
-  <p class="mt-5 max-w-[56rem] leading-[1.6] text-ink-soft">{text.note}</p>
 </section>

@@ -3,12 +3,10 @@ import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faMagnifyingGlass, faRss } from '@fortawesome/free-solid-svg-icons';
 import Icon from '@/components/Icon.astro';
 import ContactLinks from '@/components/header/ContactLinks.astro';
-import { ANIMATED_UNDERLINE_CLASSES } from '@/lib/animatedUnderline';
 import { withBase, withoutBase } from '@/lib/paths';
 import { GITHUB_URL, LINKEDIN_URL, SITE_NAME } from '@/lib/site';
 import { getMessages, localizedPath, type Locale } from '@/lib/i18n';
 import BrandLogo from './BrandLogo.astro';
-import ThemePicker from './ThemePicker.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -37,48 +35,59 @@ const navMenuItems = [
   {
     href: withBase(localizedPath('/blog/', locale)),
     title: message.blog,
-    current: currentPath.startsWith('/blog') || currentPath.startsWith('/tags'),
+    current: currentPath.startsWith('/blog') || currentPath.startsWith('/en/blog') || currentPath.startsWith('/tags') || currentPath.startsWith('/en/tags'),
   },
 ];
 ---
 
-<header class="sticky top-0 z-20 border-b-5 border-ink bg-bg">
-  <nav class="nav" aria-label={locale === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+<header class="carbon-header">
+  <nav class="carbon-header-nav" aria-label={locale === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+    <button
+      type="button"
+      id="nav-menu-toggle"
+      class="nav-menu-button"
+      aria-label={locale === 'es' ? 'Abrir navegación' : 'Open navigation'}
+      aria-controls="carbon-sidenav"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
     <a class="brand" href={withBase(localizedPath('/', locale))} aria-label={SITE_NAME}>
       <BrandLogo />
       <span>{SITE_NAME}</span>
     </a>
 
-    <div class:list={['nav-links', ...ANIMATED_UNDERLINE_CLASSES]}>
-      {navMenuItems.map((item) => {
-        return (
-          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-            {item.title}
-          </a>
-        );
-      })}
+    <div class="header-links">
+      {navMenuItems.map((item) => (
+        <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+          {item.title}
+        </a>
+      ))}
     </div>
 
-    <div class="flex items-center gap-[0.45rem] max-[860px]:ml-auto">
-      <div class="flex items-center gap-[0.45rem] max-sm:hidden">
-        <button class="nav-icon-link" type="button" id="search-open" aria-label={message.searchLabel}>
-          <Icon icon={faMagnifyingGlass} />
-        </button>
-        <a class="nav-icon-link" href={GITHUB_URL} aria-label={message.github} target="_blank" rel="noopener">
+    <div class="header-utilities">
+      <button class="header-icon-btn" type="button" id="search-open" aria-label={message.searchLabel} title={message.searchLabel}>
+        <Icon icon={faMagnifyingGlass} />
+      </button>
+
+      <div class="header-desktop-utils">
+        <a class="header-icon-btn" href={GITHUB_URL} aria-label={message.github} title={message.github} target="_blank" rel="noopener noreferrer">
           <Icon icon={faGithub} />
         </a>
         {LINKEDIN_URL && (
-          <a class="nav-icon-link" href={LINKEDIN_URL} aria-label={message.linkedin} target="_blank" rel="noopener">
+          <a class="header-icon-btn" href={LINKEDIN_URL} aria-label={message.linkedin} title={message.linkedin} target="_blank" rel="noopener noreferrer">
             <Icon icon={faLinkedin} />
           </a>
         )}
-        <div class="contact-links-desktop">
-          <ContactLinks locale={locale} />
-        </div>
-        <a class="nav-icon-link" href={withBase('/rss.xml')} aria-label={message.rss}>
+        <ContactLinks locale={locale} surface="header" />
+        <a class="header-icon-btn" href={withBase('/rss.xml')} aria-label={message.rss} title={message.rss}>
           <Icon icon={faRss} />
         </a>
       </div>
+
       <a
         class="language-link"
         href={withBase(localizedPath(Astro.url.pathname, locale === 'es' ? 'en' : 'es'))}
@@ -87,103 +96,185 @@ const navMenuItems = [
       >
         {message.switchLanguage}
       </a>
-      <ThemePicker locale={locale} />
+
       <ThemeToggle locale={locale} />
     </div>
-
-    <details class="hidden max-[860px]:flex">
-      <summary class="nav-menu-button" aria-label={locale === 'es' ? 'Abrir navegación' : 'Open navigation'}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </summary>
-      <div class="nav-menu-panel">
-        {navMenuItems.map((item) => {
-          return (
-            <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-              {item.title}
-            </a>
-          );
-        })}
-        <ContactLinks locale={locale} />
-      </div>
-    </details>
   </nav>
 </header>
 
 <style>
-  @reference "@/styles/global.css";
-
-  .nav {
-    @apply relative mx-auto flex max-w-(--max) items-center justify-between gap-4 px-5 py-[0.85rem];
-    @apply max-sm:gap-2 max-sm:px-4;
+  .carbon-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    height: var(--cds-header-height);
+    background: var(--cds-shell-bg);
+    color: var(--cds-shell-text);
+    border-bottom: 1px solid var(--cds-shell-border);
   }
 
-  .brand {
-    @apply inline-flex items-center gap-[0.95rem] font-heading text-[1.3rem] font-bold tracking-[-0.02em] text-ink;
-    @apply max-sm:gap-[0.6rem] max-sm:text-[1.1rem];
-  }
-
-  .nav-links {
-    @apply flex items-center gap-5 font-heading font-semibold text-[1rem] text-ink max-[860px]:hidden;
-  }
-
-  .nav-links a:hover,
-  .nav-links a[aria-current='page'] {
-    @apply text-accent;
+  .carbon-header-nav {
+    height: 100%;
+    display: flex;
+    align-items: stretch;
   }
 
   .nav-menu-button {
-    @apply inline-flex size-[2.1rem] list-none flex-col items-center justify-center gap-[0.22rem];
-    @apply rounded-none border-2 border-ink bg-bg-elevated text-ink shadow-[3px_3px_0_0_var(--ink)];
-    @apply transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 3rem;
+    height: 100%;
+    flex: none;
+    background: transparent;
+    border: 0;
+    border-right: 1px solid #262626;
+    color: #f4f4f4;
+    cursor: pointer;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
-  .nav-menu-button::-webkit-details-marker {
-    display: none;
-  }
-  .nav-menu-button::marker {
-    content: '';
+  .nav-menu-button:hover {
+    background: var(--cds-shell-hover);
   }
 
   .nav-menu-button span {
-    @apply block h-0.5 w-[0.92rem] bg-current;
+    display: block;
+    width: 1rem;
+    height: 1.5px;
+    background: currentColor;
   }
 
-  .nav-menu-panel {
-    @apply absolute top-[calc(100%_+_0.5rem)] right-5 z-30 grid min-w-[min(18rem,calc(100vw-2rem))] p-[0.35rem];
-    @apply rounded-none border-2 border-ink bg-bg-elevated shadow-[4px_4px_0_0_var(--ink)];
+  @media (min-width: 1056px) {
+    .nav-menu-button {
+      display: none;
+    }
   }
 
-  .nav-menu-panel a {
-    @apply rounded-none px-[0.7rem] py-[0.62rem] font-heading text-[0.9rem] font-semibold text-ink;
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0 1.25rem;
+    font-family: var(--heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #f4f4f4;
+    white-space: nowrap;
+    border-right: 1px solid #262626;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
-  .nav-menu-panel > :global(.contact-links) {
-    @apply flex-wrap border-t-2 border-ink p-[0.55rem];
+  .brand:hover {
+    background: var(--cds-shell-hover);
+    color: #ffffff;
   }
 
-  .contact-links-desktop {
-    @apply max-[860px]:hidden;
+  .header-links {
+    display: none;
+    align-items: stretch;
   }
 
-  .nav-menu-panel a:hover,
-  .nav-menu-panel a[aria-current='page'] {
-    @apply bg-accent text-bg;
+  @media (min-width: 1056px) {
+    .header-links {
+      display: flex;
+    }
   }
 
-  .nav-icon-link {
-    @apply inline-flex size-[2.1rem] items-center justify-center rounded-none border-2 border-ink bg-bg-elevated text-ink;
-    @apply shadow-[3px_3px_0_0_var(--ink)] transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
+  .header-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #c6c6c6;
+    border-bottom: 2px solid transparent;
+    transition:
+      background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9),
+      color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .header-links a:hover {
+    background: var(--cds-shell-hover);
+    color: #f4f4f4;
+  }
+
+  .header-links a[aria-current='page'] {
+    color: #ffffff;
+    font-weight: 500;
+    border-bottom-color: #0f62fe;
+  }
+
+  .header-utilities {
+    margin-left: auto;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .header-desktop-utils {
+    display: none;
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .header-desktop-utils {
+      display: flex;
+    }
+  }
+
+  .header-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    color: #f4f4f4;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .header-icon-btn:hover {
+    background: var(--cds-shell-hover);
+    color: #ffffff;
   }
 
   .language-link {
-    @apply rounded-none border-2 border-ink bg-bg-elevated px-2 py-1 font-heading text-[0.78rem] font-bold text-ink shadow-[3px_3px_0_0_var(--ink)];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #f4f4f4;
+    border-left: 1px solid #262626;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
-  .nav-menu-button:hover,
-  [open] > .nav-menu-button,
-  .nav-icon-link:hover {
-    @apply translate-x-[1px] translate-y-[1px] shadow-[2px_2px_0_0_var(--ink)];
+  .language-link:hover {
+    background: var(--cds-shell-hover);
+    color: #ffffff;
+  }
+
+  @media (max-width: 480px) {
+    .brand {
+      padding: 0 0.75rem;
+    }
+
+    .language-link {
+      padding: 0 0.6rem;
+    }
+
+    .header-icon-btn {
+      width: 2.5rem;
+    }
   }
 </style>

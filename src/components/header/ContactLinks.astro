@@ -7,16 +7,17 @@ import { EMAIL_URL, INSTAGRAM_URL, WEBSITE_LABEL, WEBSITE_URL, WHATSAPP_URL, X_U
 
 interface Props {
   locale: Locale;
+  surface?: 'header' | 'sidenav';
 }
 
-const { locale } = Astro.props;
+const { locale, surface = 'header' } = Astro.props;
 const labels =
   locale === 'es'
     ? { whatsapp: 'WhatsApp', instagram: 'Instagram', x: 'X', email: 'Correo electrónico', website: 'Sitio web' }
     : { whatsapp: 'WhatsApp', instagram: 'Instagram', x: 'X', email: 'Email', website: 'Website' };
 ---
 
-<div class="contact-links">
+<div class:list={['contact-links', `contact-links--${surface}`]}>
   <a
     class="contact-icon-link"
     href={WHATSAPP_URL}
@@ -63,18 +64,48 @@ const labels =
 </div>
 
 <style>
-  @reference "@/styles/global.css";
-
   .contact-links {
-    @apply flex items-center gap-[0.45rem];
+    display: flex;
+    align-items: stretch;
+  }
+
+  .contact-links--sidenav {
+    flex-wrap: wrap;
+    gap: 0.25rem;
   }
 
   .contact-icon-link {
-    @apply inline-flex size-[2.1rem] shrink-0 items-center justify-center rounded-none border-2 border-ink bg-bg-elevated text-ink;
-    @apply shadow-[3px_3px_0_0_var(--ink)] transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition:
+      background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9),
+      color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
-  .contact-icon-link:hover {
-    @apply translate-x-[1px] translate-y-[1px] bg-accent text-bg shadow-[2px_2px_0_0_var(--ink)];
+  .contact-links--header .contact-icon-link {
+    width: 2.5rem;
+    height: 100%;
+    color: #f4f4f4;
+  }
+
+  .contact-links--header .contact-icon-link:hover {
+    background: var(--cds-shell-hover);
+    color: #ffffff;
+  }
+
+  .contact-links--sidenav .contact-icon-link {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-02);
+    color: var(--cds-text-primary);
+  }
+
+  .contact-links--sidenav .contact-icon-link:hover {
+    background: var(--cds-interactive);
+    border-color: var(--cds-interactive);
+    color: #ffffff;
   }
 </style>

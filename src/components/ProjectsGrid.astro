@@ -9,13 +9,19 @@ interface Props {
 const { locale } = Astro.props;
 const labels = {
   es: {
+    eyebrow: 'ECOSISTEMA GITHUB',
     section: 'Proyectos seleccionados',
+    intro:
+      'Cada tarjeta resume el rol técnico, el repositorio oficial y las áreas de enfoque. Haz clic en el enlace inferior para inspeccionar el código fuente en GitHub.',
     primaryBadge: 'PROYECTO PRINCIPAL · SHA256.US',
     repoLabel: 'Repositorio:',
     open: 'Ver repositorio en GitHub',
   },
   en: {
+    eyebrow: 'GITHUB ECOSYSTEM',
     section: 'Selected projects',
+    intro:
+      'Each card summarizes the technical role, official repository, and focus areas. Follow the link at the bottom to inspect the source code on GitHub.',
     primaryBadge: 'PRIMARY PROJECT · SHA256.US',
     repoLabel: 'Repository:',
     open: 'View repository on GitHub',
@@ -23,38 +29,36 @@ const labels = {
 }[locale];
 ---
 
-<section class="section" aria-label={labels.section}>
-  <h2 class="sr-only">{labels.section}</h2>
-  <div class="grid gap-5 md:grid-cols-2">
+<section class="carbon-section" aria-labelledby="selected-projects-title">
+  <p class="carbon-section-eyebrow">{labels.eyebrow}</p>
+  <h2 id="selected-projects-title" class="carbon-section-heading">{labels.section}</h2>
+  <p class="carbon-section-intro">{labels.intro}</p>
+
+  <div class="carbon-card-grid md:grid-cols-2">
     {FEATURED_PROJECTS.map((project) => (
       <article class:list={['project-card', project.primary && 'project-card-primary']}>
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono text-xs font-bold tracking-[0.06em] text-accent uppercase">
-            {project.role[locale]}
-          </span>
-          {project.primary && (
-            <span class="border-2 border-ink bg-accent px-2.5 py-0.5 font-mono text-xs font-bold tracking-[0.06em] text-bg uppercase shadow-[2px_2px_0_0_var(--ink)]">
-              {labels.primaryBadge}
-            </span>
-          )}
+        <div class="project-card-top">
+          <div class="project-card-meta">
+            <span class="project-card-role">{project.role[locale]}</span>
+            {project.primary && <span class="project-card-badge">{labels.primaryBadge}</span>}
+          </div>
+          <h2>{project.name}</h2>
+          <p class="project-card-repo">
+            {labels.repoLabel} <strong>{project.repoSlug}</strong>
+          </p>
+          <p class="project-card-desc">{project.description[locale]}</p>
+          <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
+            {project.focus[locale].map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
         </div>
-        <h2>{project.name}</h2>
-        <p class="mt-1 mb-0 font-mono text-xs text-ink-soft">
-          {labels.repoLabel} <strong class="text-ink">{project.repoSlug}</strong>
-        </p>
-        <p>{project.description[locale]}</p>
-        <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
-          {project.focus[locale].map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <div class="mt-auto flex flex-wrap items-center justify-between gap-4">
+
+        <div class="project-card-footer">
           <a href={project.url} target="_blank" rel="noopener noreferrer">
-            {labels.open} <span aria-hidden="true">↗</span>
+            <span>{labels.open}</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          {project.primary && (
-            <span class="font-mono text-xs font-bold text-ink-soft">SHA256.US · Digital Forensics</span>
-          )}
         </div>
       </article>
     ))}
@@ -62,37 +66,159 @@ const labels = {
 </section>
 
 <style>
-  @reference "@/styles/global.css";
-
   .project-card {
-    @apply flex flex-col border-2 border-ink bg-bg-elevated p-6 shadow-[6px_6px_0_0_var(--ink)];
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    min-height: 15rem;
+    transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .project-card-primary {
-    @apply md:col-span-2 border-3 bg-bg-elevated p-7 shadow-[8px_8px_0_0_var(--ink)];
+    grid-column: 1 / -1;
+    padding: 2rem;
+    background: #161616;
+    color: #f4f4f4;
+    border-top: 3px solid #0f62fe;
+  }
+
+  .project-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .project-card-role {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cds-link-primary);
+  }
+
+  .project-card-primary .project-card-role {
+    color: #78a9ff;
+  }
+
+  .project-card-badge {
+    padding: 0.15rem 0.6rem;
+    background: #0f62fe;
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .project-card h2 {
-    @apply m-0 text-[1.4rem] leading-[1.2] font-bold tracking-[-0.02em] text-ink;
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: inherit;
   }
 
   .project-card-primary h2 {
-    @apply text-[clamp(1.6rem,3vw,2.1rem)];
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
   }
 
-  .project-card p {
-    @apply mt-3 mb-0 leading-[1.6] text-ink-soft;
+  .project-card-repo {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--cds-text-helper);
+  }
+
+  .project-card-primary .project-card-repo {
+    color: #c6c6c6;
+  }
+
+  .project-card-primary .project-card-repo strong {
+    color: #f4f4f4;
+  }
+
+  .project-card-desc {
+    margin: 0.35rem 0 0;
+    max-width: 56rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--cds-text-secondary);
+  }
+
+  .project-card-primary .project-card-desc {
+    color: #c6c6c6;
+    font-size: 1rem;
   }
 
   .project-card ul {
-    @apply mt-4 mb-5 flex list-none flex-wrap gap-2 p-0;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 
   .project-card li {
-    @apply border-2 border-ink bg-bg px-2 py-1 font-mono text-xs font-bold text-ink;
+    padding: 0.15rem 0.55rem;
+    background: var(--cds-tag-bg);
+    color: var(--cds-tag-text);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+  }
+
+  .project-card-primary li {
+    background: #262626;
+    color: #f4f4f4;
+    border: 1px solid #393939;
+  }
+
+  .project-card-footer {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cds-border-subtle);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .project-card-primary .project-card-footer {
+    border-top-color: #393939;
   }
 
   .project-card a {
-    @apply mt-auto w-fit font-heading font-bold text-accent underline decoration-2 underline-offset-4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--cds-link-primary);
+    transition: color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .project-card a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .project-card-primary a {
+    color: #78a9ff;
+  }
+
+  .project-card-primary a:hover {
+    color: #ffffff;
   }
 </style>

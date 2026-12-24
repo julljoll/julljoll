@@ -12,16 +12,19 @@ interface Props {
 const { headings, label } = Astro.props;
 ---
 
-<div class="article-layout section">
+<div class="article-layout carbon-section">
   <aside class="article-toc" aria-label={label}>
     {headings.length > 0 && (
-      <nav class="grid border-l-[3px] border-ink">
-        {headings.map((heading) => (
-          <a href={`#${heading.slug}`} data-heading-link={heading.slug}>
-            {heading.text}
-          </a>
-        ))}
-      </nav>
+      <>
+        <p class="article-toc-title">{label}</p>
+        <nav class="article-toc-nav">
+          {headings.map((heading) => (
+            <a href={`#${heading.slug}`} data-heading-link={heading.slug}>
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+      </>
     )}
   </aside>
   <slot />
@@ -64,31 +67,65 @@ const { headings, label } = Astro.props;
 </script>
 
 <style>
-  @reference "@/styles/global.css";
-
   .article-layout {
-    @apply relative grid grid-cols-[minmax(8rem,12rem)_minmax(0,860px)] items-start gap-[clamp(2rem,6vw,4rem)] pt-16;
-    @apply border-t-0;
-    @apply max-[1040px]:block max-[1040px]:max-w-[860px] max-sm:pt-[2.25rem];
+    display: grid;
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 46rem);
+    align-items: start;
+    gap: 3rem;
+    padding-top: 2.5rem;
   }
 
   .article-toc {
-    @apply sticky top-24 pt-[0.35rem] text-[0.78rem] max-[1040px]:hidden;
-    color: color-mix(in srgb, var(--ink) 58%, var(--muted));
+    position: sticky;
+    top: calc(var(--cds-header-height) + 2rem);
+    font-size: 0.8125rem;
+  }
+
+  .article-toc-title {
+    margin: 0 0 0.625rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cds-text-helper);
+  }
+
+  .article-toc-nav {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--cds-border-subtle);
   }
 
   .article-toc a {
-    @apply -ml-[3px] block border-l-[3px] border-transparent py-1.5 pl-3 leading-[1.35];
-    @apply transition-[border-color,color] duration-150 ease-[ease];
-    color: color-mix(in srgb, var(--ink) 75%, var(--muted));
+    margin-left: -1px;
+    display: block;
+    border-left: 2px solid transparent;
+    padding: 0.4rem 0 0.4rem 0.875rem;
+    line-height: 1.35;
+    color: var(--cds-text-secondary);
+    transition:
+      border-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9),
+      color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .article-toc a:hover,
   .article-toc a[aria-current='true'] {
-    @apply border-accent text-accent;
+    border-left-color: var(--cds-interactive);
+    color: var(--cds-link-primary);
   }
 
   .article-toc a[aria-current='true'] {
-    @apply font-bold;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .article-layout {
+      display: block;
+    }
+
+    .article-toc {
+      display: none;
+    }
   }
 </style>
