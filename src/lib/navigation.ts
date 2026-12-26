@@ -1,4 +1,4 @@
-import type { PageTab } from '@/components/carbon/PageHeader.astro';
+import type { PageTab } from '@/components/organisms/PageHeader.astro';
 import { getMessages, localizedPath, type Locale } from '@/lib/i18n';
 import { withBase } from '@/lib/paths';
 

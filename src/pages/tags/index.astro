@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '@/components/Layout.astro';
-import PageHeader from '@/components/carbon/PageHeader.astro';
-import TagCloudSection from '@/components/tags/TagCloudSection.astro';
+import Layout from '@/components/templates/BaseLayout.astro';
+import PageHeader from '@/components/organisms/PageHeader.astro';
+import TagCloudSection from '@/components/organisms/TagCloudSection.astro';
 import { getAllTags } from '@/lib/tags';
 import { SITE_NAME } from '@/lib/site';
 import { getLocale, getMessages } from '@/lib/i18n';

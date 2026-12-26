@@ -1,0 +1,26 @@
+---
+import CarbonCallout from '@/components/molecules/CarbonCallout.astro';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = {
+  es: {
+    title: 'Alcance pericial',
+    body: 'La formación y experiencia descritas aquí no constituyen por sí solas una acreditación o habilitación como perito. La designación, actuación pericial, elaboración o ratificación de un dictamen y su admisibilidad dependen de la legislación y los requisitos procesales de cada jurisdicción.',
+  },
+  en: {
+    title: 'Forensic scope',
+    body: 'The education and experience described here do not, by themselves, constitute accreditation or qualification as an expert witness. Appointment, forensic practice, preparation or ratification of an expert report, and its admissibility depend on the law and procedural requirements of each jurisdiction.',
+  },
+}[locale];
+---
+
+<section class="carbon-section" aria-labelledby="forensic-scope-title">
+  <CarbonCallout title={text.title} variant="warning" headingLevel="h2" id="forensic-scope-title">
+    <p>{text.body}</p>
+  </CarbonCallout>
+</section>

@@ -60,11 +60,12 @@ Repositorio relacionado con el procesamiento e indexación forense de código ab
 
 - **Licenciatura en Derecho** — Universidad Nacional Experimental de los Llanos Occidentales “Ezequiel Zamora”, Barinas · 2005–2010.
 - **Especialidad en Diseño Digital, Web y Programación** — Mentors International / Mentors4EDU · 2022–2024 (incluye certificación en _Diseño y Programación Web_, Trujillo, septiembre–diciembre de 2023).
+- **12 insignias de IBM SkillsBuild verificables en [Credly](https://www.credly.com/users/jull-ortiz):** _Code Generation and Optimization Using IBM Granite_, _Craft Precise Prompts for AI Models_, _AI-Enabled Applications for Customer Service_, _Team Essentials for Designing AI Solutions_, _Digital Mindset_, _Explore Emerging Tech_, _AI Fundamentals: Language and Vision in AI_, _Data Fundamentals_, _AI Fundamentals: Foundations for Understanding AI_, _Career Management Essentials_, _Cybersecurity Fundamentals_ y _User Experience Design Fundamentals_.
 - **Fundamentos Básicos de la Informática Forense** — [SUSCERTE](https://www.suscerte.gob.ve/) · febrero de 2026. Curso autogestionado sobre fundamentos estructurales y marco jurídico.
-- **Cybersecurity Fundamentals**, **User Experience Design Fundamentals**, **AI Fundamentals: Foundations for Understanding AI** y **Career Management Essentials** — IBM SkillsBuild · credenciales verificables en Credly.
-- **Patentes: un recorrido desde su significado hasta su búsqueda** — Universidad Nacional de Colombia / Coursera · 2025.
-- **Gestión de proyectos con la metodología Agile** — Google / Coursera · 2023.
-- **Crea diseños y prototipos de alta fidelidad en Figma** y **Agile Project: Product Prototype Touchpoint Analysis in Miro** — Coursera · 2022.
+- **Patentes: un recorrido desde su significado hasta su búsqueda** — Universidad Nacional de Colombia / Coursera · 2025 ([verificar](https://coursera.org/verify/DZ34Y9XNV2ZW)).
+- **Gestión de proyectos con la metodología Agile** — Google / Coursera · 2023 ([verificar](https://coursera.org/verify/G2GXFRD8GYSG)).
+- **Agile Project: Product Prototype Touchpoint Analysis in Miro** ([verificar](https://coursera.org/verify/X6RBRBSK6C5L)), **Crea diseños y prototipos de alta fidelidad en Figma** ([verificar](https://coursera.org/verify/PHPHPXAMMM5J)) y **Crea wireframes digitales con Figma** ([verificar](https://coursera.org/verify/A29HKD5UH5ZY)) — Coursera · 2022.
+- Registro completo de credenciales: [Credly](https://www.credly.com/users/jull-ortiz) · [LinkedIn Certifications](https://www.linkedin.com/in/julljoll/details/certifications/).
 
 ## Trayectoria profesional
 

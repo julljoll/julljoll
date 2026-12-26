@@ -1,0 +1,22 @@
+---
+import CarbonResourceCard from '@/components/molecules/CarbonResourceCard.astro';
+import PageHeader from '@/components/organisms/PageHeader.astro';
+import { withBase } from '@/lib/paths';
+import { localizedPath, type Locale, getMessages } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const message = getMessages(locale);
+---
+
+<PageHeader title="404" eyebrow={message.notFound} subtitle={message.notFoundDescription} />
+
+<section class="carbon-section">
+  <div class="carbon-card-grid sm:grid-cols-2">
+    <CarbonResourceCard subTitle="01" title={message.goHome} href={withBase(localizedPath('/', locale))} />
+    <CarbonResourceCard subTitle="02" title={message.browseBlog} href={withBase(localizedPath('/blog/', locale))} />
+  </div>
+</section>

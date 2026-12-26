@@ -1,0 +1,20 @@
+---
+import type { Locale } from '@/lib/i18n';
+import PageHeader from '@/components/organisms/PageHeader.astro';
+import { getMainTabs } from '@/lib/navigation';
+
+interface Props {
+  locale: Locale;
+  description: string;
+}
+
+const { locale, description } = Astro.props;
+const title = locale === 'es' ? 'Proyectos' : 'Projects';
+const eyebrow =
+  locale === 'es'
+    ? 'SHA256.US · Informática Forense y Repositorios Oficiales'
+    : 'SHA256.US · Digital Forensics & Official Repositories';
+const tabs = getMainTabs(locale, 'projects');
+---
+
+<PageHeader title={title} eyebrow={eyebrow} subtitle={description} tabs={tabs} />

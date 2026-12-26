@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCoverImage from '@/components/atoms/PostCoverImage.astro';
+import Tag from '@/components/atoms/Tag.astro';
+import { formatPostDate } from '@/lib/posts';
+import { slugifyTag } from '@/lib/tags';
+import { withBase } from '@/lib/paths';
+import { localizedPath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const { title, description, date } = post.data;
+const tags = post.data.tags.filter((tag) => slugifyTag(tag) !== '');
+---
+
+<header class="article-header">
+  <p class="article-meta">
+    <time datetime={date.toISOString()}>{formatPostDate(date, locale)}</time>
+  </p>
+  <h1 class="article-title">{title}</h1>
+  <p class="article-description">{description}</p>
+  {tags.length > 0 && (
+    <div class="article-tags">
+      {tags.map((tag) => (
+        <Tag href={withBase(localizedPath(`/tags/${slugifyTag(tag)}/`, locale))}>#{tag}</Tag>
+      ))}
+    </div>
+  )}
+  <figure class="article-figure">
+    <PostCoverImage post={post} variant="hero" />
+  </figure>
+</header>
+
+<style>
+  .article-header {
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--cds-border-subtle);
+    padding-bottom: 2rem;
+  }
+
+  .article-meta {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cds-link-primary);
+  }
+
+  .article-title {
+    margin: 0;
+    max-width: 26ch;
+    font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--cds-text-primary);
+  }
+
+  .article-description {
+    margin: 1rem 0 0;
+    max-width: 44rem;
+    font-size: 1.125rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cds-text-secondary);
+  }
+
+  .article-tags {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .article-figure {
+    margin: 1.75rem 0 0;
+    border: 1px solid var(--cds-border-subtle);
+    background: var(--cds-layer-01);
+  }
+</style>

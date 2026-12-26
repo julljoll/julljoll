@@ -6,6 +6,8 @@ export const JOB_TITLE =
   'Data & AI Analyst | Governed, On-Premise AI for Legal, Compliance & Digital Forensics | RAG · Explainable AI · Data Governance';
 export const SITE_URL = 'https://jull.sha256.us';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/julljoll/';
+export const LINKEDIN_CERTIFICATIONS_URL = 'https://www.linkedin.com/in/julljoll/details/certifications/';
+export const CREDLY_PROFILE_URL = 'https://www.credly.com/users/jull-ortiz';
 export const GITHUB_URL = 'https://github.com/julljoll';
 export const SOURCE_URL = 'https://github.com/julljoll/julljoll';
 export const WHATSAPP_URL = 'https://wa.me/584245585474';

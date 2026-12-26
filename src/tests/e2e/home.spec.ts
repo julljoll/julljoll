@@ -90,9 +90,15 @@ test('About Me contains education, career, and forensic scope', async ({ page })
   await expect(page.getByRole('heading', { name: 'Cursos y certificaciones' })).toBeVisible();
   await expect(page.getByText('Fundamentos Básicos de la Informática Forense')).toBeVisible();
   await expect(page.getByText(/Curso autogestionado\./)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Code Generation and Optimization Using IBM Granite' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Cybersecurity Fundamentals' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Patentes: un recorrido/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Verificar credencial' })).toHaveCount(9);
+  await expect(page.getByRole('heading', { name: 'Crea wireframes digitales con Figma' })).toBeVisible();
+  await expect(page.locator('a[href="https://www.credly.com/users/jull-ortiz"]').first()).toBeVisible();
+  await expect(
+    page.locator('a[href="https://www.linkedin.com/in/julljoll/details/certifications/"]'),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Verificar credencial' })).toHaveCount(18);
   await expect(page.getByText(/modelo AIDAR/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Alcance pericial' })).toBeVisible();
 });

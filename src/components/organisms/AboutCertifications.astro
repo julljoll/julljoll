@@ -1,0 +1,83 @@
+---
+import CarbonCallout from '@/components/molecules/CarbonCallout.astro';
+import CarbonResourceCard from '@/components/molecules/CarbonResourceCard.astro';
+import CertificationCard from '@/components/molecules/CertificationCard.astro';
+import type { Locale } from '@/lib/i18n';
+import { CERTIFICATIONS } from '@/lib/certifications';
+import { CREDLY_PROFILE_URL, LINKEDIN_CERTIFICATIONS_URL } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = {
+  es: {
+    eyebrow: `CREDENCIALES VERIFICABLES · ${CERTIFICATIONS.length} CERTIFICACIONES`,
+    title: 'Cursos y certificaciones',
+    intro:
+      'Formación complementaria verificable en inteligencia artificial generativa (IBM Granite, ingeniería de prompts, NLP y visión), fundamentos de datos, ciberseguridad, informática forense, investigación jurídica, diseño UX/UI y gestión Agile.',
+    credlySubtitle: 'Wallet oficial · 12 insignias de IBM SkillsBuild',
+    credlyTitle: 'Perfil de insignias en Credly',
+    credlyAction: 'Abrir perfil en Credly',
+    linkedinSubtitle: 'Registro completo · IBM, SUSCERTE, Google, UNAL y Coursera',
+    linkedinTitle: 'Certificaciones en LinkedIn',
+    linkedinAction: 'Ver certificaciones en LinkedIn',
+    verify: 'Verificar credencial',
+    note: 'Los cursos y credenciales se presentan según el emisor y el alcance indicado en cada documento; no equivalen a títulos universitarios ni, por sí solos, a una habilitación como perito.',
+  },
+  en: {
+    eyebrow: `VERIFIABLE CREDENTIALS · ${CERTIFICATIONS.length} CERTIFICATIONS`,
+    title: 'Courses and certifications',
+    intro:
+      'Verifiable continuing education across generative AI (IBM Granite, prompt engineering, language and vision AI), data fundamentals, cybersecurity, digital forensics, legal research, UX/UI design, and Agile project management.',
+    credlySubtitle: 'Official wallet · 12 IBM SkillsBuild badges',
+    credlyTitle: 'Credly badge profile',
+    credlyAction: 'Open Credly profile',
+    linkedinSubtitle: 'Full credential record · IBM, SUSCERTE, Google, UNAL & Coursera',
+    linkedinTitle: 'LinkedIn certifications',
+    linkedinAction: 'View LinkedIn certifications',
+    verify: 'Verify credential',
+    note: 'Courses and credentials are described according to each issuer and document; they are not university degrees or, by themselves, qualifications as an expert witness.',
+  },
+}[locale];
+---
+
+<section class="carbon-section" aria-labelledby="about-certifications-title">
+  <p class="carbon-section-eyebrow">{text.eyebrow}</p>
+  <h2 id="about-certifications-title" class="carbon-section-heading">{text.title}</h2>
+  <p class="carbon-section-intro">{text.intro}</p>
+
+  <div class="carbon-card-grid mb-6 md:grid-cols-2">
+    <CarbonResourceCard
+      subTitle={text.credlySubtitle}
+      title={text.credlyTitle}
+      meta="credly.com/users/jull-ortiz"
+      href={CREDLY_PROFILE_URL}
+      external
+      actionLabel={text.credlyAction}
+      dark
+    />
+    <CarbonResourceCard
+      subTitle={text.linkedinSubtitle}
+      title={text.linkedinTitle}
+      meta="linkedin.com/in/julljoll/details/certifications"
+      href={LINKEDIN_CERTIFICATIONS_URL}
+      external
+      actionLabel={text.linkedinAction}
+      dark
+    />
+  </div>
+
+  <ul class="carbon-card-grid m-0 list-none p-0 md:grid-cols-2 lg:grid-cols-3">
+    {CERTIFICATIONS.map((certification) => (
+      <CertificationCard certification={certification} locale={locale} verifyLabel={text.verify} />
+    ))}
+  </ul>
+
+  <div class="mt-6">
+    <CarbonCallout variant="info">
+      <p>{text.note}</p>
+    </CarbonCallout>
+  </div>
+</section>

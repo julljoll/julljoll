@@ -2,9 +2,9 @@
 import { SITE_NAME } from '@/lib/site';
 import { FEATURED_PROJECTS } from '@/lib/projects';
 import { withBase } from '@/lib/paths';
-import Layout from '@/components/Layout.astro';
-import ProjectsGrid from '@/components/ProjectsGrid.astro';
-import ProjectPageHeader from '@/components/projects/ProjectPageHeader.astro';
+import Layout from '@/components/templates/BaseLayout.astro';
+import ProjectsGrid from '@/components/organisms/ProjectsGrid.astro';
+import ProjectPageHeader from '@/components/organisms/ProjectPageHeader.astro';
 import { getLocale, getMessages } from '@/lib/i18n';
 
 const locale = getLocale(Astro.url.pathname);

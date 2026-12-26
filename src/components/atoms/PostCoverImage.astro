@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '@/lib/paths';
+import { postImage, postImageAlt } from '@/lib/posts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  variant?: 'preview' | 'hero';
+}
+
+const { post, variant = 'preview' } = Astro.props;
+const src = withBase(postImage(post));
+const alt = postImageAlt(post);
+const isHero = variant === 'hero';
+---
+
+<img
+  class="post-cover-image"
+  src={src}
+  alt={alt}
+  width={isHero ? '1200' : '480'}
+  height={isHero ? '630' : '252'}
+  loading={isHero ? 'eager' : 'lazy'}
+  decoding="async"
+  data-post-cover={variant}
+/>
+
+<style>
+  .post-cover-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+</style>

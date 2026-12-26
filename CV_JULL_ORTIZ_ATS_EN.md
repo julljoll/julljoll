@@ -96,14 +96,26 @@ _Python, Metadata Forensics, Computer Vision Tools_ | [github.com/julljoll/FotoF
 
 ## VERIFIABLE CERTIFICATIONS & CREDENTIALS
 
+Full Verification Wallets: [Credly (12 IBM Badges)](https://www.credly.com/users/jull-ortiz) | [LinkedIn Certifications](https://www.linkedin.com/in/julljoll/details/certifications/)
+
+- **Code Generation and Optimization Using IBM Granite** — IBM SkillsBuild (Dec 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **Craft Precise Prompts for AI Models** — IBM SkillsBuild (Dec 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **AI-Enabled Applications for Customer Service** — IBM SkillsBuild (Dec 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **Team Essentials for Designing AI Solutions** — IBM SkillsBuild (Nov 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **Digital Mindset** — IBM SkillsBuild (Nov 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **Explore Emerging Tech** — IBM SkillsBuild (Nov 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **AI Fundamentals: Language and Vision in AI** — IBM SkillsBuild (Nov 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
+- **Data Fundamentals** — IBM SkillsBuild (Nov 2026) | [Credly Wallet](https://www.credly.com/users/jull-ortiz)
 - **AI Fundamentals: Foundations for Understanding AI** — IBM SkillsBuild (Nov 2026) | [Credly Verification](https://www.credly.com/go/tcQbjA1B)
+- **Career Management Essentials** — IBM SkillsBuild (Aug 2026) | [Credly Verification](https://www.credly.com/badges/a2dca596-2edb-41da-886b-46e5a3cfd0ec)
 - **Cybersecurity Fundamentals** — IBM SkillsBuild (Aug 2026) | [Credly Verification](https://www.credly.com/badges/d427c6ef-e272-47e1-b054-8e293142dc25)
 - **User Experience Design Fundamentals** — IBM SkillsBuild (Feb 2026) | [Credly Verification](https://www.credly.com/badges/0527bd85-6a24-489f-ae3d-eb0f7e4bf7e9)
-- **Career Management Essentials** — IBM SkillsBuild (Aug 2026) | [Credly Verification](https://www.credly.com/badges/a2dca596-2edb-41da-886b-46e5a3cfd0ec)
 - **Basic Foundations of Digital Forensics** — [SUSCERTE](https://www.suscerte.gob.ve/) (Feb 2026)
 - **Patents: From Meaning to Search** — Universidad Nacional de Colombia / Coursera (Oct 2025) | [Coursera Verification](https://coursera.org/verify/DZ34Y9XNV2ZW)
 - **Agile Project Management** — Google / Coursera (Jan 2023) | [Coursera Verification](https://coursera.org/verify/G2GXFRD8GYSG)
+- **Agile Project: Product Prototype Touchpoint Analysis in Miro** — Coursera (Nov 2022) | [Coursera Verification](https://coursera.org/verify/X6RBRBSK6C5L)
 - **Create High-Fidelity Designs & Prototypes in Figma** — Coursera (Oct 2022) | [Coursera Verification](https://coursera.org/verify/PHPHPXAMMM5J)
+- **Create Digital Wireframes with Figma** — Coursera (Oct 2022) | [Coursera Verification](https://coursera.org/verify/A29HKD5UH5ZY)
 
 ---
 

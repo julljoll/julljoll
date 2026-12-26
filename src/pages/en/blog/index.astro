@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '@/components/Layout.astro';
-import BlogListingHeader from '@/components/blog/BlogListingHeader.astro';
-import BlogPostList from '@/components/blog/BlogPostList.astro';
+import Layout from '@/components/templates/BaseLayout.astro';
+import BlogListingHeader from '@/components/organisms/BlogListingHeader.astro';
+import BlogPostList from '@/components/organisms/BlogPostList.astro';
 import { BLOG_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
 const posts = (await getCollection('blog'))

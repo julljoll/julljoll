@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Layout from '@/components/Layout.astro';
-import BlogPostContent from '@/components/blog/BlogPostContent.astro';
+import Layout from '@/components/templates/BaseLayout.astro';
+import BlogPostContent from '@/components/organisms/BlogPostContent.astro';
 import { postImage, postSlug } from '@/lib/posts';
 import { getLocale, localizedPath } from '@/lib/i18n';
 import { withBase } from '@/lib/paths';

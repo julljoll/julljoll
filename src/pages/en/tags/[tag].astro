@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import Layout from '@/components/Layout.astro';
-import TagArchiveContent from '@/components/tags/TagArchiveContent.astro';
+import Layout from '@/components/templates/BaseLayout.astro';
+import TagArchiveContent from '@/components/organisms/TagArchiveContent.astro';
 import { getAllTags, slugifyTag } from '@/lib/tags';
 import { SITE_NAME } from '@/lib/site';
 

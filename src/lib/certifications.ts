@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/i18n';
+import { CREDLY_PROFILE_URL } from '@/lib/site';
 
-interface Certification {
+export interface Certification {
   title: Record<Locale, string>;
   issuer: string;
   date: Record<Locale, string>;
@@ -12,17 +13,100 @@ interface Certification {
 export const CERTIFICATIONS: Certification[] = [
   {
     title: {
-      es: 'Fundamentos Básicos de la Informática Forense',
-      en: 'Basic Foundations of Digital Forensics',
+      es: 'Code Generation and Optimization Using IBM Granite',
+      en: 'Code Generation and Optimization Using IBM Granite',
     },
-    issuer: 'SUSCERTE · Superintendencia de Servicios de Certificación Electrónica',
-    date: { es: '3–18 feb 2026', en: 'Feb 3–18, 2026' },
-    category: { es: 'Informática forense', en: 'Digital forensics' },
-    detail: {
-      es: 'Curso autogestionado. Contenido: fundamentos estructurales y marco jurídico.',
-      en: 'Self-paced course covering structural fundamentals and legal framework.',
+    issuer: 'IBM SkillsBuild',
+    date: { es: '11 dic 2026', en: 'Dec 11, 2026' },
+    category: { es: 'IA generativa · IBM Granite', en: 'Generative AI · IBM Granite' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'Craft Precise Prompts for AI Models',
+      en: 'Craft Precise Prompts for AI Models',
     },
-    verificationUrl: 'https://www.suscerte.gob.ve/',
+    issuer: 'IBM SkillsBuild',
+    date: { es: '11 dic 2026', en: 'Dec 11, 2026' },
+    category: { es: 'Ingeniería de prompts', en: 'Prompt engineering' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'AI-Enabled Applications for Customer Service',
+      en: 'AI-Enabled Applications for Customer Service',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '11 dic 2026', en: 'Dec 11, 2026' },
+    category: { es: 'Aplicaciones de IA', en: 'AI applications' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'Team Essentials for Designing AI Solutions',
+      en: 'Team Essentials for Designing AI Solutions',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '22 nov 2026', en: 'Nov 22, 2026' },
+    category: { es: 'Diseño de soluciones de IA', en: 'AI solution design' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'Digital Mindset',
+      en: 'Digital Mindset',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '17 nov 2026', en: 'Nov 17, 2026' },
+    category: { es: 'Transformación digital', en: 'Digital transformation' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'Explore Emerging Tech',
+      en: 'Explore Emerging Tech',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '11 nov 2026', en: 'Nov 11, 2026' },
+    category: { es: 'Tecnologías emergentes', en: 'Emerging technologies' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'AI Fundamentals: Language and Vision in AI',
+      en: 'AI Fundamentals: Language and Vision in AI',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '10 nov 2026', en: 'Nov 10, 2026' },
+    category: { es: 'NLP y visión artificial', en: 'Language & vision AI' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'Data Fundamentals',
+      en: 'Data Fundamentals',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '7 nov 2026', en: 'Nov 7, 2026' },
+    category: { es: 'Fundamentos de datos', en: 'Data fundamentals' },
+    verificationUrl: CREDLY_PROFILE_URL,
+  },
+  {
+    title: {
+      es: 'AI Fundamentals: Foundations for Understanding AI',
+      en: 'AI Fundamentals: Foundations for Understanding AI',
+    },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '1 nov 2026', en: 'Nov 1, 2026' },
+    category: { es: 'Fundamentos de IA', en: 'AI fundamentals' },
+    verificationUrl: 'https://www.credly.com/go/tcQbjA1B',
+  },
+  {
+    title: { es: 'Career Management Essentials', en: 'Career Management Essentials' },
+    issuer: 'IBM SkillsBuild',
+    date: { es: '26 ago 2026', en: 'Aug 26, 2026' },
+    category: { es: 'Desarrollo profesional', en: 'Professional development' },
+    verificationUrl: 'https://www.credly.com/badges/a2dca596-2edb-41da-886b-46e5a3cfd0ec',
   },
   {
     title: { es: 'Cybersecurity Fundamentals', en: 'Cybersecurity Fundamentals' },
@@ -40,13 +124,17 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     title: {
-      es: 'AI Fundamentals: Foundations for Understanding AI',
-      en: 'AI Fundamentals: Foundations for Understanding AI',
+      es: 'Fundamentos Básicos de la Informática Forense',
+      en: 'Basic Foundations of Digital Forensics',
     },
-    issuer: 'IBM SkillsBuild',
-    date: { es: '1 nov 2026', en: 'Nov 1, 2026' },
-    category: { es: 'Fundamentos de IA', en: 'AI fundamentals' },
-    verificationUrl: 'https://www.credly.com/go/tcQbjA1B',
+    issuer: 'SUSCERTE · Superintendencia de Servicios de Certificación Electrónica',
+    date: { es: '3–18 feb 2026', en: 'Feb 3–18, 2026' },
+    category: { es: 'Informática forense', en: 'Digital forensics' },
+    detail: {
+      es: 'Curso autogestionado. Contenido: fundamentos estructurales y marco jurídico.',
+      en: 'Self-paced course covering structural fundamentals and legal framework.',
+    },
+    verificationUrl: 'https://www.suscerte.gob.ve/',
   },
   {
     title: {
@@ -67,6 +155,16 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     title: {
+      es: 'Agile Project: análisis de puntos de contacto para un prototipo en Miro',
+      en: 'Agile Project: Product Prototype Touchpoint Analysis in Miro',
+    },
+    issuer: 'Coursera',
+    date: { es: '23 nov 2022', en: 'Nov 23, 2022' },
+    category: { es: 'Proyecto de diseño Agile', en: 'Agile design project' },
+    verificationUrl: 'https://coursera.org/verify/X6RBRBSK6C5L',
+  },
+  {
+    title: {
       es: 'Crea diseños y prototipos de alta fidelidad en Figma',
       en: 'Create High-Fidelity Designs and Prototypes in Figma',
     },
@@ -77,19 +175,12 @@ export const CERTIFICATIONS: Certification[] = [
   },
   {
     title: {
-      es: 'Agile Project: análisis de puntos de contacto para un prototipo en Miro',
-      en: 'Agile Project: Product Prototype Touchpoint Analysis in Miro',
+      es: 'Crea wireframes digitales con Figma',
+      en: 'Create Digital Wireframes with Figma',
     },
     issuer: 'Coursera',
-    date: { es: '23 nov 2022', en: 'Nov 23, 2022' },
-    category: { es: 'Proyecto de diseño Agile', en: 'Agile design project' },
-    verificationUrl: 'https://coursera.org/verify/X6RBRBSK6C5L',
-  },
-  {
-    title: { es: 'Career Management Essentials', en: 'Career Management Essentials' },
-    issuer: 'IBM SkillsBuild',
-    date: { es: '26 ago 2026', en: 'Aug 26, 2026' },
-    category: { es: 'Desarrollo profesional', en: 'Professional development' },
-    verificationUrl: 'https://www.credly.com/badges/a2dca596-2edb-41da-886b-46e5a3cfd0ec',
+    date: { es: '3 oct 2022', en: 'Oct 3, 2022' },
+    category: { es: 'Arquitectura de información y UX', en: 'Information architecture & UX' },
+    verificationUrl: 'https://coursera.org/verify/A29HKD5UH5ZY',
   },
 ];
