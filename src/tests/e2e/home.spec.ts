@@ -84,6 +84,8 @@ test('About Me contains education, career, and forensic scope', async ({ page })
   await expect(page).toHaveTitle(`Sobre mí — ${SITE_NAME}`);
   await expect(page.getByRole('link', { name: 'Jull Ortiz', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Sobre mí' })).toBeVisible();
+  await expect(page.getByText('Diseñador UX/UI para Arquitecturas IBM AI | Derecho & Informática Forense')).toBeVisible();
+  await expect(page.getByText(/Fundador de sha256\.us\. Diseño interfaces de alta trazabilidad/)).toBeVisible();
   await expect(page.getByText(/Licenciatura en Derecho/)).toBeVisible();
   await expect(page.getByText(/Mentors4EDU/)).toBeVisible();
   await expect(page.getByText(/Virtual Engine Marketing/)).toBeVisible();
