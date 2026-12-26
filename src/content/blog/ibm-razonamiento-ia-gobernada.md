@@ -3,7 +3,7 @@ title: 'Razonamiento nativo y gobernanza de IA empresarial: análisis de la arqu
 description: 'Cómo el razonamiento paso a paso auditable, los modos de deliberación controlables y la ejecución local fortalecen la trazabilidad en análisis jurídico, forense y de cumplimiento.'
 date: 2026-11-09
 locale: es
-image: '/assets/blog/ibm-razonamiento-gobernado.svg'
+image: '/assets/blog/ibm-razonamiento-gobernado.webp'
 imageAlt: 'Diagrama arquitectónico de razonamiento nativo auditable de IBM: desde la ingesta de evidencia verificada con SHA-256 hasta la salida explicable y trazable.'
 tags:
   - Gobernabilidad de IA

@@ -4,7 +4,7 @@ title: 'Título del artículo'
 description: 'Resumen breve y fiel al contenido del artículo.'
 date: 2026-11-07
 locale: es
-image: '/assets/blog/ibm-razonamiento-gobernado.svg'
+image: '/assets/blog/ibm-razonamiento-gobernado.webp'
 imageAlt: 'Descripción accesible e ilustrativa de la imagen de cabecera y miniatura.'
 tags:
   - informática-forense

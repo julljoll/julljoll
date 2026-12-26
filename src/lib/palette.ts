@@ -25,7 +25,7 @@ export function getMode(): PaletteMode {
   const storedMode = localStorage.getItem(PALETTE_CONFIG.modeStorageKey);
   if (storedMode === 'light' || storedMode === 'dark') return storedMode;
   if (storedMode !== null) localStorage.removeItem(PALETTE_CONFIG.modeStorageKey);
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 export function modeToCarbonTheme(mode: PaletteMode): CarbonTheme {

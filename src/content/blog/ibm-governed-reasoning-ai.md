@@ -3,7 +3,7 @@ title: 'Native Reasoning and Enterprise AI Governance: Analyzing Next-Generation
 description: 'How auditable step-by-step reasoning, controllable deliberation modes, and on-premise execution strengthen traceability in legal, forensic, and compliance analysis.'
 date: 2026-11-09
 locale: en
-image: '/assets/blog/ibm-razonamiento-gobernado.svg'
+image: '/assets/blog/ibm-razonamiento-gobernado.webp'
 imageAlt: 'Architectural diagram of IBM auditable native reasoning: from SHA-256 verified evidence ingestion to explainable, traceable output.'
 tags:
   - AI Governance
