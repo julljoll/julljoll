@@ -1,26 +1,27 @@
 ---
-import { SITE_NAME } from '@/lib/site';
-
-const initial: string = SITE_NAME.charAt(0).toUpperCase();
+import { withBase } from '@/lib/paths';
 ---
 
-<span class="brand-logo" aria-hidden="true">
-  {initial}
-</span>
+<img
+  class="brand-logo"
+  src={withBase('/assets/logo.webp')}
+  alt=""
+  width="28"
+  height="28"
+  loading="eager"
+  decoding="async"
+  aria-hidden="true"
+/>
 
 <style>
   .brand-logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
     flex: none;
-    background: #0f62fe;
-    color: #ffffff;
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #525252;
+    background: #262626;
   }
 </style>
