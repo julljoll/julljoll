@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+@import './carbon-g10.css';
 @import './tokens.css';
 @import './palettes.css';
 @import './overlays.css';
@@ -129,6 +130,21 @@ samp {
 }
 
 /* Carbon Web Components pre-hydration hygiene */
+cds-tile:not(:defined) {
+  display: block;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-primary);
+  padding: 1rem;
+}
+
+cds-callout-notification:not(:defined) {
+  display: block;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-primary);
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--cds-interactive);
+}
+
 cds-tag:not(:defined) {
   display: inline-flex;
   align-items: center;

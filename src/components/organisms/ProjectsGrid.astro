@@ -61,35 +61,37 @@ const labels = {
             />
           </div>
 
-          <div class="project-card-body">
-            <div class="project-card-top">
-              <div class="project-card-meta">
-                <span class="project-card-role">{project.role[locale]}</span>
-                {project.primary && <span class="project-card-badge">{labels.primaryBadge}</span>}
+          <cds-tile class="project-card-body">
+            <div class="project-card-body-inner">
+              <div class="project-card-top">
+                <div class="project-card-meta">
+                  <span class="project-card-role">{project.role[locale]}</span>
+                  {project.primary && <span class="project-card-badge">{labels.primaryBadge}</span>}
+                </div>
+                <h2>{project.name}</h2>
+                <p class="project-card-repo">
+                  {labels.repoLabel} <strong>{project.repoSlug}</strong>
+                </p>
+                <p class="project-card-desc">{project.description[locale]}</p>
+                <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
+                  {project.focus[locale].map((item) => (
+                    <li>
+                      <cds-tag type="cool-gray" size="sm">
+                        {item}
+                      </cds-tag>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2>{project.name}</h2>
-              <p class="project-card-repo">
-                {labels.repoLabel} <strong>{project.repoSlug}</strong>
-              </p>
-              <p class="project-card-desc">{project.description[locale]}</p>
-              <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
-                {project.focus[locale].map((item) => (
-                  <li>
-                    <cds-tag type="cool-gray" size="sm">
-                      {item}
-                    </cds-tag>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            <div class="project-card-footer">
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
-                <span>{labels.open}</span>
-                <CarbonIcon icon={launchIcon} size={16} />
-              </a>
+              <div class="project-card-footer">
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  <span>{labels.open}</span>
+                  <CarbonIcon icon={launchIcon} size={16} />
+                </a>
+              </div>
             </div>
-          </div>
+          </cds-tile>
         </article>
       );
     })}
@@ -134,13 +136,21 @@ const labels = {
   .project-card-body {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    background: var(--cds-layer-01);
+    padding: var(--cds-spacing-05);
+  }
+
+  .project-card-body-inner {
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
     flex: 1;
-    padding: var(--cds-spacing-06);
+    height: 100%;
   }
 
   .project-card-primary .project-card-body {
-    padding: var(--cds-spacing-07);
+    padding: var(--cds-spacing-06);
   }
 
   @media (min-width: 900px) {

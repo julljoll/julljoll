@@ -66,24 +66,30 @@ const text = {
 
   <div class="carbon-card-grid">
     {text.roles.map((item) => (
-      <article class="exp-card">
-        <p class="exp-date">{item.date}</p>
-        <div class="exp-content">
-          <h3>{item.role}</h3>
-          <p>{item.detail}</p>
-        </div>
-      </article>
+      <cds-tile class="exp-tile">
+        <article class="exp-card">
+          <p class="exp-date">{item.date}</p>
+          <div class="exp-content">
+            <h3>{item.role}</h3>
+            <p>{item.detail}</p>
+          </div>
+        </article>
+      </cds-tile>
     ))}
   </div>
 </section>
 
 <style>
+  .exp-tile {
+    display: block;
+    background: var(--cds-layer-01);
+  }
+
   .exp-card {
     display: grid;
     grid-template-columns: 14rem minmax(0, 1fr);
     gap: 1.5rem;
-    padding: 1.5rem;
-    background: var(--cds-layer-01);
+    padding: 0.5rem;
     color: var(--cds-text-primary);
   }
 

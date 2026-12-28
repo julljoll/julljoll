@@ -23,7 +23,22 @@ test('projects page lists all featured repositories in Spanish', async ({ page }
 
   for (const [index, repository] of PROJECT_REPOSITORIES.entries()) {
     await expect(page.locator('article.project-card a').nth(index)).toHaveAttribute('href', repository);
+    const coverImg = page.locator('article.project-card img').nth(index);
+    await expect(coverImg).toBeVisible();
+    const dimensions = await coverImg.evaluate((img: HTMLImageElement) => ({
+      complete: img.complete,
+      width: img.naturalWidth,
+      height: img.naturalHeight,
+    }));
+    expect(dimensions).toEqual({ complete: true, width: 1200, height: 630 });
   }
+
+  const wcUpgraded = await page.evaluate(() => ({
+    tile: Boolean(customElements.get('cds-tile')),
+    tag: Boolean(customElements.get('cds-tag')),
+    callout: Boolean(customElements.get('cds-callout-notification')),
+  }));
+  expect(wcUpgraded).toEqual({ tile: true, tag: true, callout: true });
 });
 
 test('projects are available in English and the colors page is removed from navigation', async ({ page }) => {

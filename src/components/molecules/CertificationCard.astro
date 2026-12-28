@@ -13,45 +13,63 @@ interface Props {
 const { certification, locale, verifyLabel } = Astro.props;
 ---
 
-<li class="cert-card">
-  <div>
-    <p class="cert-category">{certification.category[locale]}</p>
-    <h3 class="cert-title">{certification.title[locale]}</h3>
-    <p class="cert-issuer">
-      {certification.issuer.includes('SUSCERTE') ? (
-        <>
-          <a href="https://www.suscerte.gob.ve/" target="_blank" rel="noopener noreferrer" class="cert-issuer-link">
-            SUSCERTE
-          </a>
-          <span>{certification.issuer.replace('SUSCERTE', '')}</span>
-        </>
-      ) : (
-        certification.issuer
-      )}
-    </p>
-    <p class="cert-date">{certification.date[locale]}</p>
-    {certification.detail && <p class="cert-detail">{certification.detail[locale]}</p>}
-  </div>
+<li class="cert-card-item">
+  <cds-tile class="cert-card">
+    <div class="cert-card-inner">
+      <div>
+        <p class="cert-category">{certification.category[locale]}</p>
+        <h3 class="cert-title">{certification.title[locale]}</h3>
+        <p class="cert-issuer">
+          {certification.issuer.includes('SUSCERTE') ? (
+            <>
+              <a href="https://www.suscerte.gob.ve/" target="_blank" rel="noopener noreferrer" class="cert-issuer-link">
+                SUSCERTE
+              </a>
+              <span>{certification.issuer.replace('SUSCERTE', '')}</span>
+            </>
+          ) : (
+            certification.issuer
+          )}
+        </p>
+        <p class="cert-date">{certification.date[locale]}</p>
+        {certification.detail && <p class="cert-detail">{certification.detail[locale]}</p>}
+      </div>
 
-  {certification.verificationUrl && (
-    <div class="cert-footer">
-      <a class="cert-verify" href={certification.verificationUrl} target="_blank" rel="noopener noreferrer">
-        <span>{verifyLabel}</span>
-        <CarbonIcon icon={launchIcon} size={14} />
-      </a>
+      {certification.verificationUrl && (
+        <div class="cert-footer">
+          <a class="cert-verify" href={certification.verificationUrl} target="_blank" rel="noopener noreferrer">
+            <span>{verifyLabel}</span>
+            <CarbonIcon icon={launchIcon} size={14} />
+          </a>
+        </div>
+      )}
     </div>
-  )}
+  </cds-tile>
 </li>
 
 <style>
+  .cert-card-item {
+    display: flex;
+    background: var(--cds-layer-01);
+  }
+
   .cert-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
+    flex: 1;
+    width: 100%;
+    padding: var(--cds-spacing-05);
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
     min-height: 13.5rem;
+  }
+
+  .cert-card-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    height: 100%;
   }
 
   .cert-category {

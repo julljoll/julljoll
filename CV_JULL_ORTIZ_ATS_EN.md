@@ -1,40 +1,39 @@
 # JULL ORTIZ
 
-**Data & AI Analyst | Governed, On-Premise AI for Legal, Compliance & Digital Forensics**
+**Lawyer & UX/UI Design Specialist | Enterprise Design Thinking · IBM AI for LegalTech, Digital Forensics & Compliance Office**
 Location: Remote (US-compatible time zone / UTC-4)  
 Email: [julljoll@gmail.com](mailto:julljoll@gmail.com) | Phone/WhatsApp: [+58 424 5585474](https://wa.me/584245585474)  
-Portfolio & Website: [https://julljoll.github.io/en/](https://julljoll.github.io/en/) | Project: [https://sha256.us/](https://sha256.us/)  
+Portfolio & Website: [https://jull.sha256.us/en/](https://jull.sha256.us/en/) | Project: [https://sha256.us/](https://sha256.us/)  
 LinkedIn: [linkedin.com/in/julljoll](https://www.linkedin.com/in/julljoll/) | GitHub: [github.com/julljoll](https://github.com/julljoll)
 
 ---
 
 ## PROFESSIONAL SUMMARY
 
-Data & AI Analyst with a background in Law and specialized expertise in **Governed AI**, **Legal-RAG**, and **Digital Forensics**. Experienced in structuring complex, high-stakes documents into auditable knowledge pipelines using Docling and IBM open-source AI tools (Granite, Granite Guardian, BeeAI). Proven track record designing Explainable AI (XAI) interfaces, chain-of-custody verification with SHA-256 hashes, and local (on-premise) execution environments aligned with NIST AI RMF, ISO/IEC 27001, ISO/IEC 42001, and ISO/IEC 27037 standards. Available as an independent contractor for US companies.
+Lawyer and **UX/UI Design Specialist** applying **Enterprise Design Thinking** focused on artificial intelligence across **LegalTech**, **Digital Forensics**, and **Compliance Office**. Experienced in designing high-traceability interfaces for the legal domain powered by **IBM technology** (IBM Carbon Design System v11, IBM Granite, Docling, BeeAI) alongside auditable local (on-premise) architectures and SHA256.US digital forensics workflows. Proven track record uniting Explainable AI (XAI) claim-to-source interfaces, cryptographic SHA-256 chain-of-custody verification, and international governance standards (NIST AI RMF, ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27037). Available as an independent contractor for US companies.
 
 ---
 
 ## CORE COMPETENCIES & TECHNICAL SKILLS
 
-- **AI & Data Governance:** Explainable AI (XAI), RAG (Retrieval-Augmented Generation), Document Intelligence, Anti-Hallucination & Bias Mitigation, Chain of Custody, Audit Trails, Data Privacy by Design, Synthetic Data Validation.
-- **Frameworks & Standards:** NIST AI RMF (Risk Management Framework), ISO/IEC 27001 (Information Security), ISO/IEC 42001 (Artificial Intelligence Management), ISO/IEC 27037 (Digital Evidence Handling).
-- **AI Stack & Tools:** Python, Docling, IBM Granite, IBM Granite Guardian, BeeAI, Data Prep Kit, OpenSearch, IPED, Podman, Oracle Cloud Infrastructure (OCI).
-- **UX/UI & Explainability:** User-Centered Design (UCD), AIDAR Model, Figma Prototyping, Claim-to-Source Traceability UI, Interactive Inspection Panels.
-- **Forensic & Legal Domain:** Digital evidence integrity, cryptographic hashes (SHA-256), metadata verification, electronic document compliance, expert report drafting.
+- **LegalTech UX/UI & Design Systems:** Enterprise Design Thinking, IBM Carbon Design System (`g10`, Web Components, Carbon for AI), User-Centered Design (UCD), AIDAR Model, Figma Prototyping, Explainable AI (XAI) Claim-to-Source Interfaces.
+- **AI & Data Governance:** Governed On-Premise AI, Legal-RAG (Retrieval-Augmented Generation), Document Intelligence, Anti-Hallucination & Bias Mitigation, Audit Trails, Data Privacy by Design.
+- **Frameworks & Standards:** NIST AI RMF, NIST SP 800-63B, RFC 8785, ISO/IEC 27001, ISO/IEC 42001, ISO/IEC 27037 / 27041 / 27042 / 27043 / 17025.
+- **AI & Forensic Stack:** Astro, TypeScript, Python, IBM Granite 4.2, BeeAI Framework, Docling, OpenRAG, PySide6, SQLite FTS5, Ed25519 / HMAC-SHA256.
+- **Forensic & Legal Domain:** Digital evidence preservation, mobile logical extraction (Android), chain-of-custody compliance, electronic document verification, judicial report structuring.
 
 ---
 
 ## PROFESSIONAL EXPERIENCE
 
-### Data & AI Analyst (Governed AI & Digital Forensics) — Independent Consultant / SHA256.US
+### Lawyer & AI UX/UI Design Specialist (IBM · LegalTech, Forensics & Compliance Office) — Independent / SHA256.US
 
 _January 2026 – Present | Remote_
 
-- Architected and deployed local, on-premise Legal-RAG pipelines for sensitive legal, compliance, and investigative case files, ensuring zero data leakage to external third-party APIs.
-- Designed document ingestion workflows using **Docling**, chunking scanned and unstructured multi-page legal dossiers with granular page metadata and cryptographic SHA-256 hash validation per chunk.
-- Configured and evaluated **IBM Granite Guardian** trust & safety guardrails locally to eliminate model hallucination risks and enforce factual grounding in judicial and compliance contexts.
-- Engineered Explainable AI (XAI) claim-to-source traceability, providing end users with direct side-by-side verification linking generated summaries to exact document fragments.
-- Authored reference architectures for digital compliance platforms integrating immutable audit logging, timestamping, and exportable forensic reports adhering to ISO/IEC 27037 and NIST guidelines.
+- Applied **Enterprise Design Thinking** and **IBM Carbon Design System v11** to architect high-traceability interfaces for LegalTech, Compliance Office, and digital forensics workflows at SHA256.US.
+- Designed and built canonical 6-phase chain-of-custody gating interfaces and verifiable judicial report templates secured with SHA-256 (RFC 8785) cryptographic hash chains.
+- Engineered local, air-gapped Legal-RAG and editorial workstations integrating **Docling**, **BeeAI Framework**, and **IBM Granite 4.2** with deterministic Python citation and hash verification to prevent model hallucinations.
+- Built read-only and streaming Android forensic analysis and extraction utilities in Python enforcing `HMAC-SHA256` audit logs, `Ed25519` manifest signatures, and zero-trust CLI verification.
 
 ### UX/UI & Digital Designer — Virtual Engine Marketing
 
@@ -53,33 +52,43 @@ _February 2022 – September 2023 | Remote_
 
 ---
 
-## FEATURED GOVERNED AI & FORENSIC PROJECTS
+## FEATURED LEGALTECH, IBM AI & FORENSIC PROJECTS
 
-### JullBrain — Governed Legal-RAG Agent Pipeline
+### Forensic Chief Compliance Officer (FCCO) — Canonical Chain-of-Custody & Compliance Platform
 
-_Python, Docling, IBM Granite, Granite Guardian, OpenSearch_ | [github.com/julljoll/JullBrain](https://github.com/julljoll/JullBrain)
+_Astro, TypeScript, IBM Carbon v11 + Carbon for AI, SHA-256 (RFC 8785)_ | [github.com/julljoll/forensic-chief-compliance-officer](https://github.com/julljoll/forensic-chief-compliance-officer)
 
-- Built an on-premise Legal-RAG platform transforming dense judicial codes and case records into an auditable knowledge graph.
-- Implemented Docling-based page-aware parsing and Granite Guardian guardrails, establishing strict source-attribution thresholds before surfacing answers.
+- Flagship forensic governance and Compliance Office platform implementing a 6-phase forensic lifecycle (F0–F5) with cryptographic gating, 13 verifiable judicial templates, and NIST 800-63B authentication.
 
-### Compliance Forensic — Forensic CMS & Chain-of-Custody System
+### IPEDPY — Read-Only Android Forensic Analysis & FTS5 Indexing
 
-_JavaScript, Node.js, Cryptography, Local-First Architecture_ | [github.com/julljoll/Compliace-Forensic-js](https://github.com/julljoll/Compliace-Forensic-js)
+_Python, SQLite FTS5, SHA-256/SHA-1/MD5, Document Carving_ | [github.com/julljoll/IPEDPY](https://github.com/julljoll/IPEDPY)
 
-- Developed an offline-capable case-management system enforcing forensic chain-of-custody protocols with SHA-256 hash chaining.
-- Implemented automated generation of tamper-evident forensic reports and audit logs for evidentiary validation.
+- Read-only forensic analyzer and FTS5 indexer for Android RAW images, directory extractions, and encrypted backups generating interactive HTML reports and authenticated `custody.jsonl` logs.
 
-### Ulpiano — Chief Compliance Officer Architecture
+### JullForensics — Streaming Android Logical Extraction Workstation
 
-_Enterprise Architecture, NIST AI RMF, ISO 27001 / 42001_ | [github.com/julljoll/Ulpiano-Chief-Compliance-Officer](https://github.com/julljoll/Ulpiano-Chief-Compliance-Officer)
+_Python, PySide6, Ed25519, HMAC-SHA256, Kali Linux_ | [github.com/julljoll/JullForensics](https://github.com/julljoll/JullForensics)
 
-- Formulated an enterprise architectural specification for autonomous AI compliance officers, focusing on procedural cybersecurity, algorithmic auditability, and regulatory adherence.
+- Streaming logical mobile extraction tool packaging single-pass `JF-TAR` archives, capturing RAM-only forensic screenshots, signing manifests with `Ed25519`, and providing zero-trust CLI verification under ISO/IEC 27037/27042/17025.
 
-### FotoForense / PhotoHolmes — Forensic Image Analysis & Verification
+### JullAssist — Explainable AI Legal & Compliance Office Assistant
 
-_Python, Metadata Forensics, Computer Vision Tools_ | [github.com/julljoll/FotoForense](https://github.com/julljoll/FotoForense)
+_Enterprise Design Thinking, IBM AI, Legal-RAG, Explainable AI (XAI)_ | [github.com/julljoll/JullAssist](https://github.com/julljoll/JullAssist)
 
-- Created an analytical toolkit for inspecting potential digital image manipulations and anomalies with automated report compilation and preserved hash integrity.
+- Governed AI assistant connecting technical-legal and compliance queries to local regulatory repositories through explainable interfaces mapping every claim to its exact source passage.
+
+### JullEditor — Local Legal, Forensic & Editorial Workstation
+
+_Python, BeeAI Framework, IBM Granite 4.2, Docling, OpenRAG / BM25_ | [github.com/julljoll/JullEditor](https://github.com/julljoll/JullEditor)
+
+- Air-gapped workstation separating deterministic Python hash, metadata, and statutory citation verification from local IBM Granite 4.2 drafting to eliminate factual hallucinations.
+
+### SHA256.US — Official Digital Forensics Portal & Ecosystem
+
+_Astro, IBM Carbon UX/UI, Digital Forensics, Chain of Custody_ | [github.com/julljoll/sha256.us](https://github.com/julljoll/sha256.us)
+
+- Official portal unifying public technical-legal guidance interfaces, SHA-256 integrity verification, digital evidence preservation, and access across the SHA256.US forensic and compliance suite.
 
 ---
 

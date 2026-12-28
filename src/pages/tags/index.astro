@@ -17,7 +17,12 @@ const tabs = getMainTabs(locale, 'blog');
 
 <Layout title={`${title} — ${SITE_NAME}`} description={message.tagsDescription} canonicalPath="/tags/">
   <main class="content-shell">
-    <PageHeader title={title} eyebrow={locale === 'es' ? 'ÍNDICE TEMÁTICO' : 'TOPIC INDEX'} subtitle={message.tagsDescription} tabs={tabs} />
+    <PageHeader
+      title={title}
+      eyebrow={locale === 'es' ? 'ÍNDICE TEMÁTICO' : 'TOPIC INDEX'}
+      subtitle={message.tagsDescription}
+      tabs={tabs}
+    />
     <TagCloudSection locale={locale} tags={tags} />
   </main>
 </Layout>

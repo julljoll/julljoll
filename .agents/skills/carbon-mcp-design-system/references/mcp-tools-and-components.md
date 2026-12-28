@@ -61,9 +61,14 @@ requirements, and host `data-carbon-theme` attribute with `labs_search`.
 npm install @carbon/web-components @carbon/styles @carbon/icons
 ```
 
-### Host Theme Setup (Light-Only `g10`)
+### Host Theme & Token Setup (100% Light-Only `g10`)
 
-- Keep `<html lang={locale} data-theme="g10">` and `<body class="cds--g10">`.
+- Keep `<html lang={locale} data-theme="g10">` (`color-scheme: light`) and `<body class="cds--g10">`.
+- Load `src/styles/carbon-g10.css` (official `:root` `--cds-layout-*` / `--cds-layer-*` + `.cds--g10` custom properties extracted from `@carbon/styles`) before `src/styles/tokens.css` so every `@carbon/web-components` Shadow DOM component resolves official Carbon spacing, padding, tag, tile, and low-contrast notification tokens.
+- Register official Web Components in `src/lib/carbon-wc.ts`:
+  - `@carbon/web-components/es/components/tag/tag.js` (`<cds-tag>`)
+  - `@carbon/web-components/es/components/tile/tile.js` (`<cds-tile>`)
+  - `@carbon/web-components/es/components/notification/callout-notification.js` (`<cds-callout-notification low-contrast>`)
 - Keep IBM Plex fonts self-hosted via `@fontsource/ibm-plex-sans` and
   `@fontsource/ibm-plex-mono` (or exclusively IBM CDN `1.www.s81c.com` — never
   Google Fonts, jsDelivr, or unpkg).

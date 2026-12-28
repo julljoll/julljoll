@@ -142,23 +142,25 @@ const text = {
   </h2>
 
   <div class="carbon-card-grid lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.6fr)]">
-    <article class="approach-card">
+    <cds-tile class="approach-card">
       <p>{text.intro}</p>
       <p class="mt-4">{text.method}</p>
-    </article>
+    </cds-tile>
 
-    <aside class="approach-skills">
-      <p class="approach-skills-label">{text.skillsLabel}</p>
-      <ul class="approach-skills-list">
-        {text.skills.map((skill) => (
-          <li>
-            <cds-tag type="cool-gray" size="sm">
-              {skill}
-            </cds-tag>
-          </li>
-        ))}
-      </ul>
-    </aside>
+    <cds-tile class="approach-skills">
+      <div class="approach-skills-inner">
+        <p class="approach-skills-label">{text.skillsLabel}</p>
+        <ul class="approach-skills-list">
+          {text.skills.map((skill) => (
+            <li>
+              <cds-tag type="cool-gray" size="sm">
+                {skill}
+              </cds-tag>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </cds-tile>
   </div>
 
   <h3 class="mt-10 mb-4 text-xl font-normal text-[var(--cds-text-primary)]">{text.mappingTitle}</h3>
@@ -177,7 +179,8 @@ const text = {
 
 <style>
   .approach-card {
-    padding: 1.5rem;
+    display: block;
+    padding: 1.25rem;
     background: var(--cds-layer-01);
   }
 
@@ -189,8 +192,12 @@ const text = {
   }
 
   .approach-skills {
-    padding: 1.5rem;
+    display: flex;
+    padding: 1.25rem;
     background: var(--cds-layer-01);
+  }
+
+  .approach-skills-inner {
     display: flex;
     flex-direction: column;
     justify-content: center;

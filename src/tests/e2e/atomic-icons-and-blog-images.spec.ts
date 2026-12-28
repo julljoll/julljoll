@@ -30,6 +30,7 @@ const ICON_ASSETS = [
   '/favicon-192x192.png',
   '/apple-touch-icon.png',
   '/assets/logo.webp',
+  '/assets/og.png',
 ];
 
 test('favicon and brand icon assets are served with HTTP 200', async ({ request }) => {

@@ -14,41 +14,50 @@ const { index, eyebrow, title, description, meta, tags = [], headingLevel = 'h3'
 const Heading = headingLevel;
 ---
 
-<article class:list={['carbon-info-card', cardClass]}>
-  <div class="carbon-info-top">
-    {(index || eyebrow) && (
-      <p class="carbon-info-eyebrow">
-        {index && <span class="carbon-info-index">{index}</span>}
-        {index && eyebrow && <span aria-hidden="true"> · </span>}
-        {eyebrow}
-      </p>
+<cds-tile class:list={['carbon-info-card', cardClass]}>
+  <div class="carbon-info-inner">
+    <div class="carbon-info-top">
+      {(index || eyebrow) && (
+        <p class="carbon-info-eyebrow">
+          {index && <span class="carbon-info-index">{index}</span>}
+          {index && eyebrow && <span aria-hidden="true"> · </span>}
+          {eyebrow}
+        </p>
+      )}
+      <Heading class="carbon-info-title">{title}</Heading>
+      {meta && <p class="carbon-info-meta">{meta}</p>}
+      <p class="carbon-info-desc">{description}</p>
+    </div>
+    {tags.length > 0 && (
+      <ul class="carbon-info-tags">
+        {tags.map((tag) => (
+          <li>
+            <cds-tag type="cool-gray" size="sm">
+              {tag}
+            </cds-tag>
+          </li>
+        ))}
+      </ul>
     )}
-    <Heading class="carbon-info-title">{title}</Heading>
-    {meta && <p class="carbon-info-meta">{meta}</p>}
-    <p class="carbon-info-desc">{description}</p>
   </div>
-  {tags.length > 0 && (
-    <ul class="carbon-info-tags">
-      {tags.map((tag) => (
-        <li>
-          <cds-tag type="cool-gray" size="sm">
-            {tag}
-          </cds-tag>
-        </li>
-      ))}
-    </ul>
-  )}
-</article>
+</cds-tile>
 
 <style>
   .carbon-info-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
+    padding: var(--cds-spacing-06);
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
     min-height: 11.5rem;
+  }
+
+  .carbon-info-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    height: 100%;
   }
 
   .carbon-info-top {

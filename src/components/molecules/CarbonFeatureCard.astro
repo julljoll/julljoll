@@ -46,41 +46,43 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
       <img src={withBase(image)} alt={imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
     </div>
   )}
-  <div class="carbon-feature-content">
-    <div class="carbon-feature-top">
-      <div class="carbon-feature-meta">
-        {eyebrow && <p class="carbon-feature-eyebrow">{eyebrow}</p>}
-        {badge && <span class="carbon-feature-badge">{badge}</span>}
+  <cds-tile class="carbon-feature-content">
+    <div class="carbon-feature-content-inner">
+      <div class="carbon-feature-top">
+        <div class="carbon-feature-meta">
+          {eyebrow && <p class="carbon-feature-eyebrow">{eyebrow}</p>}
+          {badge && <span class="carbon-feature-badge">{badge}</span>}
+        </div>
+        <Heading class="carbon-feature-title">{title}</Heading>
+        {subtitle && <p class="carbon-feature-subtitle">{subtitle}</p>}
+        <p class="carbon-feature-desc">{description}</p>
+        {tags.length > 0 && (
+          <ul class="carbon-feature-tags">
+            {tags.map((tag) => (
+              <li>
+                <cds-tag type="cool-gray" size="sm">
+                  {tag}
+                </cds-tag>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <Heading class="carbon-feature-title">{title}</Heading>
-      {subtitle && <p class="carbon-feature-subtitle">{subtitle}</p>}
-      <p class="carbon-feature-desc">{description}</p>
-      {tags.length > 0 && (
-        <ul class="carbon-feature-tags">
-          {tags.map((tag) => (
-            <li>
-              <cds-tag type="cool-gray" size="sm">
-                {tag}
-              </cds-tag>
-            </li>
-          ))}
-        </ul>
+      {href && (
+        <div class="carbon-feature-footer">
+          <a
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            class="carbon-feature-link"
+          >
+            <span>{ctaLabel ?? (external ? 'Open link' : 'Learn more')}</span>
+            <CarbonIcon icon={actionIcon} size={16} class="carbon-feature-arrow" />
+          </a>
+        </div>
       )}
     </div>
-    {href && (
-      <div class="carbon-feature-footer">
-        <a
-          href={href}
-          target={external ? '_blank' : undefined}
-          rel={external ? 'noopener noreferrer' : undefined}
-          class="carbon-feature-link"
-        >
-          <span>{ctaLabel ?? (external ? 'Open link' : 'Learn more')}</span>
-          <CarbonIcon icon={actionIcon} size={16} class="carbon-feature-arrow" />
-        </a>
-      </div>
-    )}
-  </div>
+  </cds-tile>
 </article>
 
 <style>
@@ -134,8 +136,16 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
   .carbon-feature-content {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    background: var(--cds-layer-01);
+  }
+
+  .carbon-feature-content-inner {
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
     flex: 1;
+    height: 100%;
   }
 
   .carbon-feature-card--has-media .carbon-feature-content {
