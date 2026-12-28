@@ -12,7 +12,6 @@ interface Props {
   external?: boolean;
   actionLabel?: string;
   tags?: string[];
-  dark?: boolean;
   cardClass?: string;
   headingLevel?: 'h2' | 'h3';
   ariaLabel?: string;
@@ -27,7 +26,6 @@ const {
   external = false,
   actionLabel,
   tags = [],
-  dark = false,
   cardClass,
   headingLevel = 'h3',
   ariaLabel,
@@ -42,7 +40,7 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   aria-label={ariaLabel}
-  class:list={['carbon-resource-card', dark && 'carbon-resource-card--dark', cardClass]}
+  class:list={['carbon-resource-card', cardClass]}
 >
   <div class="carbon-resource-body">
     {subTitle && <p class="carbon-resource-subtitle">{subTitle}</p>}
@@ -53,7 +51,7 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
       <ul class="carbon-resource-tags">
         {tags.map((tag) => (
           <li>
-            <cds-tag type={dark ? 'blue' : 'cool-gray'} size="sm">
+            <cds-tag type="cool-gray" size="sm">
               {tag}
             </cds-tag>
           </li>
@@ -85,16 +83,6 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
     color: var(--cds-text-primary);
   }
 
-  .carbon-resource-card--dark {
-    background: #262626;
-    color: #f4f4f4;
-  }
-
-  .carbon-resource-card--dark:hover {
-    background: #353535;
-    color: #ffffff;
-  }
-
   .carbon-resource-body {
     display: flex;
     flex-direction: column;
@@ -109,10 +97,6 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--cds-link-primary);
-  }
-
-  .carbon-resource-card--dark .carbon-resource-subtitle {
-    color: #78a9ff;
   }
 
   .carbon-resource-title {
@@ -135,10 +119,6 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--cds-text-secondary);
-  }
-
-  .carbon-resource-card--dark .carbon-resource-desc {
-    color: #c6c6c6;
   }
 
   .carbon-resource-tags {
@@ -167,19 +147,11 @@ const actionIcon = external ? launchIcon : arrowRightIcon;
     color: var(--cds-link-primary);
   }
 
-  .carbon-resource-card--dark .carbon-resource-action {
-    color: #78a9ff;
-  }
-
   .carbon-resource-arrow {
     font-size: 1.125rem;
     line-height: 1;
     color: var(--cds-text-primary);
     transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
-  }
-
-  .carbon-resource-card--dark .carbon-resource-arrow {
-    color: #f4f4f4;
   }
 
   .carbon-resource-card:hover .carbon-resource-arrow {

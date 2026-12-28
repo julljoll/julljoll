@@ -11,7 +11,7 @@ const content: string = (await Astro.slots.render('default')).trim();
 
 <style>
   .carbon-highlight {
-    color: #78a9ff;
+    color: var(--cds-interactive);
     font-weight: inherit;
   }
 </style>

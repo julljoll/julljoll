@@ -34,10 +34,11 @@ const cookiesPath = withBase(localizedPath('/cookies/', locale));
     z-index: 50;
     margin: 0 auto;
     max-width: 38rem;
-    background: #161616;
-    color: #f4f4f4;
-    border: 1px solid #393939;
-    border-left: 3px solid #0f62fe;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    border: 1px solid var(--cds-border-subtle-01);
+    border-left: 3px solid var(--cds-interactive);
+    box-shadow: 0 2px 6px rgba(22, 22, 22, 0.1);
     padding: 1rem 1.25rem;
   }
 
@@ -59,7 +60,7 @@ const cookiesPath = withBase(localizedPath('/cookies/', locale));
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.5;
-    color: #c6c6c6;
+    color: var(--cds-text-secondary);
   }
 
   .carbon-cookie-actions {
@@ -72,13 +73,13 @@ const cookiesPath = withBase(localizedPath('/cookies/', locale));
 
   .carbon-cookie-link {
     font-size: 0.8125rem;
-    color: #78a9ff;
+    color: var(--cds-link-primary);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .carbon-cookie-link:hover {
-    color: #ffffff;
+    color: var(--cds-interactive-hover);
   }
 
   .carbon-cookie-btn {

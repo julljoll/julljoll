@@ -132,9 +132,9 @@ const navMenuItems = [
     right: 0;
     z-index: 40;
     height: var(--cds-header-height);
-    background: var(--cds-shell-bg);
-    color: var(--cds-shell-text);
-    border-bottom: 1px solid var(--cds-shell-border);
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
+    border-bottom: 1px solid var(--cds-border-subtle);
   }
 
   .carbon-header-nav {
@@ -154,14 +154,14 @@ const navMenuItems = [
     flex: none;
     background: transparent;
     border: 0;
-    border-right: 1px solid #262626;
-    color: #f4f4f4;
+    border-right: 1px solid var(--cds-border-subtle);
+    color: var(--cds-text-primary);
     cursor: pointer;
     transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .nav-menu-button:hover {
-    background: var(--cds-shell-hover);
+    background: var(--cds-layer-hover-01);
   }
 
   .nav-menu-button span {
@@ -186,15 +186,15 @@ const navMenuItems = [
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    color: #f4f4f4;
+    color: var(--cds-text-primary);
     white-space: nowrap;
-    border-right: 1px solid #262626;
+    border-right: 1px solid var(--cds-border-subtle);
     transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .brand:hover {
-    background: var(--cds-shell-hover);
-    color: #ffffff;
+    background: var(--cds-layer-hover-01);
+    color: var(--cds-text-primary);
   }
 
   .header-links {
@@ -214,7 +214,7 @@ const navMenuItems = [
     padding: 0 1rem;
     font-size: 0.875rem;
     font-weight: 400;
-    color: #c6c6c6;
+    color: var(--cds-text-secondary);
     border-bottom: 2px solid transparent;
     transition:
       background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9),
@@ -222,14 +222,14 @@ const navMenuItems = [
   }
 
   .header-links a:hover {
-    background: var(--cds-shell-hover);
-    color: #f4f4f4;
+    background: var(--cds-layer-hover-01);
+    color: var(--cds-text-primary);
   }
 
   .header-links a[aria-current='page'] {
-    color: #ffffff;
-    font-weight: 500;
-    border-bottom-color: #0f62fe;
+    color: var(--cds-text-primary);
+    font-weight: 600;
+    border-bottom-color: var(--cds-interactive);
   }
 
   .header-utilities {
@@ -257,15 +257,15 @@ const navMenuItems = [
     height: 100%;
     background: transparent;
     border: 0;
-    color: #f4f4f4;
+    color: var(--cds-text-primary);
     font-size: 0.95rem;
     cursor: pointer;
     transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .header-icon-btn:hover {
-    background: var(--cds-shell-hover);
-    color: #ffffff;
+    background: var(--cds-layer-hover-01);
+    color: var(--cds-interactive);
   }
 
   .language-link {
@@ -276,14 +276,14 @@ const navMenuItems = [
     font-family: var(--mono);
     font-size: 0.75rem;
     font-weight: 500;
-    color: #f4f4f4;
-    border-left: 1px solid #262626;
+    color: var(--cds-text-primary);
+    border-left: 1px solid var(--cds-border-subtle);
     transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
   }
 
   .language-link:hover {
-    background: var(--cds-shell-hover);
-    color: #ffffff;
+    background: var(--cds-layer-hover-01);
+    color: var(--cds-interactive);
   }
 
   @media (max-width: 480px) {

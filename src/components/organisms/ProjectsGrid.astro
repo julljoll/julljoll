@@ -75,7 +75,7 @@ const labels = {
               <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
                 {project.focus[locale].map((item) => (
                   <li>
-                    <cds-tag type={project.primary ? 'blue' : 'cool-gray'} size="sm">
+                    <cds-tag type="cool-gray" size="sm">
                       {item}
                     </cds-tag>
                   </li>
@@ -108,8 +108,8 @@ const labels = {
 
   .project-card-primary {
     grid-column: 1 / -1;
-    background: #161616;
-    color: #f4f4f4;
+    background: var(--cds-layer-01);
+    color: var(--cds-text-primary);
     border-top: 3px solid var(--cds-interactive);
   }
 
@@ -186,10 +186,6 @@ const labels = {
     color: var(--cds-link-primary);
   }
 
-  .project-card-primary .project-card-role {
-    color: #78a9ff;
-  }
-
   .project-card-badge {
     padding: 0.15rem 0.6rem;
     background: var(--cds-interactive);
@@ -220,14 +216,6 @@ const labels = {
     color: var(--cds-text-helper);
   }
 
-  .project-card-primary .project-card-repo {
-    color: #c6c6c6;
-  }
-
-  .project-card-primary .project-card-repo strong {
-    color: #f4f4f4;
-  }
-
   .project-card-desc {
     margin: 0.25rem 0 0;
     max-width: 56rem;
@@ -237,7 +225,6 @@ const labels = {
   }
 
   .project-card-primary .project-card-desc {
-    color: #c6c6c6;
     font-size: 1rem;
   }
 
@@ -262,10 +249,6 @@ const labels = {
     justify-content: flex-end;
   }
 
-  .project-card-primary .project-card-footer {
-    border-top-color: #393939;
-  }
-
   .project-card a {
     display: inline-flex;
     align-items: center;
@@ -277,15 +260,8 @@ const labels = {
   }
 
   .project-card a:hover {
+    color: var(--cds-interactive-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .project-card-primary a {
-    color: #78a9ff;
-  }
-
-  .project-card-primary a:hover {
-    color: #ffffff;
   }
 </style>

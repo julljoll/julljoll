@@ -39,13 +39,13 @@
   --cds-link-primary: #0f62fe;
   --cds-focus: #0f62fe;
 
-  /* Carbon UI Shell (always dark carbon black, matching carbondesignsystem.com) */
-  --cds-shell-bg: #161616;
-  --cds-shell-surface: #262626;
-  --cds-shell-hover: #353535;
-  --cds-shell-border: #393939;
-  --cds-shell-text: #f4f4f4;
-  --cds-shell-text-secondary: #c6c6c6;
+  /* Carbon UI Shell (light mode: White / Gray 10) */
+  --cds-shell-bg: #ffffff;
+  --cds-shell-surface: #f4f4f4;
+  --cds-shell-hover: #e8e8e8;
+  --cds-shell-border: #e0e0e0;
+  --cds-shell-text: #161616;
+  --cds-shell-text-secondary: #525252;
 
   /* Support tokens */
   --cds-support-info: #0043ce;
@@ -85,18 +85,18 @@
   --heading: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
 
-  /* Code blocks (always dark Carbon g90/g100 look) */
-  --astro-code-foreground: #f4f4f4;
-  --astro-code-background: #262626;
-  --astro-code-token-constant: #78a9ff;
-  --astro-code-token-string: #6fdc8c;
-  --astro-code-token-string-expression: #6fdc8c;
-  --astro-code-token-comment: #8d8d8d;
-  --astro-code-token-keyword: #be95ff;
-  --astro-code-token-parameter: #f4f4f4;
-  --astro-code-token-function: #33b1ff;
-  --astro-code-token-punctuation: #c6c6c6;
-  --astro-code-token-link: #78a9ff;
+  /* Code blocks (Carbon g10 light mode) */
+  --astro-code-foreground: #161616;
+  --astro-code-background: #f4f4f4;
+  --astro-code-token-constant: #0043ce;
+  --astro-code-token-string: #198038;
+  --astro-code-token-string-expression: #198038;
+  --astro-code-token-comment: #6f6f6f;
+  --astro-code-token-keyword: #8a3ffc;
+  --astro-code-token-parameter: #161616;
+  --astro-code-token-function: #00539a;
+  --astro-code-token-punctuation: #525252;
+  --astro-code-token-link: #0f62fe;
 }
 
 @theme inline {

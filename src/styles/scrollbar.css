@@ -25,11 +25,11 @@
 }
 
 .article-prose pre::-webkit-scrollbar-track {
-  background: #161616;
+  background: var(--cds-layer-02);
 }
 
 .article-prose pre::-webkit-scrollbar-thumb {
-  background: #6f6f6f;
+  background: var(--cds-border-strong);
 }
 
 @supports not selector(::-webkit-scrollbar) {

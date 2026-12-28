@@ -73,8 +73,11 @@ Official tools exposed by Carbon MCP:
      (`var(--cds-spacing-*)`, `var(--cds-background)`, `var(--cds-layer-01)`,
      `var(--cds-text-primary)`, `var(--cds-border-subtle-01)`). Never use
      compile-time SCSS variables (`$spacing-*`, `$background`) in component CSS.
-   - Keep `<html data-theme="g10">` and `<body class="cds--g10">` locked to light
-     mode. Do not re-enable `g100` dark mode switching.
+   - Keep `<html data-theme="g10">` and `<body class="cds--g10">` locked to
+     **100% light mode** (`White` `#ffffff` and `Gray 10` `#f4f4f4` across ALL
+     surfaces including the UI Shell header, page headers, flagship cards, code
+     blocks, notices, and footer). Zero dark `#161616` / `#262626` backgrounds;
+     do not re-enable `g100` dark mode switching.
    - Use Carbon 2x Grid CSS classes (`cds--grid`, `cds--row`, `cds--col-lg-*`,
      `cds--col-md-*`, `cds--col-sm-*`) for responsive page layout groups. Never
      use `<cds-row>` (does not exist).
@@ -105,10 +108,10 @@ for query schemas, Astro integration patterns, and WCAG 2.2 AA rules.
 
 ### Visual Parameters
 
-- **Light-only `g10` surface (default):** **≥70–75%** of the canvas must be
+- **Light-only `g10` surface (100% default):** **≥70–75%** of the canvas must be
   Carbon light neutrals (`#f4f4f4` Gray 10 and `#ffffff` White) with razor-thin
-  `#e0e0e0` / `#c6c6c6` 2x Grid hairlines. (Reserve `#161616` `g100` strictly
-  when explicitly requested for dark UI Shell assets.)
+  `#e0e0e0` / `#c6c6c6` 2x Grid hairlines. Zero dark `#161616` / `#262626`
+  surfaces are used anywhere in the site.
 - **Geometry:** 30° equilateral isometric 2x grid or minimalist flat-line
   architectural drafting with uniform `1.5px–2px` strokes, consistent soft
   **top-left** light source, sharp `0px` corners, and one unmistakable focal point.

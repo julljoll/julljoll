@@ -22,9 +22,9 @@ parameters and integrates cleanly with this site's light-only **`g10`** theme
      LegalTech, and digital forensics covers), _Flat & Line Illustration / UI Hybrid_,
      _Photography_ (_Reportage_, _Portraiture_, _Still-life_), or _Pictogram_
      (_Productive_ / _Expressive_).
-   - **Surface**: Always default to **`g10` light** (`#f4f4f4` / `#ffffff` with
-     `#e0e0e0` / `#c6c6c6` hairlines). Reserve `g100` dark (`#161616` / `#262626`)
-     only when explicitly requested for dark UI Shell headers.
+   - **Surface**: Strictly **`g10` light** (`#f4f4f4` / `#ffffff` with
+     `#e0e0e0` / `#c6c6c6` hairlines). Do not use dark `#161616` / `#262626`
+     backgrounds anywhere on the site.
 2. **Select aspect ratio from the 2x Grid**:
    - Blog covers & Open Graph cards in this repo: **`1200×630`** (~`1.91:1`).
    - Standard Carbon ratios: **`16:9`**, **`2:1`**, **`4:3`**, **`3:2`**,
