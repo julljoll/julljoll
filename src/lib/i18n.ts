@@ -24,7 +24,6 @@ const messages = {
     email: 'Correo electrónico',
     website: 'Sitio web',
     rss: 'Fuente RSS',
-    colorTheme: 'Cambiar tema Carbon (g10 / g100)',
     blogDescription: 'Notas, ideas y análisis técnico sobre IA gobernada e informática forense',
     tagsDescription: 'Artículos agrupados por etiqueta',
     aboutDescription:
@@ -45,7 +44,7 @@ const messages = {
     footerSource: 'Código fuente',
     cookies: 'Política de cookies',
     cookiesBannerText:
-      'Utilizamos almacenamiento local técnico esencial (preferencia de tema Carbon y confirmación del aviso) para garantizar el funcionamiento del sitio conforme a nuestra política de cookies.',
+      'Utilizamos almacenamiento local técnico esencial (confirmación del aviso) para garantizar el funcionamiento del sitio conforme a nuestra política de cookies.',
     cookiesBannerAccept: 'Aceptar',
     cookiesBannerMore: 'Más información',
     mapsLink: 'Firma SHA256.US en Google Maps',
@@ -82,7 +81,6 @@ const messages = {
     email: 'Email',
     website: 'Website',
     rss: 'RSS feed',
-    colorTheme: 'Toggle Carbon theme (g10 / g100)',
     blogDescription: 'Notes, ideas, and technical analysis on governed AI and digital forensics',
     tagsDescription: 'Posts grouped by tag',
     aboutDescription:
@@ -103,7 +101,7 @@ const messages = {
     footerSource: 'Source code',
     cookies: 'Cookie policy',
     cookiesBannerText:
-      'We use essential technical local storage (Carbon theme preference and notice acknowledgment) to ensure site functionality in accordance with our cookie policy.',
+      'We use essential technical local storage (notice acknowledgment) to ensure site functionality in accordance with our cookie policy.',
     cookiesBannerAccept: 'Accept',
     cookiesBannerMore: 'More information',
     mapsLink: 'SHA256.US on Google Maps',

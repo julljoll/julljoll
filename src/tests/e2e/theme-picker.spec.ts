@@ -4,32 +4,22 @@ test('defaults to Carbon g10 theme in light color scheme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'g10');
+  await expect(page.locator('#theme-toggle')).toHaveCount(0);
 });
 
-test('defaults to Carbon g10 theme even when OS prefers dark color scheme', async ({ page }) => {
+test('stays in Carbon g10 theme even when OS prefers dark color scheme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'g10');
+  await expect(page.locator('#theme-toggle')).toHaveCount(0);
 });
 
-test('theme toggle switches between Carbon g10 and g100 and persists after reload', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+test('clears any legacy dark mode preference in localStorage and stays in Carbon g10', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('site-mode', 'dark');
+  });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'g10');
-
-  await page.locator('#theme-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'g100');
-
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'g100');
-
-  await page.locator('#theme-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'g10');
-});
-
-test('theme toggle stays visible on a phone-sized screen', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 700 });
-  await page.goto('/');
-
-  await expect(page.locator('#theme-toggle')).toBeVisible();
+  await expect(page.evaluate(() => localStorage.getItem('site-mode'))).resolves.toBeNull();
+  await expect(page.locator('#theme-toggle')).toHaveCount(0);
 });

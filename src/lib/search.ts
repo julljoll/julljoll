@@ -50,7 +50,7 @@ export const PAGE_SEARCH_ENTRIES_EN: SearchEntry[] = [
     title: 'Cookie policy',
     description: 'Technical local storage and privacy details for Jull Ortiz’s site.',
     tags: ['privacy', 'cookies', 'legal'],
-    body: 'Information about technical local storage (theme preferences, notice acceptance) and privacy by design without tracking cookies.',
+    body: 'Information about technical local storage (notice acceptance) and privacy by design without tracking cookies.',
     url: '/cookies/',
   },
 ];
@@ -98,7 +98,7 @@ export const PAGE_SEARCH_ENTRIES_ES: SearchEntry[] = [
     title: 'Política de cookies',
     description: COOKIES_DESCRIPTION,
     tags: ['privacidad', 'cookies', 'legal'],
-    body: 'Información sobre almacenamiento técnico local esencial (preferencias de tema, consentimiento) y privacidad por diseño sin cookies de rastreo publicitario.',
+    body: 'Información sobre almacenamiento técnico local esencial (consentimiento) y privacidad por diseño sin cookies de rastreo publicitario.',
     url: '/cookies/',
   },
   {

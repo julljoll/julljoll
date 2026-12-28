@@ -4,49 +4,30 @@ export const PALETTE_CONFIG = {
   legacyThemeStorageKey: 'site-theme',
 } as const;
 
-export type PaletteMode = 'light' | 'dark';
-export type CarbonTheme = 'g10' | 'g100';
+export type PaletteMode = 'light';
+export type CarbonTheme = 'g10';
 
-function migrateLegacyKeys(): void {
-  const legacyPalette = localStorage.getItem(PALETTE_CONFIG.legacyPaletteStorageKey);
-  if (legacyPalette !== null) {
+function clearStoredThemeKeys(): void {
+  try {
+    localStorage.removeItem(PALETTE_CONFIG.modeStorageKey);
     localStorage.removeItem(PALETTE_CONFIG.legacyPaletteStorageKey);
-    const legacyMode = legacyPalette.split('-').pop() ?? '';
-    if ((legacyMode === 'light' || legacyMode === 'dark') && localStorage.getItem(PALETTE_CONFIG.modeStorageKey) === null) {
-      localStorage.setItem(PALETTE_CONFIG.modeStorageKey, legacyMode);
-    }
-  }
-  if (localStorage.getItem(PALETTE_CONFIG.legacyThemeStorageKey) !== null) {
     localStorage.removeItem(PALETTE_CONFIG.legacyThemeStorageKey);
+  } catch {
+    // Ignore storage errors in restricted contexts
   }
 }
 
 export function getMode(): PaletteMode {
-  const storedMode = localStorage.getItem(PALETTE_CONFIG.modeStorageKey);
-  if (storedMode === 'light' || storedMode === 'dark') return storedMode;
-  if (storedMode !== null) localStorage.removeItem(PALETTE_CONFIG.modeStorageKey);
   return 'light';
 }
 
-export function modeToCarbonTheme(mode: PaletteMode): CarbonTheme {
-  return mode === 'dark' ? 'g100' : 'g10';
-}
-
-export function setMode(mode: PaletteMode): void {
-  localStorage.setItem(PALETTE_CONFIG.modeStorageKey, mode);
-  document.documentElement.setAttribute('data-theme', modeToCarbonTheme(mode));
-}
-
-export function toggleMode(): PaletteMode {
-  const current = document.documentElement.getAttribute('data-theme');
-  const nextMode: PaletteMode = current === 'g100' ? 'light' : 'dark';
-  setMode(nextMode);
-  return nextMode;
+export function modeToCarbonTheme(): CarbonTheme {
+  return 'g10';
 }
 
 export function applyPalette(): void {
-  migrateLegacyKeys();
-  document.documentElement.setAttribute('data-theme', modeToCarbonTheme(getMode()));
+  clearStoredThemeKeys();
+  document.documentElement.setAttribute('data-theme', modeToCarbonTheme());
 }
 
 export function initializePalette(): void {
