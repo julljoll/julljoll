@@ -84,8 +84,12 @@ test('About Me contains education, career, and forensic scope', async ({ page })
   await expect(page).toHaveTitle(`Sobre mí — ${SITE_NAME}`);
   await expect(page.getByRole('link', { name: 'Jull Ortiz', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Sobre mí' })).toBeVisible();
-  await expect(page.getByText('Diseñador UX/UI para Arquitecturas IBM AI | Derecho & Informática Forense')).toBeVisible();
-  await expect(page.getByText(/Fundador de sha256\.us\. Diseño interfaces de alta trazabilidad/)).toBeVisible();
+  await expect(
+    page.getByText('Abogado · Especialista en Diseño UX/UI · Enterprise Design Thinking · IBM AI'),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Fundador de SHA256\.US\. Diseño interfaces jurídicas impulsadas por inteligencia artificial/),
+  ).toBeVisible();
   await expect(page.getByText(/Licenciatura en Derecho/)).toBeVisible();
   await expect(page.getByText(/Mentors4EDU/)).toBeVisible();
   await expect(page.getByText(/Virtual Engine Marketing/)).toBeVisible();
@@ -97,9 +101,7 @@ test('About Me contains education, career, and forensic scope', async ({ page })
   await expect(page.getByRole('heading', { name: /Patentes: un recorrido/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Crea wireframes digitales con Figma' })).toBeVisible();
   await expect(page.locator('a[href="https://www.credly.com/users/jull-ortiz"]').first()).toBeVisible();
-  await expect(
-    page.locator('a[href="https://www.linkedin.com/in/julljoll/details/certifications/"]'),
-  ).toBeVisible();
+  await expect(page.locator('a[href="https://www.linkedin.com/in/julljoll/details/certifications/"]')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Verificar credencial' })).toHaveCount(18);
   await expect(page.getByText(/modelo AIDAR/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Alcance pericial' })).toBeVisible();

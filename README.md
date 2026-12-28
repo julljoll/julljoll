@@ -1,10 +1,10 @@
 # Jull Ortiz
 
-### Data & AI Analyst | Governed, On-Premise AI for Legal, Compliance & Digital Forensics | RAG · Explainable AI · Data Governance
+### Abogado & Especialista en Diseño UX/UI | Enterprise Design Thinking · IA con Tecnología IBM para LegalTech, Informática Forense y Compliance Office
 
-Soy **Jull Ortiz**, licenciado en Derecho y **Data & AI Analyst** especializado en **Governed AI** (legal, forense y compliance), con formación complementaria en informática forense, ciberseguridad y diseño de experiencia (UX/UI).
+Soy **Jull Ortiz**, abogado y especialista en **diseño UX/UI**, con formación complementaria en informática forense, ciberseguridad y desarrollo web.
 
-Transformo datos no estructurados y de alto riesgo en **sistemas de IA que puedes auditar**: preparo la ingesta y estructuración documental, diseño la arquitectura de recuperación y generación aumentada (**RAG**) sobre ecosistemas de **IBM** y **Oracle**, y la implemento localmente bajo estrictos controles de seguridad, cadena de custodia y trazabilidad (**Explainable AI**), para que la información sensible nunca salga del entorno y los resultados se sostengan ante un auditor o un tribunal.
+Implemento **Enterprise Design Thinking** enfocado en **inteligencia artificial** para las áreas de **LegalTech**, **informática forense** y **Compliance Office**, diseñando interfaces de alta trazabilidad para el ámbito jurídico sobre tecnología **IBM**. Preparo la ingesta y estructuración documental, diseño arquitecturas de recuperación y generación aumentada (**RAG**) en ejecución local y aplico controles de seguridad, cadena de custodia y trazabilidad (**Explainable AI**) para que los resultados puedan auditarse con rigor jurídico y técnico.
 
 [Perfil profesional](https://jull.sha256.us) · [Sobre mí](https://jull.sha256.us/experience/) · [SHA256.US](https://sha256.us) · [LinkedIn](https://www.linkedin.com/in/julljoll/) · [GitHub](https://github.com/julljoll)
 
@@ -69,7 +69,7 @@ Repositorio relacionado con el procesamiento e indexación forense de código ab
 
 ## Trayectoria profesional
 
-- **Data & AI Analyst (Governed AI · Legal & Digital Forensics) · Profesional independiente** · enero de 2026–actualidad. Diseño de arquitecturas de IA gobernada y ejecución local (On-Premise) para análisis jurídico, forense y de cumplimiento en SHA256.US sobre ecosistemas de IBM y Oracle (ingesta documental, Legal-RAG, validación anti-alucinaciones, XAI y cadena de custodia).
+- **Abogado y Especialista en Diseño UX/UI para IA (IBM · LegalTech, Forense y Compliance Office) · Profesional independiente** · enero de 2026–actualidad. Aplicación de Enterprise Design Thinking e inteligencia artificial gobernada para diseñar interfaces jurídicas y arquitecturas locales auditables (On-Premise AI) en SHA256.US con tecnología IBM (ingesta documental, Legal-RAG, validación anti-alucinaciones, XAI y cadena de custodia).
 - **Diseñador gráfico y especialista UX/UI** — Virtual Engine Marketing · febrero de 2024–marzo de 2026. Diseño centrado en el usuario (UCD), prototipado interactivo, páginas de aterrizaje orientadas a conversión, más de 50 sistemas de comunicación por correo electrónico automatizado y presentación visual de información compleja.
 - **Diseñador gráfico** — SinnerArt · febrero de 2022–septiembre de 2023. Identidad visual, sistemas gráficos, retoque e inspección técnica de imagen, plantillas web responsivas y artículos estructurados de blog.
 
@@ -81,6 +81,6 @@ El [blog de SHA256.US](https://blog-astro-fawn.vercel.app/) reúne contenidos so
 
 ## Contacto y disponibilidad
 
-Abierto a roles en **AI Governance, Responsible AI, Legal-Tech Data Analysis y Digital Forensics / Compliance Reporting** (disponibilidad como contratista remoto en zona horaria compatible con EE. UU.).
+Abierto a proyectos y roles en **diseño UX/UI para LegalTech, interfaces para Compliance Office, Enterprise Design Thinking aplicado a IA, gobernanza de IA e informática forense** (disponibilidad como contratista remoto en zona horaria compatible con EE. UU.).
 
 Puedes escribirme a [julljoll@gmail.com](mailto:julljoll@gmail.com), contactarme por [WhatsApp](https://wa.me/584245585474) o encontrarme en [LinkedIn](https://www.linkedin.com/in/julljoll/), [Instagram](https://www.instagram.com/julljoll/) y [X](https://x.com/julljoll).

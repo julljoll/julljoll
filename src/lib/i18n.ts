@@ -28,7 +28,7 @@ const messages = {
     blogDescription: 'Notas, ideas y análisis técnico sobre IA gobernada e informática forense',
     tagsDescription: 'Artículos agrupados por etiqueta',
     aboutDescription:
-      'Perfil de Jull Ortiz: Data & AI Analyst especializado en Governed AI, formación en Derecho e informática forense, credenciales verificables y diseño de sistemas auditables.',
+      'Perfil de Jull Ortiz: abogado y especialista en diseño UX/UI que implementa Enterprise Design Thinking e inteligencia artificial con tecnología IBM para LegalTech, informática forense y Compliance Office.',
     projectsDescription:
       'Ecosistema de repositorios encabezados por SHA256.US, enfocado principalmente en informática forense, preservación de evidencia digital, cadena de custodia, cumplimiento y análisis técnico-jurídico.',
     browseTags: 'Ver por etiqueta',
@@ -86,7 +86,7 @@ const messages = {
     blogDescription: 'Notes, ideas, and technical analysis on governed AI and digital forensics',
     tagsDescription: 'Posts grouped by tag',
     aboutDescription:
-      'Jull Ortiz’s profile: Data & AI Analyst specializing in Governed AI, law and digital forensics background, verifiable credentials, and auditable system design.',
+      'Jull Ortiz’s profile: lawyer and UX/UI design specialist applying Enterprise Design Thinking and IBM AI technology to design legal interfaces for LegalTech, digital forensics, and Compliance Office.',
     projectsDescription:
       'Repository ecosystem led by SHA256.US, primarily focused on digital forensics, digital evidence preservation, chain of custody, compliance, and technical-legal analysis.',
     browseTags: 'Browse by tag',

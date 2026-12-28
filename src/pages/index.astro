@@ -15,7 +15,7 @@ import {
 } from '@/lib/site';
 
 const description =
-  'Data & AI Analyst especializado en Governed AI (legal, forense y compliance) con ecosistemas de IBM y Oracle. Áreas de trabajo de SHA256.US: dispositivos móviles, evidencia digital, documentos electrónicos e informática forense.';
+  'Abogado y especialista en diseño UX/UI que implementa Enterprise Design Thinking e inteligencia artificial con tecnología IBM para LegalTech, informática forense y Compliance Office. Áreas de trabajo de SHA256.US: dispositivos móviles, evidencia digital y documentos electrónicos.';
 
 const siteBaseUrl = new URL(withBase('/'), Astro.site).toString();
 const personId = `${siteBaseUrl}#person`;
@@ -28,12 +28,19 @@ const graphSchema = JSON.stringify({
       '@type': 'Person',
       '@id': personId,
       name: AUTHOR_NAME,
-      jobTitle: 'Data & AI Analyst | Governed, On-Premise AI for Legal, Compliance & Digital Forensics',
+      jobTitle:
+        'Abogado & Especialista en Diseño UX/UI | Enterprise Design Thinking · IA con Tecnología IBM para LegalTech, Informática Forense y Compliance Office',
       description:
-        'Data & AI Analyst con especialidad en Governed AI sobre ecosistemas de IBM y Oracle, formación universitaria en Derecho y procesos de informática forense, evidencia digital, RAG, IA explicable (XAI) y cadena de custodia.',
+        'Abogado y especialista en diseño UX/UI que implementa Enterprise Design Thinking e inteligencia artificial para LegalTech, informática forense y Compliance Office, desarrollando interfaces para el ámbito jurídico con tecnología IBM, IA explicable (XAI), RAG y cadena de custodia.',
       url: siteBaseUrl,
       worksFor: { '@id': orgId },
       knowsAbout: [
+        'UX/UI Design',
+        'Enterprise Design Thinking',
+        'LegalTech',
+        'Compliance Office',
+        'IBM Carbon Design System',
+        'Legal Interfaces',
         'Governed AI',
         'Explainable AI (XAI)',
         'Retrieval-Augmented Generation (RAG)',
