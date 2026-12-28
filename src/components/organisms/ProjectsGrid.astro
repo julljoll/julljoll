@@ -1,5 +1,8 @@
 ---
+import launchIcon from '@carbon/icons/es/launch/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import type { Locale } from '@/lib/i18n';
+import { withBase } from '@/lib/paths';
 import { FEATURED_PROJECTS } from '@/lib/projects';
 
 interface Props {
@@ -31,37 +34,65 @@ const labels = {
 
 <section class="carbon-section" aria-labelledby="selected-projects-title">
   <p class="carbon-section-eyebrow">{labels.eyebrow}</p>
-  <h2 id="selected-projects-title" class="carbon-section-heading">{labels.section}</h2>
+  <h2 id="selected-projects-title" class="carbon-section-heading">
+    {labels.section}
+  </h2>
   <p class="carbon-section-intro">{labels.intro}</p>
 
   <div class="carbon-card-grid md:grid-cols-2">
-    {FEATURED_PROJECTS.map((project) => (
-      <article class:list={['project-card', project.primary && 'project-card-primary']}>
-        <div class="project-card-top">
-          <div class="project-card-meta">
-            <span class="project-card-role">{project.role[locale]}</span>
-            {project.primary && <span class="project-card-badge">{labels.primaryBadge}</span>}
+    {FEATURED_PROJECTS.map((project, index) => {
+      const isWide = project.primary || index === FEATURED_PROJECTS.length - 1;
+      return (
+        <article
+          class:list={[
+            'project-card',
+            project.primary && 'project-card-primary',
+            !project.primary && isWide && 'project-card-wide',
+          ]}
+        >
+          <div class="project-card-media">
+            <img
+              src={withBase(project.coverImage)}
+              alt={project.coverAlt[locale]}
+              width="1200"
+              height="630"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
           </div>
-          <h2>{project.name}</h2>
-          <p class="project-card-repo">
-            {labels.repoLabel} <strong>{project.repoSlug}</strong>
-          </p>
-          <p class="project-card-desc">{project.description[locale]}</p>
-          <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
-            {project.focus[locale].map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </div>
 
-        <div class="project-card-footer">
-          <a href={project.url} target="_blank" rel="noopener noreferrer">
-            <span>{labels.open}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </article>
-    ))}
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <div class="project-card-meta">
+                <span class="project-card-role">{project.role[locale]}</span>
+                {project.primary && <span class="project-card-badge">{labels.primaryBadge}</span>}
+              </div>
+              <h2>{project.name}</h2>
+              <p class="project-card-repo">
+                {labels.repoLabel} <strong>{project.repoSlug}</strong>
+              </p>
+              <p class="project-card-desc">{project.description[locale]}</p>
+              <ul aria-label={locale === 'es' ? 'Áreas del proyecto' : 'Project focus'}>
+                {project.focus[locale].map((item) => (
+                  <li>
+                    <cds-tag type={project.primary ? 'blue' : 'cool-gray'} size="sm">
+                      {item}
+                    </cds-tag>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="project-card-footer">
+              <a href={project.url} target="_blank" rel="noopener noreferrer">
+                <span>{labels.open}</span>
+                <CarbonIcon icon={launchIcon} size={16} />
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
   </div>
 </section>
 
@@ -69,8 +100,6 @@ const labels = {
   .project-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
     background: var(--cds-layer-01);
     color: var(--cds-text-primary);
     min-height: 15rem;
@@ -79,16 +108,64 @@ const labels = {
 
   .project-card-primary {
     grid-column: 1 / -1;
-    padding: 2rem;
     background: #161616;
     color: #f4f4f4;
-    border-top: 3px solid #0f62fe;
+    border-top: 3px solid var(--cds-interactive);
+  }
+
+  .project-card-wide {
+    grid-column: 1 / -1;
+  }
+
+  .project-card-media {
+    background: var(--cds-background);
+    border-bottom: 1px solid var(--cds-border-subtle);
+    overflow: hidden;
+  }
+
+  .project-card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .project-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: var(--cds-spacing-06);
+  }
+
+  .project-card-primary .project-card-body {
+    padding: var(--cds-spacing-07);
+  }
+
+  @media (min-width: 900px) {
+    .project-card-primary,
+    .project-card-wide {
+      display: grid;
+      grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .project-card-primary .project-card-media,
+    .project-card-wide .project-card-media {
+      border-bottom: 0;
+      border-right: 1px solid var(--cds-border-subtle);
+    }
+
+    .project-card-primary .project-card-media img,
+    .project-card-wide .project-card-media img {
+      height: 100%;
+    }
   }
 
   .project-card-top {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--cds-spacing-03);
   }
 
   .project-card-meta {
@@ -96,8 +173,8 @@ const labels = {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.25rem;
+    gap: var(--cds-spacing-04);
+    margin-bottom: var(--cds-spacing-02);
   }
 
   .project-card-role {
@@ -115,7 +192,7 @@ const labels = {
 
   .project-card-badge {
     padding: 0.15rem 0.6rem;
-    background: #0f62fe;
+    background: var(--cds-interactive);
     color: #ffffff;
     font-family: var(--mono);
     font-size: 0.6875rem;
@@ -152,7 +229,7 @@ const labels = {
   }
 
   .project-card-desc {
-    margin: 0.35rem 0 0;
+    margin: 0.25rem 0 0;
     max-width: 56rem;
     font-size: 0.9375rem;
     line-height: 1.55;
@@ -165,7 +242,7 @@ const labels = {
   }
 
   .project-card ul {
-    margin: 0.75rem 0 0;
+    margin: var(--cds-spacing-04) 0 0;
     padding: 0;
     list-style: none;
     display: flex;
@@ -174,22 +251,12 @@ const labels = {
   }
 
   .project-card li {
-    padding: 0.15rem 0.55rem;
-    background: var(--cds-tag-bg);
-    color: var(--cds-tag-text);
-    font-family: var(--mono);
-    font-size: 0.7rem;
-  }
-
-  .project-card-primary li {
-    background: #262626;
-    color: #f4f4f4;
-    border: 1px solid #393939;
+    display: inline-flex;
   }
 
   .project-card-footer {
-    margin-top: 1.75rem;
-    padding-top: 1rem;
+    margin-top: var(--cds-spacing-06);
+    padding-top: var(--cds-spacing-05);
     border-top: 1px solid var(--cds-border-subtle);
     display: flex;
     justify-content: flex-end;
@@ -202,7 +269,7 @@ const labels = {
   .project-card a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--cds-spacing-03);
     font-size: 0.875rem;
     font-weight: 400;
     color: var(--cds-link-primary);

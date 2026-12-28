@@ -1,4 +1,6 @@
 ---
+import launchIcon from '@carbon/icons/es/launch/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import type { Certification } from '@/lib/certifications';
 import type { Locale } from '@/lib/i18n';
 
@@ -35,7 +37,7 @@ const { certification, locale, verifyLabel } = Astro.props;
     <div class="cert-footer">
       <a class="cert-verify" href={certification.verificationUrl} target="_blank" rel="noopener noreferrer">
         <span>{verifyLabel}</span>
-        <span aria-hidden="true">↗</span>
+        <CarbonIcon icon={launchIcon} size={14} />
       </a>
     </div>
   )}

@@ -1,4 +1,18 @@
 :root {
+  /* Carbon v11 — Spacing scale tokens */
+  --cds-spacing-01: 0.125rem;
+  --cds-spacing-02: 0.25rem;
+  --cds-spacing-03: 0.5rem;
+  --cds-spacing-04: 0.75rem;
+  --cds-spacing-05: 1rem;
+  --cds-spacing-06: 1.5rem;
+  --cds-spacing-07: 2rem;
+  --cds-spacing-08: 2.5rem;
+  --cds-spacing-09: 3rem;
+  --cds-spacing-10: 4rem;
+  --cds-spacing-11: 5rem;
+  --cds-spacing-12: 6rem;
+
   /* Carbon v11 — Gray 10 (g10) default theme */
   --cds-background: #f4f4f4;
   --cds-layer-01: #ffffff;
@@ -6,6 +20,8 @@
   --cds-layer-02: #f4f4f4;
   --cds-layer-03: #ffffff;
   --cds-layer-accent-01: #e0e0e0;
+  --cds-field-01: #ffffff;
+  --cds-field-02: #f4f4f4;
 
   --cds-text-primary: #161616;
   --cds-text-secondary: #525252;
@@ -13,7 +29,10 @@
   --cds-text-on-color: #ffffff;
 
   --cds-border-subtle: #e0e0e0;
+  --cds-border-subtle-00: #e0e0e0;
+  --cds-border-subtle-01: #c6c6c6;
   --cds-border-strong: #8d8d8d;
+  --cds-border-strong-01: #8d8d8d;
 
   --cds-interactive: #0f62fe;
   --cds-interactive-hover: #0353e9;

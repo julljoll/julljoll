@@ -127,6 +127,51 @@ samp {
   color: var(--cds-link-primary);
 }
 
+/* Carbon Web Components pre-hydration hygiene */
+cds-tag:not(:defined) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.125rem;
+  padding: 0 var(--cds-spacing-03);
+  border-radius: 9999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  background: var(--cds-tag-bg);
+  color: var(--cds-tag-text);
+  white-space: nowrap;
+}
+
+cds-tag[size='sm'] {
+  --cds-tag-font-size: 0.72rem;
+}
+
+/* Carbon 2x CSS Grid utilities (Web Components compliant — no <cds-row>) */
+.cds--grid {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--cds-spacing-07);
+}
+
+.cds--row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cds-spacing-05);
+}
+
+@media (min-width: 672px) {
+  .cds--row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1056px) {
+  .cds--row {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
 /* Hairline shared-border Carbon card group */
 .carbon-card-grid {
   display: grid;

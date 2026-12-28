@@ -43,7 +43,7 @@ export const PAGE_SEARCH_ENTRIES_EN: SearchEntry[] = [
     description:
       'Projects in Governed AI, Legal-RAG, digital forensics, compliance, traceability, and digital evidence.',
     tags: ['portfolio', 'open source', 'code', 'IBM', 'Oracle'],
-    body: 'Compliance Forensic, Ulpiano Chief Compliance Officer, JullBrain Legal-RAG on IBM and Oracle ecosystems, FotoForense PhotoHolmes, and IPED_SHA256.US.',
+    body: 'Forensic Chief Compliance Officer FCCO, IPEDPY, JullForensics, JullAssist LegalTech XAI, JullEditor BeeAI Granite Docling, and SHA256.US official portal.',
     url: '/projects/',
   },
   {
@@ -91,7 +91,7 @@ export const PAGE_SEARCH_ENTRIES_ES: SearchEntry[] = [
     description:
       'Proyectos de Governed AI, Legal-RAG, informática forense, cumplimiento, trazabilidad y evidencia digital.',
     tags: ['portafolio', 'código', 'IBM', 'Oracle'],
-    body: 'Compliance Forensic, Ulpiano Chief Compliance Officer, JullBrain Legal-RAG con ecosistemas de IBM y Oracle, FotoForense PhotoHolmes e IPED_SHA256.US.',
+    body: 'Forensic Chief Compliance Officer FCCO, IPEDPY, JullForensics, JullAssist LegalTech XAI, JullEditor BeeAI Granite Docling y portal oficial SHA256.US.',
     url: '/projects/',
   },
   {

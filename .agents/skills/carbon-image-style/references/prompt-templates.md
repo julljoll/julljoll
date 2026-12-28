@@ -1,11 +1,48 @@
 # Carbon IBM Prompt Templates
 
 Copy the matching template, replace the bracketed placeholders with the exact
-subject matter, and pass it to the `image-generator` subagent.
+subject matter, and pass it to the `image-generator` subagent. This portfolio
+uses **Carbon `g10` light mode** as the default surface; see also
+[image-prompts-g10.md](../../carbon-mcp-design-system/references/image-prompts-g10.md).
 
 ---
 
-## 1. Dark Isometric Technical Cover (`g100`, `1200×630` / Blog & Hero)
+## 1. Light Isometric Technical Cover (`g10`, `1200×630` — Default for Blog, Projects & OG)
+
+Best for articles, Open Graph cards, and project covers about LegalTech UX/UI,
+Enterprise Design Thinking, Governed AI, RAG, chain of custody, SHA-256, and
+digital forensics.
+
+```text
+Isometric technical illustration in the official IBM Design Language and Carbon
+Design System (g10 light theme) style, strictly aligned to a 30-degree
+equilateral isometric 2x grid.
+
+Subject: [DESCRIBE CONCEPT — e.g., three stacked translucent glass layers
+representing document ingestion, SHA-256 cryptographic verification nodes, and
+an auditable traceability path connecting source chunks to a verified output].
+
+Background & Palette: Clean solid Carbon Gray 10 (#f4f4f4) background occupying
+over 75% of the canvas, with subtle hairline structural grid lines in Gray 20
+(#e0e0e0) and Gray 30 (#c6c6c6) and secondary modular planes in White (#ffffff).
+Purposeful cool technical accents in IBM Blue 60 (#0f62fe), Blue 40 (#78a9ff),
+Cyan 50 (#1192e8), Teal 50 (#009d9a), and selective Purple 60 (#8a3ffc)
+gradients only along active data paths and nodes.
+
+Lighting & Composition: Consistent soft daylight source from the top-left;
+brightest white/pale-cyan values on top faces, crisp mid-tone blue/teal on side
+faces, minimal airy cast shadows onto #f4f4f4. Single unmistakable focal point
+balanced symmetrically for a 1200x630 wide frame with generous negative space.
+Sharp architectural edges.
+
+Strict exclusions: NO text, NO letters, NO numbers, NO watermarks, NO dark
+background, NO neon cyberpunk glow, NO lens flares, NO warm orange/yellow tones,
+NO cartoon characters, NO rounded frame borders, NO drop-shadow card mockups.
+```
+
+---
+
+## 2. Optional Dark UI-Shell Isometric Banner (`g100`, `1200×630` — Only When Explicitly Requested)
 
 Best for articles and flagship cards about Governed AI, RAG, chain of custody,
 cryptographic verification (SHA-256), and digital forensics.

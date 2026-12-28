@@ -229,7 +229,9 @@ const content = {
 
 <section class="carbon-section" aria-labelledby="project-areas-title">
   <p class="carbon-section-eyebrow">{content.label}</p>
-  <h2 id="project-areas-title" class="carbon-section-heading">{content.title}</h2>
+  <h2 id="project-areas-title" class="carbon-section-heading">
+    {content.title}
+  </h2>
   <p class="carbon-section-intro">{content.intro}</p>
 
   <div class="carbon-card-grid md:grid-cols-3">
@@ -248,7 +250,9 @@ const content = {
 
 <section class="carbon-section" id="architecture" aria-labelledby="architecture-title">
   <p class="carbon-section-eyebrow">{content.pipelineLabel}</p>
-  <h2 id="architecture-title" class="carbon-section-heading">{content.pipelineTitle}</h2>
+  <h2 id="architecture-title" class="carbon-section-heading">
+    {content.pipelineTitle}
+  </h2>
   <p class="carbon-section-intro">{content.pipelineIntro}</p>
 
   <div class="carbon-card-grid sm:grid-cols-2 lg:grid-cols-4">
@@ -266,7 +270,9 @@ const content = {
 
 <section class="carbon-section" id="repositories" aria-labelledby="repositories-title">
   <p class="carbon-section-eyebrow">{content.reposLabel}</p>
-  <h2 id="repositories-title" class="carbon-section-heading">{content.reposTitle}</h2>
+  <h2 id="repositories-title" class="carbon-section-heading">
+    {content.reposTitle}
+  </h2>
   <p class="carbon-section-intro">{content.reposIntro}</p>
 
   <div class="carbon-card-grid md:grid-cols-2">
@@ -277,6 +283,8 @@ const content = {
         title={primaryProject.name}
         subtitle={primaryProject.repoSlug}
         description={primaryProject.description[locale]}
+        image={primaryProject.coverImage}
+        imageAlt={primaryProject.coverAlt[locale]}
         tags={primaryProject.focus[locale]}
         href={primaryProject.url}
         external
@@ -284,7 +292,7 @@ const content = {
         variant="dark"
       />
     </div>
-    {secondaryProjects.map((project) => (
+    {secondaryProjects.map((project, index) => (
       <CarbonResourceCard
         subTitle={project.role[locale]}
         title={project.name}
@@ -294,6 +302,7 @@ const content = {
         href={project.url}
         external
         actionLabel={content.viewRepo}
+        cardClass={index === secondaryProjects.length - 1 ? 'md:col-span-2' : undefined}
       />
     ))}
   </div>
@@ -301,7 +310,9 @@ const content = {
 
 <section class="carbon-section" id="explore" aria-labelledby="explore-title">
   <p class="carbon-section-eyebrow">{content.exploreLabel}</p>
-  <h2 id="explore-title" class="carbon-section-heading">{content.exploreTitle}</h2>
+  <h2 id="explore-title" class="carbon-section-heading">
+    {content.exploreTitle}
+  </h2>
 
   <nav aria-label={content.shortcutsAria}>
     <div class="carbon-card-grid sm:grid-cols-2">

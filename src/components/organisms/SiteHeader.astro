@@ -1,8 +1,11 @@
 ---
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faMagnifyingGlass, faRss } from '@fortawesome/free-solid-svg-icons';
+import menuIcon from '@carbon/icons/es/menu/20.js';
+import searchIcon from '@carbon/icons/es/search/16.js';
+import githubIcon from '@carbon/icons/es/logo--github/16.js';
+import linkedinIcon from '@carbon/icons/es/logo--linkedin/16.js';
+import rssIcon from '@carbon/icons/es/rss/16.js';
 import BrandLogo from '@/components/atoms/BrandLogo.astro';
-import Icon from '@/components/atoms/Icon.astro';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import ContactLinks from '@/components/molecules/ContactLinks.astro';
 import { withBase, withoutBase } from '@/lib/paths';
 import { GITHUB_URL, LINKEDIN_URL, SITE_NAME } from '@/lib/site';
@@ -53,9 +56,7 @@ const navMenuItems = [
       aria-controls="carbon-sidenav"
       aria-expanded="false"
     >
-      <span></span>
-      <span></span>
-      <span></span>
+      <CarbonIcon icon={menuIcon} size={20} />
     </button>
 
     <a class="brand" href={withBase(localizedPath('/', locale))} aria-label={SITE_NAME}>
@@ -79,7 +80,7 @@ const navMenuItems = [
         aria-label={message.searchLabel}
         title={message.searchLabel}
       >
-        <Icon icon={faMagnifyingGlass} />
+        <CarbonIcon icon={searchIcon} size={16} />
       </button>
 
       <div class="header-desktop-utils">
@@ -91,7 +92,7 @@ const navMenuItems = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon icon={faGithub} />
+          <CarbonIcon icon={githubIcon} size={16} />
         </a>
         {LINKEDIN_URL && (
           <a
@@ -102,12 +103,12 @@ const navMenuItems = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icon icon={faLinkedin} />
+            <CarbonIcon icon={linkedinIcon} size={16} />
           </a>
         )}
         <ContactLinks locale={locale} surface="header" />
         <a class="header-icon-btn" href={withBase('/rss.xml')} aria-label={message.rss} title={message.rss}>
-          <Icon icon={faRss} />
+          <CarbonIcon icon={rssIcon} size={16} />
         </a>
       </div>
 

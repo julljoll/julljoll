@@ -1,6 +1,6 @@
 ---
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import Icon from '@/components/atoms/Icon.astro';
+import searchIcon from '@carbon/icons/es/search/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import { getMessages, type Locale } from '@/lib/i18n';
 
 interface Props {
@@ -22,7 +22,7 @@ const message = getMessages(locale);
   <div class="theme-overlay-panel" role="dialog" aria-label={message.search} aria-modal="true">
     <div class="search-input-row">
       <span class="search-icon" aria-hidden="true">
-        <Icon icon={faMagnifyingGlass} />
+        <CarbonIcon icon={searchIcon} size={16} />
       </span>
       <input
         id="search-input"

@@ -113,12 +113,13 @@ const imageMimeType = ogImageUrl.endsWith('.png')
 
     <script>
       import { initializePalette } from '@/lib/palette';
+      import '@/lib/carbon-wc';
 
       initializePalette();
     </script>
     <ClientRouter />
   </head>
-  <body>
+  <body class="cds--g10">
     <SiteHeader locale={locale} />
 
     <div class="carbon-shell">

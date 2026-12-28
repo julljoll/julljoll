@@ -1,9 +1,16 @@
 ---
+import launchIcon from '@carbon/icons/es/launch/16.js';
+import arrowRightIcon from '@carbon/icons/es/arrow--right/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
+import { withBase } from '@/lib/paths';
+
 interface Props {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
   href?: string;
   external?: boolean;
   ctaLabel?: string;
@@ -19,6 +26,8 @@ const {
   title,
   subtitle,
   description,
+  image,
+  imageAlt = '',
   href,
   external = false,
   ctaLabel,
@@ -30,41 +39,57 @@ const {
 } = Astro.props;
 
 const Heading = headingLevel;
-const actionIcon = external ? '↗' : '→';
+const actionIcon = external ? launchIcon : arrowRightIcon;
 ---
 
-<article class:list={['carbon-feature-card', `carbon-feature-card--${variant}`, cardClass]}>
-  <div class="carbon-feature-top">
-    <div class="carbon-feature-meta">
-      {eyebrow && <p class="carbon-feature-eyebrow">{eyebrow}</p>}
-      {badge && <span class="carbon-feature-badge">{badge}</span>}
-    </div>
-    <Heading class="carbon-feature-title">{title}</Heading>
-    {subtitle && <p class="carbon-feature-subtitle">{subtitle}</p>}
-    <p class="carbon-feature-desc">{description}</p>
-    {tags.length > 0 && (
-      <ul class="carbon-feature-tags">
-        {tags.map((tag) => (
-          <li>{tag}</li>
-        ))}
-      </ul>
-    )}
-  </div>
-  {href && (
-    <div class="carbon-feature-footer">
-      <a
-        href={href}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        class="carbon-feature-link"
-      >
-        <span>{ctaLabel ?? (external ? 'Open link' : 'Learn more')}</span>
-        <span aria-hidden="true" class="carbon-feature-arrow">
-          {actionIcon}
-        </span>
-      </a>
+<article
+  class:list={[
+    'carbon-feature-card',
+    `carbon-feature-card--${variant}`,
+    image && 'carbon-feature-card--has-media',
+    cardClass,
+  ]}
+>
+  {image && (
+    <div class="carbon-feature-media">
+      <img src={withBase(image)} alt={imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
     </div>
   )}
+  <div class="carbon-feature-content">
+    <div class="carbon-feature-top">
+      <div class="carbon-feature-meta">
+        {eyebrow && <p class="carbon-feature-eyebrow">{eyebrow}</p>}
+        {badge && <span class="carbon-feature-badge">{badge}</span>}
+      </div>
+      <Heading class="carbon-feature-title">{title}</Heading>
+      {subtitle && <p class="carbon-feature-subtitle">{subtitle}</p>}
+      <p class="carbon-feature-desc">{description}</p>
+      {tags.length > 0 && (
+        <ul class="carbon-feature-tags">
+          {tags.map((tag) => (
+            <li>
+              <cds-tag type={variant === 'dark' ? 'blue' : 'cool-gray'} size="sm">
+                {tag}
+              </cds-tag>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    {href && (
+      <div class="carbon-feature-footer">
+        <a
+          href={href}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+          class="carbon-feature-link"
+        >
+          <span>{ctaLabel ?? (external ? 'Open link' : 'Learn more')}</span>
+          <CarbonIcon icon={actionIcon} size={16} class="carbon-feature-arrow" />
+        </a>
+      </div>
+    )}
+  </div>
 </article>
 
 <style>
@@ -73,10 +98,55 @@ const actionIcon = external ? '↗' : '→';
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2rem;
+    padding: var(--cds-spacing-07);
     min-height: 16rem;
     border-top: 3px solid var(--cds-interactive);
     transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+
+  .carbon-feature-card--has-media {
+    padding: 0;
+  }
+
+  .carbon-feature-media {
+    background: var(--cds-background);
+    border-bottom: 1px solid var(--cds-border-subtle);
+    overflow: hidden;
+  }
+
+  .carbon-feature-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .carbon-feature-card--has-media {
+      display: grid;
+      grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .carbon-feature-media {
+      border-bottom: 0;
+      border-right: 1px solid var(--cds-border-subtle);
+    }
+
+    .carbon-feature-media img {
+      height: 100%;
+    }
+  }
+
+  .carbon-feature-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+
+  .carbon-feature-card--has-media .carbon-feature-content {
+    padding: var(--cds-spacing-07);
   }
 
   .carbon-feature-card--dark {
@@ -174,21 +244,7 @@ const actionIcon = external ? '↗' : '→';
   }
 
   .carbon-feature-tags li {
-    padding: 0.15rem 0.55rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 400;
-  }
-
-  .carbon-feature-card--dark .carbon-feature-tags li {
-    background: #262626;
-    color: #f4f4f4;
-    border: 1px solid #393939;
-  }
-
-  .carbon-feature-card--light .carbon-feature-tags li {
-    background: var(--cds-tag-bg);
-    color: var(--cds-tag-text);
+    display: inline-flex;
   }
 
   .carbon-feature-footer {

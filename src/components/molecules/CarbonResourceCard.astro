@@ -1,4 +1,8 @@
 ---
+import launchIcon from '@carbon/icons/es/launch/16.js';
+import arrowRightIcon from '@carbon/icons/es/arrow--right/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
+
 interface Props {
   subTitle?: string;
   title: string;
@@ -30,7 +34,7 @@ const {
 } = Astro.props;
 
 const Heading = headingLevel;
-const actionIcon = external ? '↗' : '→';
+const actionIcon = external ? launchIcon : arrowRightIcon;
 ---
 
 <a
@@ -48,16 +52,18 @@ const actionIcon = external ? '↗' : '→';
     {tags.length > 0 && (
       <ul class="carbon-resource-tags">
         {tags.map((tag) => (
-          <li>{tag}</li>
+          <li>
+            <cds-tag type={dark ? 'blue' : 'cool-gray'} size="sm">
+              {tag}
+            </cds-tag>
+          </li>
         ))}
       </ul>
     )}
   </div>
   <div class="carbon-resource-footer">
     <span class="carbon-resource-action">{actionLabel ?? ''}</span>
-    <span aria-hidden="true" class="carbon-resource-arrow">
-      {actionIcon}
-    </span>
+    <CarbonIcon icon={actionIcon} size={16} class="carbon-resource-arrow" />
   </div>
 </a>
 
@@ -145,11 +151,7 @@ const actionIcon = external ? '↗' : '→';
   }
 
   .carbon-resource-tags li {
-    padding: 0.1rem 0.5rem;
-    background: var(--cds-tag-bg);
-    color: var(--cds-tag-text);
-    font-family: var(--mono);
-    font-size: 0.6875rem;
+    display: inline-flex;
   }
 
   .carbon-resource-footer {

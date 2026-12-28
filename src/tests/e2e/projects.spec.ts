@@ -1,22 +1,24 @@
 import { expect, test } from '@playwright/test';
 
 const PROJECT_REPOSITORIES = [
-  'https://github.com/julljoll/Compliace-Forensic-js',
-  'https://github.com/julljoll/Ulpiano-Chief-Compliance-Officer',
-  'https://github.com/julljoll/JullBrain',
-  'https://github.com/julljoll/FotoForense',
-  'https://github.com/julljoll/IPED_SHA256.US',
+  'https://github.com/julljoll/forensic-chief-compliance-officer',
+  'https://github.com/julljoll/IPEDPY',
+  'https://github.com/julljoll/JullForensics',
+  'https://github.com/julljoll/JullAssist',
+  'https://github.com/julljoll/JullEditor',
+  'https://github.com/julljoll/sha256.us',
 ];
 
 test('projects page lists all featured repositories in Spanish', async ({ page }) => {
   await page.goto('/projects/');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('heading', { name: 'SHA256.US · Compliance Forensic' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Ulpiano · Chief Compliance Officer' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'JullBrain' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'FotoForense · PhotoHolmes' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'IPED_SHA256.US' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Forensic Chief Compliance Officer (FCCO)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'IPEDPY' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'JullForensics' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'JullAssist' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'JullEditor' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'SHA256.US · Portal & Ecosistema' })).toBeVisible();
   await expect(page.locator('article.project-card a')).toHaveCount(PROJECT_REPOSITORIES.length);
 
   for (const [index, repository] of PROJECT_REPOSITORIES.entries()) {

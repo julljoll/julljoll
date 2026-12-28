@@ -1,6 +1,10 @@
 ---
-import { faInstagram, faWhatsapp, faXTwitter } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope, faGlobe } from '@fortawesome/free-solid-svg-icons';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import instagramIcon from '@carbon/icons/es/logo--instagram/16.js';
+import xIcon from '@carbon/icons/es/logo--x/16.js';
+import emailIcon from '@carbon/icons/es/email/16.js';
+import globeIcon from '@carbon/icons/es/wikis/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import Icon from '@/components/atoms/Icon.astro';
 import type { Locale } from '@/lib/i18n';
 import { EMAIL_URL, INSTAGRAM_URL, WEBSITE_LABEL, WEBSITE_URL, WHATSAPP_URL, X_URL } from '@/lib/site';
@@ -36,7 +40,7 @@ const labels =
     target="_blank"
     rel="noopener noreferrer"
   >
-    <Icon icon={faInstagram} />
+    <CarbonIcon icon={instagramIcon} size={16} />
   </a>
   <a
     class="contact-icon-link"
@@ -46,10 +50,10 @@ const labels =
     target="_blank"
     rel="noopener noreferrer"
   >
-    <Icon icon={faXTwitter} />
+    <CarbonIcon icon={xIcon} size={16} />
   </a>
   <a class="contact-icon-link" href={EMAIL_URL} aria-label={labels.email} title={labels.email}>
-    <Icon icon={faEnvelope} />
+    <CarbonIcon icon={emailIcon} size={16} />
   </a>
   <a
     class="contact-icon-link"
@@ -59,7 +63,7 @@ const labels =
     target="_blank"
     rel="noopener noreferrer"
   >
-    <Icon icon={faGlobe} />
+    <CarbonIcon icon={globeIcon} size={16} />
   </a>
 </div>
 

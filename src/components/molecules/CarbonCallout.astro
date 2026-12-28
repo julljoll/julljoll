@@ -1,4 +1,8 @@
 ---
+import infoIcon from '@carbon/icons/es/information--filled/20.js';
+import warningIcon from '@carbon/icons/es/warning--filled/20.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
+
 interface Props {
   title?: string;
   variant?: 'info' | 'warning';
@@ -8,25 +12,52 @@ interface Props {
 
 const { title, variant = 'info', headingLevel = 'h2', id } = Astro.props;
 const Heading = headingLevel;
+const statusIcon = variant === 'warning' ? warningIcon : infoIcon;
 ---
 
 <aside class:list={['carbon-callout', `carbon-callout--${variant}`]} aria-labelledby={id}>
-  {title && (
-    <Heading id={id} class="carbon-callout-title">
-      {title}
-    </Heading>
-  )}
-  <div class="carbon-callout-body">
-    <slot />
+  <span class="carbon-callout-icon" aria-hidden="true">
+    <CarbonIcon icon={statusIcon} size={20} />
+  </span>
+  <div class="carbon-callout-content">
+    {title && (
+      <Heading id={id} class="carbon-callout-title">
+        {title}
+      </Heading>
+    )}
+    <div class="carbon-callout-body">
+      <slot />
+    </div>
   </div>
 </aside>
 
 <style>
   .carbon-callout {
-    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cds-spacing-04);
+    padding: var(--cds-spacing-05) var(--cds-spacing-06);
     background: var(--cds-layer-01);
     border: 1px solid var(--cds-border-subtle);
     border-left-width: 3px;
+  }
+
+  .carbon-callout-icon {
+    display: inline-flex;
+    flex: none;
+    margin-top: 0.1rem;
+  }
+
+  .carbon-callout--info .carbon-callout-icon {
+    color: var(--cds-support-info);
+  }
+
+  .carbon-callout--warning .carbon-callout-icon {
+    color: #b28600;
+  }
+
+  .carbon-callout-content {
+    min-width: 0;
   }
 
   .carbon-callout--info {

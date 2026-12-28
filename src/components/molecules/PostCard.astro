@@ -4,6 +4,8 @@ import { withBase } from '@/lib/paths';
 import { getLocale, getMessages, localizedPath } from '@/lib/i18n';
 import { formatPostDate, postSlug } from '@/lib/posts';
 import { slugifyTag } from '@/lib/tags';
+import arrowRightIcon from '@carbon/icons/es/arrow--right/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import PostCoverImage from '@/components/atoms/PostCoverImage.astro';
 import Tag from '@/components/atoms/Tag.astro';
 
@@ -45,7 +47,7 @@ const postUrl = withBase(localizedPath(`/blog/${postSlug(post)}/`, locale));
       <span></span>
     )}
     <a class="carbon-article-arrow" href={postUrl} aria-label={post.data.title} tabindex="-1">
-      →
+      <CarbonIcon icon={arrowRightIcon} size={16} />
     </a>
   </div>
 </article>

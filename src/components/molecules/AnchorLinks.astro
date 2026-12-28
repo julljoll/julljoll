@@ -1,4 +1,7 @@
 ---
+import arrowDownIcon from '@carbon/icons/es/arrow--down/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
+
 export interface AnchorItem {
   label: string;
   href: string;
@@ -18,9 +21,7 @@ const { title, items } = Astro.props;
     {items.map((item) => (
       <li>
         <a href={item.href} class="carbon-anchor-link">
-          <span class="carbon-anchor-arrow" aria-hidden="true">
-            ↓
-          </span>
+          <CarbonIcon icon={arrowDownIcon} size={14} class="carbon-anchor-arrow" />
           <span>{item.label}</span>
         </a>
       </li>

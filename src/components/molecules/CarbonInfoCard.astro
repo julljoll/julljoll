@@ -30,7 +30,11 @@ const Heading = headingLevel;
   {tags.length > 0 && (
     <ul class="carbon-info-tags">
       {tags.map((tag) => (
-        <li>{tag}</li>
+        <li>
+          <cds-tag type="cool-gray" size="sm">
+            {tag}
+          </cds-tag>
+        </li>
       ))}
     </ul>
   )}
@@ -99,10 +103,6 @@ const Heading = headingLevel;
   }
 
   .carbon-info-tags li {
-    padding: 0.12rem 0.5rem;
-    background: var(--cds-tag-bg);
-    color: var(--cds-tag-text);
-    font-family: var(--mono);
-    font-size: 0.6875rem;
+    display: inline-flex;
   }
 </style>

@@ -151,7 +151,11 @@ const text = {
       <p class="approach-skills-label">{text.skillsLabel}</p>
       <ul class="approach-skills-list">
         {text.skills.map((skill) => (
-          <li>{skill}</li>
+          <li>
+            <cds-tag type="cool-gray" size="sm">
+              {skill}
+            </cds-tag>
+          </li>
         ))}
       </ul>
     </aside>
@@ -213,10 +217,6 @@ const text = {
   }
 
   .approach-skills-list li {
-    padding: 0.2rem 0.55rem;
-    background: var(--cds-tag-bg);
-    color: var(--cds-tag-text);
-    font-family: var(--mono);
-    font-size: 0.72rem;
+    display: inline-flex;
   }
 </style>

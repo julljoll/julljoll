@@ -36,25 +36,29 @@ La experiencia en diseño, retoque de imágenes y edición de vídeo es compleme
 
 ## Proyectos destacados
 
-### [Compliance Forensic](https://github.com/julljoll/Compliace-Forensic-js)
+### [Forensic Chief Compliance Officer (FCCO)](https://github.com/julljoll/forensic-chief-compliance-officer)
 
-Sistema de gestión de cumplimiento forense digital para organizar casos y evidencias, guiar procesos de cadena de custodia, generar dictámenes exportables con marcas de tiempo y registrar acciones mediante auditoría inmutable encadenada con SHA-256 en operación local (On-Premise).
+Plataforma canónica de gobernanza pericial, trazabilidad de evidencia digital y cumplimiento legal construida sobre Astro e IBM Carbon v11 + Carbon for AI. Implementa un ciclo pericial en 6 fases (F0–F5) regulado por compuertas criptográficas (_Cryptographic Gating_), 13 planillas y dictámenes judiciales verificables e inmutabilidad SHA-256 bajo RFC 8785 y NIST 800-63B.
 
-### [Ulpiano · Chief Compliance Officer](https://github.com/julljoll/Ulpiano-Chief-Compliance-Officer)
+### [IPEDPY](https://github.com/julljoll/IPEDPY)
 
-Propuesta y arquitectura de referencia de gobernanza de IA y cumplimiento que integra ciberseguridad procesal, integridad digital, cadena de custodia y alineación con NIST AI RMF, ISO/IEC 27001, ISO/IEC 42001 e ISO/IEC 27037.
+Herramienta en Python para análisis forense e indexación FTS5 en modo de solo lectura sobre imágenes RAW (`.img`, `.dd`, `.raw`), extracciones y contenedores Android (`.ufdr`, `.ab`, `.tar`, `.zip`). Calcula hashes SHA-256/SHA-1/MD5, ejecuta _carving_ documental, genera informes interactivos y registra cadena de custodia autenticada (`custody.jsonl`).
 
-### [JullBrain](https://github.com/julljoll/JullBrain)
+### [JullForensics](https://github.com/julljoll/JullForensics)
 
-Agente y arquitectura Legal-RAG de ejecución local para estructurar normativas, códigos y expedientes como conocimiento auditable, integrando procesos de ingesta documental, controles anti-alucinación sobre ecosistemas de **IBM** y **Oracle**, y trazabilidad Explainable AI (XAI).
+Estación forense en Python (PySide6) para extracción lógica en _streaming_ de dispositivos Android sobre Kali Linux, alineada con ISO/IEC 27037, 27041, 27042, 27043 y 17025. Empaqueta contenedores `JF-TAR` en una sola pasada, adquiere capturas directo a RAM, encadena registros con `HMAC-SHA256`, firma manifiestos con Ed25519 e incluye verificación CLI cero-confianza.
 
-### [FotoForense · PhotoHolmes](https://github.com/julljoll/FotoForense)
+### [JullAssist](https://github.com/julljoll/JullAssist)
 
-Proceso de apoyo pericial para examinar posibles manipulaciones en imágenes, explicar indicadores visuales de alteración y preparar informes preliminares y paquetes de evidencia con preservación de hash. Los resultados requieren revisión y validación pericial.
+Asistente de inteligencia artificial gobernada para LegalTech, Compliance Office y apoyo pericial diseñado bajo Enterprise Design Thinking y tecnología IBM. Conecta consultas técnico-jurídicas con repositorios normativos locales mediante recuperación aumentada (Legal-RAG) e interfaces explicables (XAI).
 
-### [IPED_SHA256.US](https://github.com/julljoll/IPED_SHA256.US)
+### [JullEditor](https://github.com/julljoll/JullEditor)
 
-Repositorio relacionado con el procesamiento e indexación forense de código abierto para clasificar, indexar y auditar grandes volúmenes de evidencia digital de forma local, basado en el procesador desarrollado por especialistas de la Policía Federal de Brasil.
+Estación de trabajo local construida sobre **BeeAI Framework**, **IBM Granite 4.2** (vía Ollama) y corpus normativo procesado con **Docling** (OpenRAG / BM25 _air-gapped_). Separa hechos de redacción mediante herramientas deterministas en Python para hashes (`SHA-256`, `SHA-512`), metadatos y verificación trazable de citas, artículos y Gacetas Oficiales.
+
+### [SHA256.US · Portal & Ecosistema](https://github.com/julljoll/sha256.us)
+
+Repositorio oficial del portal y ecosistema digital de SHA256.US: interfaces públicas de orientación técnico-jurídica, verificación de integridad criptográfica SHA-256, preservación de evidencia digital, cadena de custodia y acceso unificado a las herramientas forenses y de cumplimiento de la firma.
 
 ## Educación y formación complementaria
 

@@ -4,6 +4,9 @@ export interface FeaturedProject {
   name: string;
   repoSlug: string;
   url: string;
+  gitUrl: string;
+  coverImage: string;
+  coverAlt: Record<Locale, string>;
   primary?: boolean;
   role: Record<Locale, string>;
   description: Record<Locale, string>;
@@ -12,89 +15,142 @@ export interface FeaturedProject {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    name: 'SHA256.US · Compliance Forensic',
-    repoSlug: 'julljoll/Compliace-Forensic-js',
-    url: 'https://github.com/julljoll/Compliace-Forensic-js',
+    name: 'Forensic Chief Compliance Officer (FCCO)',
+    repoSlug: 'julljoll/forensic-chief-compliance-officer',
+    url: 'https://github.com/julljoll/forensic-chief-compliance-officer',
+    gitUrl: 'https://github.com/julljoll/forensic-chief-compliance-officer.git',
+    coverImage: '/assets/projects/fcco.webp',
+    coverAlt: {
+      es: 'Ilustración isométrica Carbon de cadena de custodia en seis fases y compuertas criptográficas SHA-256.',
+      en: 'Carbon isometric illustration of a six-phase chain-of-custody pipeline and SHA-256 cryptographic gates.',
+    },
     primary: true,
     role: {
-      es: 'Proyecto principal · Informática Forense y Cadena de Custodia',
-      en: 'Flagship Project · Digital Forensics & Chain of Custody',
+      es: 'Proyecto principal · Cadena de Custodia y Compliance Forense',
+      en: 'Flagship Project · Chain of Custody & Forensic Compliance',
     },
     description: {
-      es: 'Eje central de SHA256.US enfocado en informática forense y evidencia digital. Organiza casos periciales, guía el proceso completo de cadena de custodia, genera dictámenes técnicos exportables con marcas de tiempo y mantiene un registro de auditoría inmutable encadenado criptográficamente con SHA-256 en operación local (On-Premise).',
-      en: 'Core SHA256.US flagship focused on digital forensics and digital evidence. Organizes forensic cases, guides end-to-end chain-of-custody workflows, generates exportable technical reports with timestamps, and maintains an immutable SHA-256 cryptographically linked audit log in local (On-Premise) operation.',
+      es: 'Plataforma canónica de gobernanza pericial, trazabilidad de evidencia digital y cumplimiento legal construida sobre Astro e IBM Carbon v11 + Carbon for AI. Implementa un ciclo pericial en 6 fases (F0–F5) regulado por compuertas criptográficas (Cryptographic Gating), catálogo de 13 planillas y dictámenes judiciales verificables e inmutabilidad SHA-256 bajo RFC 8785 y NIST 800-63B.',
+      en: 'Canonical forensic governance, digital evidence traceability, and legal compliance platform built with Astro and IBM Carbon v11 + Carbon for AI. Implements a 6-phase forensic lifecycle (F0–F5) enforced by cryptographic gating, a catalog of 13 verifiable judicial templates and expert reports, and SHA-256 immutability under RFC 8785 and NIST 800-63B.',
     },
     focus: {
-      es: ['Informática forense', 'Evidencia digital', 'Cadena de custodia', 'Integridad SHA-256', 'On-Premise'],
-      en: ['Digital forensics', 'Digital evidence', 'Chain of custody', 'SHA-256 integrity', 'On-Premise'],
+      es: ['IBM Carbon v11', 'Cadena de custodia', 'SHA-256 · RFC 8785', 'Compliance Office', 'Astro'],
+      en: ['IBM Carbon v11', 'Chain of custody', 'SHA-256 · RFC 8785', 'Compliance Office', 'Astro'],
     },
   },
   {
-    name: 'Ulpiano · Chief Compliance Officer',
-    repoSlug: 'julljoll/Ulpiano-Chief-Compliance-Officer',
-    url: 'https://github.com/julljoll/Ulpiano-Chief-Compliance-Officer',
+    name: 'IPEDPY',
+    repoSlug: 'julljoll/IPEDPY',
+    url: 'https://github.com/julljoll/IPEDPY',
+    gitUrl: 'https://github.com/julljoll/IPEDPY.git',
+    coverImage: '/assets/projects/ipedpy.webp',
+    coverAlt: {
+      es: 'Ilustración arquitectónica Carbon de análisis e indexación forense en solo lectura de imágenes Android.',
+      en: 'Carbon architectural illustration of read-only Android forensic image analysis and indexing.',
+    },
     role: {
-      es: 'Arquitectura de referencia · Gobernanza y Cumplimiento Forense',
-      en: 'Reference Architecture · Forensic Governance & Compliance',
+      es: 'Análisis e indexación Android · Informática Forense',
+      en: 'Android Analysis & Indexing · Digital Forensics',
     },
     description: {
-      es: 'Arquitectura de referencia de gobernanza y cumplimiento que articula ciberseguridad procesal, integridad de la evidencia digital, trazabilidad de cadena de custodia y alineación con estándares internacionales como ISO/IEC 27037, ISO/IEC 27001, ISO/IEC 42001 y NIST AI RMF.',
-      en: 'Governance and compliance reference architecture uniting procedural cybersecurity, digital evidence integrity, chain-of-custody traceability, and alignment with international standards including ISO/IEC 27037, ISO/IEC 27001, ISO/IEC 42001, and NIST AI RMF.',
+      es: 'Herramienta en Python para análisis forense e indexación FTS5 en modo de solo lectura sobre imágenes RAW (.img, .dd, .raw), extracciones y contenedores Android (.ufdr, .ab, .tar, .zip). Calcula hashes SHA-256/SHA-1/MD5, ejecuta carving documental, genera informes interactivos y registra cadena de custodia autenticada (custody.jsonl).',
+      en: 'Python tool for read-only forensic analysis and FTS5 indexing across RAW images (.img, .dd, .raw), directory extractions, and Android containers (.ufdr, .ab, .tar, .zip). Computes SHA-256/SHA-1/MD5 hashes, runs document carving, generates interactive reports, and records an authenticated chain of custody (custody.jsonl).',
     },
     focus: {
-      es: ['Ciberseguridad procesal', 'ISO/IEC 27037 · 27001', 'AI Governance', 'NIST AI RMF'],
-      en: ['Procedural cybersecurity', 'ISO/IEC 27037 · 27001', 'AI Governance', 'NIST AI RMF'],
+      es: ['Python', 'Forense Android', 'Solo lectura', 'Índice FTS5', 'SHA-256'],
+      en: ['Python', 'Android forensics', 'Read-only', 'FTS5 index', 'SHA-256'],
     },
   },
   {
-    name: 'JullBrain',
-    repoSlug: 'julljoll/JullBrain',
-    url: 'https://github.com/julljoll/JullBrain',
+    name: 'JullForensics',
+    repoSlug: 'julljoll/JullForensics',
+    url: 'https://github.com/julljoll/JullForensics',
+    gitUrl: 'https://github.com/julljoll/JullForensics.git',
+    coverImage: '/assets/projects/jullforensics.webp',
+    coverAlt: {
+      es: 'Ilustración isométrica Carbon de extracción lógica móvil en streaming con firma Ed25519 y verificación SHA-256.',
+      en: 'Carbon isometric illustration of streaming mobile logical extraction with Ed25519 signing and SHA-256 verification.',
+    },
     role: {
-      es: 'Análisis documental y Legal-RAG · Informática Forense y Derecho',
-      en: 'Document Analysis & Legal-RAG · Digital Forensics & Law',
+      es: 'Extracción lógica móvil · Evidencia Digital Inalterable',
+      en: 'Mobile Logical Extraction · Tamper-Evident Digital Evidence',
     },
     description: {
-      es: 'Proceso de análisis jurídico y forense de ejecución local para transformar expedientes, códigos y normativas en conocimiento auditable. Integra ingesta y estructuración documental (fragmentación con metadatos de página y hash SHA-256), recuperación aumentada con controles de validación sobre ecosistemas de IBM y Oracle, y trazabilidad fuente a afirmación (XAI).',
-      en: 'On-premise legal and forensic analysis workflow transforming case files, codes, and regulations into auditable knowledge. Integrates structured document ingestion (chunking with page metadata and SHA-256 hashes), retrieval-augmented generation with validation controls across IBM and Oracle ecosystems, and claim-to-source traceability (XAI).',
+      es: 'Estación forense en Python (PySide6) para extracción lógica en streaming de dispositivos Android sobre Kali Linux, alineada con ISO/IEC 27037, 27041, 27042, 27043 y 17025. Empaqueta contenedores JF-TAR en una sola pasada, adquiere capturas directo a RAM, encadena registros con HMAC-SHA256, firma manifiestos con Ed25519 e incluye verificación CLI cero-confianza.',
+      en: 'Python (PySide6) forensic workstation for streaming logical extraction of Android devices on Kali Linux, aligned with ISO/IEC 27037, 27041, 27042, 27043, and 17025. Packages JF-TAR containers in a single pass, captures screenshots straight to RAM, chains logs with HMAC-SHA256, signs manifests with Ed25519, and provides zero-trust CLI verification.',
     },
     focus: {
-      es: ['Informática forense', 'Legal-RAG', 'IBM · Oracle', 'Explainable AI (XAI)'],
-      en: ['Digital forensics', 'Legal-RAG', 'IBM · Oracle', 'Explainable AI (XAI)'],
+      es: ['Python · PySide6', 'Extracción Android', 'Ed25519 · HMAC-SHA256', 'ISO/IEC 27037'],
+      en: ['Python · PySide6', 'Android extraction', 'Ed25519 · HMAC-SHA256', 'ISO/IEC 27037'],
     },
   },
   {
-    name: 'FotoForense · PhotoHolmes',
-    repoSlug: 'julljoll/FotoForense',
-    url: 'https://github.com/julljoll/FotoForense',
+    name: 'JullAssist',
+    repoSlug: 'julljoll/JullAssist',
+    url: 'https://github.com/julljoll/JullAssist',
+    gitUrl: 'https://github.com/julljoll/JullAssist.git',
+    coverImage: '/assets/projects/jullassist.webp',
+    coverAlt: {
+      es: 'Ilustración Carbon de interfaz jurídica asistida por IA explicable conectando consultas con fuentes verificadas.',
+      en: 'Carbon illustration of an Explainable AI legal interface linking queries to verified regulatory sources.',
+    },
     role: {
-      es: 'Inspección pericial de imágenes · Evidencia Digital',
-      en: 'Forensic Image Inspection · Digital Evidence',
+      es: 'Asistente Jurídico y Compliance · Interfaces XAI con IBM AI',
+      en: 'Legal & Compliance Assistant · IBM AI Explainable Interfaces',
     },
     description: {
-      es: 'Repositorio de apoyo al análisis forense de imágenes digitales para detectar posibles manipulaciones o alteraciones, visualizar indicadores técnicos de integridad y estructurar informes preliminares y paquetes de evidencia preservando su huella criptográfica SHA-256. Sus resultados requieren validación de un perito habilitado.',
-      en: 'Forensic image analysis support repository for detecting potential digital manipulations or alterations, visualizing technical integrity indicators, and structuring preliminary reports and evidence packages while preserving SHA-256 cryptographic hashes. Results require review by a qualified forensic examiner.',
+      es: 'Asistente de inteligencia artificial gobernada para LegalTech, Compliance Office y apoyo pericial diseñado bajo Enterprise Design Thinking y tecnología IBM. Conecta consultas técnico-jurídicas con repositorios normativos locales mediante recuperación aumentada (Legal-RAG) e interfaces explicables (XAI) que trazan cada respuesta hasta su fuente exacta.',
+      en: 'Governed AI assistant for LegalTech, Compliance Office, and forensic support designed with Enterprise Design Thinking and IBM technology. Connects technical-legal queries to local regulatory repositories using retrieval-augmented generation (Legal-RAG) and explainable interfaces (XAI) tracing every response to its exact source.',
     },
     focus: {
-      es: ['Forense de imágenes', 'Evidencia digital', 'Detección de alteraciones', 'SHA-256'],
-      en: ['Image forensics', 'Digital evidence', 'Tampering detection', 'SHA-256'],
+      es: ['LegalTech UX/UI', 'IBM AI', 'Explainable AI (XAI)', 'Compliance Office'],
+      en: ['LegalTech UX/UI', 'IBM AI', 'Explainable AI (XAI)', 'Compliance Office'],
     },
   },
   {
-    name: 'IPED_SHA256.US',
-    repoSlug: 'julljoll/IPED_SHA256.US',
-    url: 'https://github.com/julljoll/IPED_SHA256.US',
+    name: 'JullEditor',
+    repoSlug: 'julljoll/JullEditor',
+    url: 'https://github.com/julljoll/JullEditor',
+    gitUrl: 'https://github.com/julljoll/JullEditor.git',
+    coverImage: '/assets/projects/julleditor.webp',
+    coverAlt: {
+      es: 'Ilustración isométrica Carbon de estación editorial jurídica local con verificación determinista de citas y hashes.',
+      en: 'Carbon isometric illustration of a local legal editorial workstation with deterministic citation and hash verification.',
+    },
     role: {
-      es: 'Procesamiento e indexación de evidencia · Informática Forense',
-      en: 'Evidence Processing & Indexing · Digital Forensics',
+      es: 'Estación Jurídica, Forense y Editorial · IBM Granite & Docling',
+      en: 'Legal, Forensic & Editorial Workstation · IBM Granite & Docling',
     },
     description: {
-      es: 'Repositorio integrado en el flujo de SHA256.US para el procesamiento, clasificación e indexación forense de grandes volúmenes de evidencia digital en entorno local. Basado en el procesador de código abierto creado y desarrollado por especialistas en informática forense de la Policía Federal de Brasil.',
-      en: 'Repository integrated into the SHA256.US workflow for local forensic processing, classification, and indexing of large volumes of digital evidence. Based on the open-source processor created and developed by digital forensics experts at the Brazilian Federal Police.',
+      es: 'Estación de trabajo local construida sobre BeeAI Framework, IBM Granite 4.2 (vía Ollama) y corpus normativo procesado con Docling (OpenRAG / BM25 air-gapped). Separa hechos de redacción: herramientas deterministas en Python calculan hashes (SHA-256, SHA-512), metadatos y auditan citas, artículos y Gacetas Oficiales antes de validar cada documento.',
+      en: 'Local workstation built on BeeAI Framework, IBM Granite 4.2 (via Ollama), and a Docling-processed regulatory corpus (OpenRAG / air-gapped BM25). Separates facts from drafting: deterministic Python tools compute SHA-256/SHA-512 hashes and metadata while auditing citations, statutory articles, and official gazettes prior to document sign-off.',
     },
     focus: {
-      es: ['Indexación forense', 'Procesamiento de evidencia', 'Auditoría local', 'SHA256.US'],
-      en: ['Forensic indexing', 'Evidence processing', 'Local auditing', 'SHA256.US'],
+      es: ['IBM Granite 4.2', 'BeeAI · Docling', 'Anti-alucinación', 'On-Premise'],
+      en: ['IBM Granite 4.2', 'BeeAI · Docling', 'Anti-hallucination', 'On-Premise'],
+    },
+  },
+  {
+    name: 'SHA256.US · Portal & Ecosistema',
+    repoSlug: 'julljoll/sha256.us',
+    url: 'https://github.com/julljoll/sha256.us',
+    gitUrl: 'https://github.com/julljoll/sha256.us.git',
+    coverImage: '/assets/projects/sha256us.webp',
+    coverAlt: {
+      es: 'Ilustración isométrica Carbon del ecosistema SHA256.US de informática forense e integridad de evidencia digital.',
+      en: 'Carbon isometric illustration of the SHA256.US digital forensics and digital evidence integrity ecosystem.',
+    },
+    role: {
+      es: 'Portal Oficial · Informática Forense y Evidencia Digital',
+      en: 'Official Portal · Digital Forensics & Digital Evidence',
+    },
+    description: {
+      es: 'Repositorio oficial del portal y ecosistema digital de SHA256.US. Articula las interfaces públicas de orientación técnico-jurídica, verificación de integridad criptográfica SHA-256, preservación de evidencia digital, cadena de custodia y acceso unificado a las herramientas forenses y de cumplimiento de la firma.',
+      en: 'Official repository for the SHA256.US portal and digital ecosystem. Unifies public technical-legal guidance interfaces, SHA-256 cryptographic integrity verification, digital evidence preservation, chain of custody, and direct access to the firm’s forensic and compliance tooling.',
+    },
+    focus: {
+      es: ['SHA256.US', 'Informática forense', 'Evidencia digital', 'UX/UI Carbon'],
+      en: ['SHA256.US', 'Digital forensics', 'Digital evidence', 'Carbon UX/UI'],
     },
   },
 ];

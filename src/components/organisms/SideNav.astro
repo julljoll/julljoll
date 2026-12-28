@@ -1,4 +1,6 @@
 ---
+import launchIcon from '@carbon/icons/es/launch/16.js';
+import CarbonIcon from '@/components/atoms/CarbonIcon.astro';
 import { getMessages, localizedPath, type Locale } from '@/lib/i18n';
 import { withBase, withoutBase } from '@/lib/paths';
 import { FEATURED_PROJECTS } from '@/lib/projects';
@@ -70,18 +72,14 @@ const portfolioLinks = [
         <li>
           <a href={WEBSITE_URL} class="sidenav-link sidenav-link-external" target="_blank" rel="noopener noreferrer">
             <span>{WEBSITE_LABEL}</span>
-            <span aria-hidden="true" class="sidenav-ext-icon">
-              ↗
-            </span>
+            <CarbonIcon icon={launchIcon} size={14} class="sidenav-ext-icon" />
           </a>
         </li>
         {FEATURED_PROJECTS.map((project) => (
           <li>
             <a href={project.url} class="sidenav-link sidenav-link-external" target="_blank" rel="noopener noreferrer">
               <span class="truncate">{project.name.replace('SHA256.US · ', '')}</span>
-              <span aria-hidden="true" class="sidenav-ext-icon">
-                ↗
-              </span>
+              <CarbonIcon icon={launchIcon} size={14} class="sidenav-ext-icon" />
             </a>
           </li>
         ))}

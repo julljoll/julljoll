@@ -1,0 +1,61 @@
+---
+import type { CarbonIconDescriptor } from '@carbon/icons/es/launch/16.js';
+
+interface Props {
+  icon: CarbonIconDescriptor;
+  size?: number;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+// Official IBM Carbon icon descriptor from @carbon/icons (Apache-2.0).
+const { icon, size, class: className, ...attributes } = Astro.props;
+const dimension = size ?? icon.size ?? 16;
+const viewBox = String(icon.attrs.viewBox ?? `0 0 ${icon.size} ${icon.size}`);
+---
+
+<svg
+  class:list={['cds-icon', className]}
+  width={dimension}
+  height={dimension}
+  viewBox={viewBox}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  {...attributes}
+>
+  {icon.content.map((node) => {
+    if (node.elem === 'path')
+      return <path d={String(node.attrs.d ?? '')} fill={node.attrs.fill ? String(node.attrs.fill) : undefined} />;
+    if (node.elem === 'circle')
+      return (
+        <circle
+          cx={node.attrs.cx}
+          cy={node.attrs.cy}
+          r={node.attrs.r}
+          fill={node.attrs.fill ? String(node.attrs.fill) : undefined}
+        />
+      );
+    if (node.elem === 'rect')
+      return (
+        <rect
+          x={node.attrs.x}
+          y={node.attrs.y}
+          width={node.attrs.width}
+          height={node.attrs.height}
+          rx={node.attrs.rx}
+          fill={node.attrs.fill ? String(node.attrs.fill) : undefined}
+        />
+      );
+    if (node.elem === 'polygon') return <polygon points={String(node.attrs.points ?? '')} />;
+    return null;
+  })}
+</svg>
+
+<style>
+  .cds-icon {
+    display: inline-block;
+    flex: none;
+    fill: currentColor;
+  }
+</style>
