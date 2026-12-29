@@ -50,3 +50,19 @@ test('projects are available in English and the colors page is removed from navi
   await expect(page.getByRole('link', { name: 'Colors' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Colores' })).toHaveCount(0);
 });
+
+test('homepage featured repositories section lists all 6 updated projects with images and none of the retired ones', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const reposSection = page.locator('#repositories');
+  await expect(reposSection.getByRole('heading', { name: 'Forensic Chief Compliance Officer (FCCO)' })).toBeVisible();
+  await expect(reposSection.getByRole('heading', { name: 'IPEDPY' })).toBeVisible();
+  await expect(reposSection.getByRole('heading', { name: 'JullForensics' })).toBeVisible();
+  await expect(reposSection.getByRole('heading', { name: 'JullAssist' })).toBeVisible();
+  await expect(reposSection.getByRole('heading', { name: 'JullEditor' })).toBeVisible();
+  await expect(reposSection.getByRole('heading', { name: 'SHA256.US · Portal & Ecosistema' })).toBeVisible();
+
+  await expect(reposSection.locator('img')).toHaveCount(PROJECT_REPOSITORIES.length);
+  await expect(page.getByText(/Ulpiano|JullBrain|FotoForense|IPED_SHA256/)).toHaveCount(0);
+});

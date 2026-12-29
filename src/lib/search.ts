@@ -41,8 +41,8 @@ export const PAGE_SEARCH_ENTRIES_EN: SearchEntry[] = [
   {
     title: 'Projects',
     description:
-      'Projects in Governed AI, Legal-RAG, digital forensics, compliance, traceability, and digital evidence.',
-    tags: ['portfolio', 'open source', 'code', 'IBM', 'Oracle'],
+      'Official 6-repository ecosystem for LegalTech UX/UI, Compliance Office, Android digital forensics, and governed local AI.',
+    tags: ['portfolio', 'open source', 'LegalTech', 'Compliance Office', 'IBM'],
     body: 'Forensic Chief Compliance Officer FCCO, IPEDPY, JullForensics, JullAssist LegalTech XAI, JullEditor BeeAI Granite Docling, and SHA256.US official portal.',
     url: '/projects/',
   },
@@ -89,8 +89,8 @@ export const PAGE_SEARCH_ENTRIES_ES: SearchEntry[] = [
   {
     title: 'Proyectos',
     description:
-      'Proyectos de Governed AI, Legal-RAG, informática forense, cumplimiento, trazabilidad y evidencia digital.',
-    tags: ['portafolio', 'código', 'IBM', 'Oracle'],
+      'Ecosistema oficial de 6 repositorios de LegalTech UX/UI, Compliance Office, informática forense Android e IA local con tecnología IBM.',
+    tags: ['portafolio', 'código', 'LegalTech', 'Compliance Office', 'IBM'],
     body: 'Forensic Chief Compliance Officer FCCO, IPEDPY, JullForensics, JullAssist LegalTech XAI, JullEditor BeeAI Granite Docling y portal oficial SHA256.US.',
     url: '/projects/',
   },

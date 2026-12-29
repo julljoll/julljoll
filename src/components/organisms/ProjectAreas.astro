@@ -40,11 +40,11 @@ const content = {
       },
       {
         index: '03',
-        eyebrow: 'Cumplimiento',
+        eyebrow: 'Compliance Office',
         title: 'Análisis técnico-jurídico',
         description:
-          'Procesos de cadena de custodia, cumplimiento forense, consulta jurídica asistida en entorno local (On-Premise) con trazabilidad exacta a la fuente sobre arquitecturas de IBM y Oracle, y dictámenes exportables.',
-        tags: ['Cadena de custodia', 'Legal-RAG', 'Dictámenes'],
+          'Interfaces para Compliance Office y cadena de custodia en 6 fases (FCCO), consulta jurídica asistida en entorno local con trazabilidad exacta a la fuente sobre tecnología IBM (IBM Carbon, Granite y Docling) y dictámenes verificables.',
+        tags: ['Compliance Office', 'IBM Carbon · Granite', 'Dictámenes'],
       },
     ],
     pipelineLabel: 'FLUJO AUDITABLE',
@@ -71,7 +71,7 @@ const content = {
         eyebrow: 'Validación',
         title: 'Trust & Safety local',
         description:
-          'Controles anti-alucinación, verificación de fiabilidad y mitigación de sesgos ejecutados sobre ecosistemas IBM y Oracle.',
+          'Controles deterministas anti-alucinación, verificación criptográfica y auditoría de citas ejecutados localmente con tecnología IBM.',
       },
       {
         index: '04',
@@ -81,9 +81,10 @@ const content = {
           'Informe exportable con marcas de tiempo y enlaces directos de cada afirmación hacia su fragmento exacto en la fuente.',
       },
     ],
-    reposLabel: 'ECOSISTEMA DE REPOSITORIOS',
+    reposLabel: 'ECOSISTEMA DE 6 REPOSITORIOS',
     reposTitle: 'Repositorios destacados',
-    reposIntro: 'Arquitecturas de referencia y herramientas de soporte encabezadas por SHA256.US en GitHub.',
+    reposIntro:
+      'Plataformas e interfaces jurídicas con IBM Carbon e IA local: Forensic Chief Compliance Officer (FCCO), IPEDPY, JullForensics, JullAssist, JullEditor y SHA256.US.',
     primaryBadge: 'PROYECTO PRINCIPAL · SHA256.US',
     viewRepo: 'Ver repositorio en GitHub',
     exploreLabel: 'SIGUIENTES PASOS',
@@ -91,9 +92,10 @@ const content = {
     shortcutsAria: 'Accesos del perfil',
     shortcuts: [
       {
-        subTitle: 'Repositorios y herramientas',
+        subTitle: '6 repositorios oficiales',
         title: 'Explora mis proyectos',
-        description: 'Arquitecturas open-source de informática forense, Legal-RAG y cumplimiento.',
+        description:
+          'FCCO, IPEDPY, JullForensics, JullAssist, JullEditor y SHA256.US sobre IBM Carbon, IA local e informática forense.',
         href: withBase(localizedPath('/projects/', locale)),
         external: false,
       },
@@ -144,11 +146,11 @@ const content = {
       },
       {
         index: '03',
-        eyebrow: 'Compliance',
+        eyebrow: 'Compliance Office',
         title: 'Technical and legal analysis',
         description:
-          'Chain-of-custody workflows, forensic compliance, on-premise legal retrieval tracing every claim to its exact source across IBM and Oracle environments, and exportable forensic reports.',
-        tags: ['Chain of custody', 'Legal-RAG', 'Reports'],
+          'Compliance Office and 6-phase chain-of-custody interfaces (FCCO), on-premise legal retrieval tracing every claim to its exact source with IBM technology (IBM Carbon, Granite, and Docling), and verifiable judicial reports.',
+        tags: ['Compliance Office', 'IBM Carbon · Granite', 'Reports'],
       },
     ],
     pipelineLabel: 'AUDITABLE WORKFLOW',
@@ -175,7 +177,7 @@ const content = {
         eyebrow: 'Validation',
         title: 'On-premise Trust & Safety',
         description:
-          'Anti-hallucination checks, reliability verification, and bias mitigation running on IBM and Oracle ecosystems.',
+          'Deterministic anti-hallucination checks, cryptographic verification, and citation auditing running locally with IBM technology.',
       },
       {
         index: '04',
@@ -185,9 +187,10 @@ const content = {
           'Timestamped deliverable mapping every claim directly to its exact passage in the underlying source.',
       },
     ],
-    reposLabel: 'REPOSITORY ECOSYSTEM',
+    reposLabel: '6-REPOSITORY ECOSYSTEM',
     reposTitle: 'Featured repositories',
-    reposIntro: 'Reference architectures and forensic support tools led by SHA256.US on GitHub.',
+    reposIntro:
+      'Legal interfaces and forensic tools built with IBM Carbon and local AI: Forensic Chief Compliance Officer (FCCO), IPEDPY, JullForensics, JullAssist, JullEditor, and SHA256.US.',
     primaryBadge: 'FLAGSHIP PROJECT · SHA256.US',
     viewRepo: 'View repository on GitHub',
     exploreLabel: 'NEXT STEPS',
@@ -195,9 +198,10 @@ const content = {
     shortcutsAria: 'Profile shortcuts',
     shortcuts: [
       {
-        subTitle: 'Repositories and tools',
+        subTitle: '6 official repositories',
         title: 'Explore my projects',
-        description: 'Open-source digital forensics, Legal-RAG, and compliance architectures.',
+        description:
+          'FCCO, IPEDPY, JullForensics, JullAssist, JullEditor, and SHA256.US across IBM Carbon, local AI, and digital forensics.',
         href: withBase(localizedPath('/projects/', locale)),
         external: false,
       },
@@ -297,6 +301,8 @@ const content = {
         title={project.name}
         meta={project.repoSlug}
         description={project.description[locale]}
+        image={project.coverImage}
+        imageAlt={project.coverAlt[locale]}
         tags={project.focus[locale]}
         href={project.url}
         external

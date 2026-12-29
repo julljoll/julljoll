@@ -1,0 +1,13 @@
+<IfModule mod_headers.c>
+  # Always revalidate HTML, JSON search indices, and RSS/sitemap XML after deployment
+  <FilesMatch "\.(html|htm|json|xml)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Revalidate unhashed public images on change
+  <FilesMatch "\.(webp|png|jpg|jpeg|ico|svg)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>

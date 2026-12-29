@@ -29,7 +29,7 @@ const messages = {
     aboutDescription:
       'Perfil de Jull Ortiz: abogado y especialista en diseño UX/UI que implementa Enterprise Design Thinking e inteligencia artificial con tecnología IBM para LegalTech, informática forense y Compliance Office.',
     projectsDescription:
-      'Ecosistema de repositorios encabezados por SHA256.US, enfocado principalmente en informática forense, preservación de evidencia digital, cadena de custodia, cumplimiento y análisis técnico-jurídico.',
+      'Ecosistema oficial de 6 repositorios encabezados por Forensic Chief Compliance Officer (FCCO) y SHA256.US: interfaces jurídicas con IBM Carbon e inteligencia artificial, informática forense Android (IPEDPY, JullForensics), asistencia XAI (JullAssist) y estación editorial local con IBM Granite (JullEditor).',
     browseTags: 'Ver por etiqueta',
     noPosts: 'Aún no hay publicaciones. Vuelve pronto.',
     latest: 'Nuevo',
@@ -86,7 +86,7 @@ const messages = {
     aboutDescription:
       'Jull Ortiz’s profile: lawyer and UX/UI design specialist applying Enterprise Design Thinking and IBM AI technology to design legal interfaces for LegalTech, digital forensics, and Compliance Office.',
     projectsDescription:
-      'Repository ecosystem led by SHA256.US, primarily focused on digital forensics, digital evidence preservation, chain of custody, compliance, and technical-legal analysis.',
+      'Official 6-repository ecosystem led by Forensic Chief Compliance Officer (FCCO) and SHA256.US: legal interfaces built with IBM Carbon and artificial intelligence, Android digital forensics (IPEDPY, JullForensics), XAI assistance (JullAssist), and a local IBM Granite editorial workstation (JullEditor).',
     browseTags: 'Browse by tag',
     noPosts: 'No posts yet, check back soon.',
     latest: 'latest',
