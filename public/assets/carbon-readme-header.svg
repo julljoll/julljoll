@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="Jull Ortiz — Enterprise Design Thinking, Governed AI, LegalTech &amp; Digital Forensics">
+  <defs>
+    <pattern id="carbon-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Carbon g10 Light Canvas -->
+  <rect width="1200" height="240" fill="#f4f4f4"/>
+  <rect width="1200" height="240" fill="url(#carbon-grid)" opacity="0.7"/>
+
+  <!-- Outer 1px Hairline Border (0px radius) -->
+  <rect x="0.5" y="0.5" width="1199" height="239" fill="none" stroke="#c6c6c6" stroke-width="1"/>
+
+  <!-- Top IBM Carbon Spectrum Accent Rule (Blue 60 -> Cyan 50 -> Teal 50 -> Purple 60) -->
+  <rect x="0" y="0" width="480" height="4" fill="#0f62fe"/>
+  <rect x="480" y="0" width="240" height="4" fill="#1192e8"/>
+  <rect x="720" y="0" width="240" height="4" fill="#009d9a"/>
+  <rect x="960" y="0" width="240" height="4" fill="#8a3ffc"/>
+
+  <!-- Left Content Tile (White Layer 01) -->
+  <rect x="40" y="32" width="760" height="176" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="40" y="32" width="4" height="176" fill="#0f62fe"/>
+
+  <!-- Eyebrow Monospace Label -->
+  <text x="68" y="68" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="500" fill="#0f62fe" letter-spacing="1.2">
+    IBM CARBON DESIGN SYSTEM · G10 · SHA256.US
+  </text>
+
+  <!-- Main Heading -->
+  <text x="68" y="114" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="600" fill="#161616" letter-spacing="-0.5">
+    Jull Ortiz
+  </text>
+
+  <!-- Subtitle -->
+  <text x="68" y="146" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#525252">
+    Abogado &amp; Especialista en Diseño UX/UI · Enterprise Design Thinking
+  </text>
+  <text x="68" y="170" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#525252">
+    IA Gobernada con Tecnología IBM para LegalTech, Informática Forense y Compliance Office
+  </text>
+
+  <!-- Right 2x Grid Metric / Status Tile -->
+  <rect x="820" y="32" width="340" height="176" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="820" y1="90" x2="1160" y2="90" stroke="#e0e0e0" stroke-width="1"/>
+  <line x1="820" y1="148" x2="1160" y2="148" stroke="#e0e0e0" stroke-width="1"/>
+
+  <!-- Row 1: Theme / Stack -->
+  <rect x="840" y="53" width="8" height="8" fill="#0f62fe"/>
+  <text x="860" y="61" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#525252">ARQUITECTURA</text>
+  <text x="1140" y="61" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#161616">ON-PREMISE AI · RAG</text>
+
+  <!-- Row 2: Governance -->
+  <rect x="840" y="112" width="8" height="8" fill="#009d9a"/>
+  <text x="860" y="120" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#525252">TRAZABILIDAD</text>
+  <text x="1140" y="120" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#161616">SHA-256 · XAI</text>
+
+  <!-- Row 3: Standards -->
+  <rect x="840" y="170" width="8" height="8" fill="#8a3ffc"/>
+  <text x="860" y="178" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#525252">MARCOS</text>
+  <text x="1140" y="178" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#161616">ISO 27001 / 42001 / 27037</text>
+</svg>
