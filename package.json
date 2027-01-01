@@ -29,7 +29,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.4",
     "@carbon/icons": "^11.94.0",
     "@carbon/styles": "^1.122.0",
